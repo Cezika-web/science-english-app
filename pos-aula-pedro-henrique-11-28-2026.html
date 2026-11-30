@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Resumo Pós-Aula — Pedro Henrique — CZK English</title>
+  <style>
+:root{
+  --page-bg: #f4f7fa;
+  --card-bg: #fff;
+  --accent: #16A34A;
+  --accent-dark: #15803D;
+  --green: #36b37e;
+  --muted: #6b7280;
+  --border: #DCF0E3;
+  --card-width: 720px;
+}
+html,body{ height:100%; margin:0; padding:0; background:var(--page-bg); font-family:Inter,"Segoe UI",Roboto,Arial,sans-serif; }
+.wrap{ min-height:100%; display:flex; align-items:flex-start; justify-content:center; padding:48px 20px; }
+.card{ width:100%; max-width:var(--card-width); background:var(--card-bg); border-radius:18px; padding:28px; box-shadow:0 6px 22px rgba(33,47,60,0.06); border:1px solid rgba(15,33,64,0.03); }
+header{ display:flex; justify-content:space-between; align-items:flex-start; gap:12px; margin-bottom:8px; }
+.badge{ background:linear-gradient(180deg,#fff,#F0FDF4); border:1px solid var(--border); padding:8px 12px; border-radius:999px; color:var(--accent); font-weight:700; font-size:0.85rem; }
+h1{ margin:0; font-size:1.3rem; color:#0f1724; }
+.meta{ color:var(--muted); font-size:0.92rem; margin-top:6px; }
+.actions{ display:flex; gap:10px; }
+.btn{ display:inline-flex; align-items:center; gap:8px; padding:10px 14px; border-radius:10px; border:none; background:var(--accent); color:#fff; text-decoration:none; font-weight:600; cursor:pointer; box-shadow:0 6px 14px rgba(22,163,74,0.12); }
+main{ margin-top:18px; }
+section{ margin-top:18px; }
+.panel{ background:#F7FDF9; border-radius:12px; padding:16px; border:1px solid var(--border); }
+.outline-card{ border-radius:10px; border:1px solid var(--border); padding:16px; background:#fff; }
+.vocab-grid{ display:flex; gap:14px; flex-wrap:wrap; margin-top:10px; }
+.vocab{ flex:1; min-width:220px; border-radius:10px; padding:14px; border:2px solid #C9E9D5; background:#fff; }
+.vocab.green{ border-color:#c9f3dc; background:#f5fff6; }
+.vocab.yellow{ border-color:#fde68a; background:#fffdf0; }
+.vocab h3{ margin:0; font-size:1rem; color:#14532D; min-width:0; overflow-wrap:anywhere; }
+.vocab p{ margin:8px 0 0 0; color:var(--muted); font-size:0.95rem; }
+.vocab-head{ display:flex; align-items:center; justify-content:space-between; gap:10px; }
+.vocab-say{ flex:0 0 auto; width:40px; height:40px; padding:0; border-radius:50%; cursor:pointer;
+  border:1px solid #C9E9D5; background:#F0FDF4; color:#15803D; font-size:1rem; line-height:1;
+  display:inline-flex; align-items:center; justify-content:center; font-family:inherit; }
+.vocab-say:hover{ background:#DCFCE7; }
+.vocab-say[data-czk-speaking="true"]{ background:var(--accent); border-color:var(--accent-dark); color:#fff;
+  animation:czk-pulse 0.9s ease-in-out infinite; }
+@keyframes czk-pulse{ 0%,100%{ transform:scale(1); } 50%{ transform:scale(1.08); } }
+@media (prefers-reduced-motion:reduce){ .vocab-say[data-czk-speaking="true"]{ animation:none; } }
+.media-row{ display:flex; gap:14px; margin-top:12px; flex-wrap:wrap; }
+.media-btn{ background:#fff; border:1px solid var(--border); padding:12px 16px; border-radius:10px; font-weight:700; color:var(--accent); text-decoration:none; display:inline-flex; align-items:center; gap:10px; min-width:200px; justify-content:center; }
+.homework{ background:#f3fff6; border:1px solid #d7f5df; border-radius:10px; padding:14px; margin-top:10px; }
+.speaking{ margin-top:18px; padding:16px; border-radius:12px; background:linear-gradient(180deg,#fff,#F7FDF9); border:1px solid var(--border); max-width:640px; }
+.speaking h2{ margin:0 0 10px 0; font-size:1.05rem; color:#0f1724; }
+.talk-table{ width:100%; border-collapse:collapse; overflow:hidden; background:#fff; border:1px solid #DCF0E3; font-size:0.9rem; }
+.talk-table th,.talk-table td{ padding:8px 10px; text-align:left; }
+.talk-table th{ background:#E7F6EC; color:#14532D; font-weight:700; border-bottom:1px solid #C9E9D5; }
+.row-teacher{ background:#E7F6EC; }
+.row-student{ background:#F3F4F6; }
+.talk-label{ font-weight:700; }
+.talk-percent{ font-weight:700; color:#0f1724; }
+.talk-time{ color:var(--muted); }
+footer{ margin-top:20px; color:var(--muted); font-size:0.9rem; text-align:center; }
+.ie-badge{ display:flex; align-items:center; gap:10px; margin-bottom:8px; }
+.ie-flag{ width:34px; height:22px; border-radius:4px; overflow:hidden; display:flex; box-shadow:0 0 0 1px rgba(0,0,0,0.08); flex-shrink:0; }
+.ie-flag span{ flex:1; height:100%; }
+.ie-shamrock{ font-size:1.4rem; line-height:1; }
+.ie-title{ font-weight:800; color:#0f1724; font-size:1.1rem; }
+.expr-tag{ display:inline-block; background:#14532D; color:#fff; font-weight:800; font-size:0.85rem; padding:3px 10px; border-radius:6px; margin-bottom:8px; }
+@media (max-width:720px){ .card{padding:18px;border-radius:14px;} .vocab-grid,.media-row{flex-direction:column;} }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <article class="card" role="main">
+
+      <header>
+        <div>
+          <div style="display:flex;gap:10px;align-items:center;">
+            <span class="badge">PÓS-AULA</span>
+            <h1>Past Simple em viagens e perguntas sobre o sujeito</h1>
+          </div>
+          <div class="meta" style="margin-top:8px;">
+            <strong>Professor:</strong> César &nbsp;•&nbsp;
+            <strong>Aluno:</strong> Pedro Henrique &nbsp;•&nbsp;
+            <strong>Data:</strong> 11/28/2026
+          </div>
+        </div>
+        <div class="actions">
+          <a class="btn" href="#" data-czk-action="print" role="button">Imprimir / Salvar PDF</a>
+        </div>
+      </header>
+
+      <main>
+
+        <section class="panel">
+          <p style="margin:0;font-weight:600;color:#14532D;"><em>Pedro, você praticou a escuta de uma conversa sobre férias, leu um relato de viagem com verbos irregulares e usou futebol para testar quando uma pergunta leva did.</em></p>
+        </section>
+
+        <section>
+          <h2 style="margin-bottom:8px;">Resumo da Aula</h2>
+          <div class="outline-card">
+            <p style="margin:0 0 8px 0;">Na escuta, você percebeu que era mais fácil captar <em>a lot of people on the plane</em> do que o início da pergunta. A aula retomou o ritmo de <em>it was</em>, a inversão em <em>Were there…?</em> e <em>How long were you away?</em> para perguntar quanto tempo alguém ficou fora. Na resposta sobre as férias, você identificou <em>wasn’t</em> depois de recuperar o sujeito singular <em>it</em>.</p>
+            <p style="margin:0 0 8px 0;">Na leitura, você praticou <em>get up → got up</em>, <em>drive → drove</em> e o vocabulário de bagagem. Também ajustou a tradução de <em>to the station</em> para “para a estação”. No relato, <em>had lunch</em> indicava o almoço, e <em>after lunch</em> foi a pista para interpretar o horário das seis como fim da tarde. A aula também revisou <em>noon</em> (meio-dia) e <em>midnight</em> (meia-noite).</p>
+            <p style="margin:0;">Na revisão final, você percebeu que <em>who</em> ocupa o lugar do sujeito em <em>Who returned the wallet?</em>. Depois, sugeriu dar as opções São Paulo e Corinthians em uma pergunta sobre o vencedor. O exemplo ajudou a comparar <em>Which team won the game?</em> com <em>Did Palmeiras win the game?</em>. Em <em>Which team won…?</em>, a pergunta procura o sujeito e usa <em>won</em>. Em <em>Did Palmeiras win…?</em>, o sujeito já aparece e <em>win</em> fica na forma base.</p>
+          </div>
+        </section>
+
+        <section>
+          <h2 style="margin-bottom:8px;">Frases usadas em aula</h2>
+          <div class="outline-card">
+            <ul>
+              <li><strong lang="en">How long were you away?</strong> → Quanto tempo você ficou fora?</li>
+              <li><strong lang="en">Unfortunately, it wasn’t long enough.</strong> → Infelizmente, não durou o suficiente.</li>
+              <li><strong lang="en">I didn’t like the flight.</strong> → Não gostei do voo.</li>
+              <li><strong lang="en">The bus finally arrived.</strong> → O ônibus finalmente chegou.</li>
+              <li><strong lang="en">How much luggage did she have?</strong> → Quanta bagagem ela tinha?</li>
+              <li><strong lang="en">Who returned the wallet?</strong> → Quem devolveu a carteira?</li>
+              <li><strong lang="en">Which team won the game?</strong> → Qual time ganhou o jogo?</li>
+              <li><strong lang="en">Did Palmeiras win the game?</strong> → O Palmeiras ganhou o jogo?</li>
+            </ul>
+          </div>
+        </section>
+
+        <section>
+          <h2 style="margin-bottom:8px;">Vocabulário-chave</h2>
+          <div class="vocab-grid">
+            <div class="vocab">
+              <div class="vocab-head">
+                <h3 lang="en">get up</h3>
+                <button type="button" class="vocab-say" data-czk-say="get up"
+                        aria-label="Ouvir a pronúncia de get up" aria-pressed="false"
+                        title="Ouvir get up">&#128266;</button>
+              </div>
+              <p><em>(pt) levantar-se</em><br><small>No passado vira got up. Exemplo: We got up early this morning.</small></p>
+            </div>
+            <div class="vocab green">
+              <div class="vocab-head">
+                <h3 lang="en">luggage</h3>
+                <button type="button" class="vocab-say" data-czk-say="luggage"
+                        aria-label="Ouvir a pronúncia de luggage" aria-pressed="false"
+                        title="Ouvir luggage">&#128266;</button>
+              </div>
+              <p><em>(pt) bagagem</em><br><small>É incontável. Pergunte quanto com how much. Exemplo: How much luggage did she have?</small></p>
+            </div>
+            <div class="vocab yellow">
+              <div class="vocab-head">
+                <h3 lang="en">take it easy</h3>
+                <button type="button" class="vocab-say" data-czk-say="take it easy"
+                        aria-label="Ouvir a pronúncia de take it easy" aria-pressed="false"
+                        title="Ouvir take it easy">&#128266;</button>
+              </div>
+              <p><em>(pt) relaxar, pegar leve</em><br><small>No passado vira took it easy. Exemplo: After lunch, we took it easy.</small></p>
+            </div>
+          </div>
+        </section>
+
+        <section>
+          <h2 style="margin-bottom:8px;">Vocabulário completo da aula</h2>
+          <div class="outline-card">
+            <h3 style="margin-top:0;">Esportes e tecnologia</h3>
+            <ul>
+              <li><strong lang="en">be a fan</strong> – ser fã ou torcedor</li>
+              <li><strong lang="en">root for</strong> – torcer por</li>
+              <li><strong lang="en">root a phone</strong> – obter acesso de administrador no celular</li>
+              <li><strong lang="en">away game</strong> – jogo fora de casa</li>
+            </ul>
+            <h3>Escuta e descrição</h3>
+            <ul>
+              <li><strong lang="en">how long</strong> – quanto tempo</li>
+              <li><strong lang="en">be away</strong> – estar ou ficar fora</li>
+              <li><strong lang="en">a lot of / lots of</strong> – muito(s), muita(s)</li>
+              <li><strong lang="en">many / much</strong> – muitos(as) com contáveis no plural / muito(a) com incontáveis</li>
+              <li><strong lang="en">next to me</strong> – ao meu lado</li>
+              <li><strong lang="en">unfortunately</strong> – infelizmente</li>
+              <li><strong lang="en">long enough</strong> – longo o suficiente</li>
+              <li><strong lang="en">early / late</strong> – cedo / tarde</li>
+            </ul>
+            <h3>Viagem e transporte</h3>
+            <ul>
+              <li><strong lang="en">cruise / flight</strong> – cruzeiro / voo</li>
+              <li><strong lang="en">go on vacation</strong> – sair de férias</li>
+              <li><strong lang="en">luggage</strong> – bagagem, substantivo incontável</li>
+              <li><strong lang="en">pack / clothes</strong> – arrumar, fazer as malas / roupas</li>
+              <li><strong lang="en">check out of the hotel</strong> – fazer o check-out do hotel</li>
+              <li><strong lang="en">take a taxi to the station</strong> – pegar um táxi para a estação</li>
+              <li><strong lang="en">get on the bus</strong> – embarcar no ônibus</li>
+              <li><strong lang="en">mountains / scenery</strong> – montanhas / paisagem</li>
+              <li><strong lang="en">nonstop ticket / aisle seat</strong> – passagem sem escalas / assento no corredor</li>
+            </ul>
+            <h3>Ações no passado</h3>
+            <ul>
+              <li><strong lang="en">fly → flew / steal → stole</strong> – voar / roubar</li>
+              <li><strong lang="en">leave → left / find → found</strong> – sair, deixar / achar</li>
+              <li><strong lang="en">meet → met / take → took</strong> – encontrar pessoas / pegar, levar</li>
+              <li><strong lang="en">get → got / drive → drove</strong> – obter, pegar / dirigir, ir de carro ou de outro veículo</li>
+              <li><strong lang="en">go → went / run → ran</strong> – ir / correr</li>
+              <li><strong lang="en">eat → ate / have → had</strong> – comer / ter, fazer uma refeição</li>
+              <li><strong lang="en">call → called / like → liked / arrive → arrived</strong> – ligar / gostar / chegar</li>
+            </ul>
+            <h3>Refeições, horários e expressões</h3>
+            <ul>
+              <li><strong lang="en">breakfast / lunch / dinner</strong> – café da manhã / almoço / jantar</li>
+              <li><strong lang="en">have lunch / eat lunch</strong> – almoçar</li>
+              <li><strong lang="en">meat / beef / steak</strong> – carne / carne bovina / bife</li>
+              <li><strong lang="en">noon / midday</strong> – meio-dia</li>
+              <li><strong lang="en">midnight</strong> – meia-noite</li>
+              <li><strong lang="en">take it easy</strong> – relaxar, pegar leve</li>
+              <li><strong lang="en">have a look</strong> – dar uma olhada</li>
+              <li><strong lang="en">wallet</strong> – carteira</li>
+              <li><strong lang="en">regards</strong> – atenciosamente, em e-mails</li>
+            </ul>
+          </div>
+        </section>
+
+        <section>
+          <h2 style="margin-bottom:8px;">Correções importantes</h2>
+          <div class="outline-card">
+            <p style="margin:0 0 4px 0;"><strong>1. Wasn’t com it</strong></p>
+            <p style="margin:0 0 4px 0;color:#c53030;">❌ It weren’t long enough.</p>
+            <p style="margin:0 0 2px 0;color:#276749;">✅ <strong>It wasn’t long enough.</strong></p>
+            <p style="margin:0 0 12px 0;">Use <em>wasn’t</em> com <em>it</em> para falar da duração da viagem. Use <em>weren’t</em> com <em>you</em>, <em>we</em> ou <em>they</em>.</p>
+            <p style="margin:0 0 4px 0;"><strong>2. O passado de get up</strong></p>
+            <p style="margin:0 0 4px 0;color:#c53030;">❌ We get up early this morning.</p>
+            <p style="margin:0 0 2px 0;color:#276749;">✅ <strong>We got up early this morning.</strong></p>
+            <p style="margin:0 0 12px 0;">No relato, a ação já aconteceu. <em>Get</em> vira <em>got</em> e <em>up</em> continua igual.</p>
+            <p style="margin:0 0 4px 0;"><strong>3. As formas de drive e draw</strong></p>
+            <p style="margin:0 0 4px 0;color:#c53030;">❌ We drive into the mountains.</p>
+            <p style="margin:0 0 2px 0;color:#276749;">✅ <strong>We drove into the mountains.</strong></p>
+            <p style="margin:0 0 12px 0;">O passado de <em>drive</em> é <em>drove</em>. A forma que você testou, <em>drew</em>, é o passado de <em>draw</em> (desenhar).</p>
+            <p style="margin:0 0 4px 0;"><strong>4. Destino do táxi</strong></p>
+            <p style="margin:0 0 4px 0;color:#c53030;">❌ Pegaram um táxi na estação.</p>
+            <p style="margin:0 0 2px 0;color:#276749;">✅ <strong>Pegaram um táxi para a estação.</strong></p>
+            <p style="margin:0 0 12px 0;">Em <em>took a taxi to the station</em>, <em>to</em> indica para onde eles foram. <em>At the station</em> indicaria onde aconteceu a ação.</p>
+            <p style="margin:0 0 4px 0;"><strong>5. O horário no relato</strong></p>
+            <p style="margin:0 0 4px 0;color:#c53030;">❌ 6 a.m.</p>
+            <p style="margin:0 0 2px 0;color:#276749;">✅ <strong>6 p.m.</strong></p>
+            <p style="margin:0 0 12px 0;">A sequência do texto traz <em>after lunch</em> antes da ida ao aeroporto. Isso indica seis da tarde. <em>Noon</em> é 12 p.m. e <em>midnight</em> é 12 a.m.</p>
+          </div>
+        </section>
+
+        <section>
+          <h2 style="margin-bottom:8px;">Gravação da aula</h2>
+          <div class="media-row">
+            <a class="media-btn" href="https://youtu.be/Pxsx-PA1L00" target="_blank" rel="noopener noreferrer" role="button"
+               style="background:linear-gradient(180deg,var(--accent-dark),var(--accent));color:#fff;border:none;width:100%;flex:1 1 100%;min-width:0;box-sizing:border-box;padding:14px 16px;">
+              🎥 Assistir gravação
+            </a>
+          </div>
+        </section>
+
+        <section class="speaking" aria-label="Distribuição de fala">
+          <h2>Tempo de Fala (Talk Time)</h2>
+          <table class="talk-table">
+            <thead>
+              <tr><th>Quem falou</th><th>Porcentagem</th><th>Duração aproximada</th></tr>
+            </thead>
+            <tbody>
+              <tr class="row-teacher">
+                <td><span class="talk-label">César (Professor)</span></td>
+                <td><span class="talk-percent">70%</span></td>
+                <td class="talk-time">~36 min 21 s</td>
+              </tr>
+              <tr class="row-student">
+                <td><span class="talk-label">Pedro Henrique</span></td>
+                <td><span class="talk-percent">15%</span></td>
+                <td class="talk-time">~7 min 56 s</td>
+              </tr>
+              <tr class="row-student">
+                <td><span class="talk-label">João Tondato</span></td>
+                <td><span class="talk-percent">15%</span></td>
+                <td class="talk-time">~7 min 55 s</td>
+              </tr>
+            </tbody>
+          </table>
+          <p style="margin:8px 0 0;color:var(--muted);font-size:0.85rem;">Estimativa baseada nos trechos de fala identificados na gravação da aula em dupla.</p>
+        </section>
+
+        <section>
+          <h2 style="margin-bottom:8px;">Homework</h2>
+          <div class="homework">
+            <p style="margin:0 0 8px 0;">📌 <strong>Lição de casa:</strong></p>
+            <ul style="margin:0 0 6px 18px;padding:0;font-size:0.94rem;color:var(--muted);">
+              <li>Releia o pós-aula de sexta e releia este de <strong>2 a 3 vezes</strong> durante a semana.</li>
+              <li>Escreva três frases sobre uma viagem usando <em>got up</em>, <em>drove</em> e <em>had lunch</em>. Depois, crie duas perguntas sobre futebol seguindo os modelos <em>Which team won the game?</em> e <em>Did Palmeiras win the game?</em>.</li>
+              <li>Faça a revisão no app antes da aula de quarta. A correção das atividades da semana ficou combinada para sexta.</li>
+            </ul>
+          </div>
+        </section>
+
+      </main>
+
+      <footer>
+        <p style="margin:18px 0 0 0;color:var(--muted);font-size:0.9rem;">
+          © 2025 CZK English • Este conteúdo é exclusivo para fins educacionais. • Suporte: czkenglish@gmail.com
+        </p>
+      </footer>
+
+    </article>
+  </div>
+
+  <!-- ÁUDIO DAS PALAVRAS-CHAVE — uma única função para o pós-aula inteiro.
+       Aberto direto: fala aqui mesmo. Dentro do app: pede ao app e quem fala é ele
+       (o app remove este script e injeta o próprio, então nada daqui roda por lá). -->
+  <script>
+  (function(){
+    var host = window.parent === window ? null : window.parent;
+    var active = null, pendingId = 0, acked = false, fallbackTimer = null, audioEl = null;
+
+    function mark(btn, on){
+      if(!btn) return;
+      btn.setAttribute('data-czk-speaking', on ? 'true' : 'false');
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    }
+    function clearActive(){ mark(active, false); active = null; }
+
+    function warn(msg){
+      var box = document.getElementById('czk-audio-msg');
+      if(!box){
+        box = document.createElement('div');
+        box.id = 'czk-audio-msg';
+        box.setAttribute('role', 'status');
+        box.style.cssText = 'position:fixed;left:50%;bottom:16px;transform:translateX(-50%);max-width:92vw;'
+          + 'background:#FBF7F1;color:#5C4530;border:1px solid #E3D5C3;border-radius:10px;padding:10px 14px;'
+          + 'font:600 0.85rem Inter,"Segoe UI",Roboto,Arial,sans-serif;box-shadow:0 6px 18px rgba(0,0,0,.12);z-index:99;';
+        document.body.appendChild(box);
+      }
+      box.textContent = msg;
+      box.style.display = 'block';
+      clearTimeout(warn._t);
+      warn._t = setTimeout(function(){ box.style.display = 'none'; }, 4000);
+    }
+
+    function stopAll(){
+      if(fallbackTimer){ clearTimeout(fallbackTimer); fallbackTimer = null; }
+      if(audioEl){ try{ audioEl.pause(); }catch(e){} audioEl = null; }
+      try{ if(window.speechSynthesis) window.speechSynthesis.cancel(); }catch(e){}
+      if(host){ try{ host.postMessage({ source:'czk-posaula', type:'stop' }, '*'); }catch(e){} }
+      clearActive();
+    }
+
+    function localSpeak(text, btn){
+      var synth = window.speechSynthesis;
+      if(!synth || typeof window.SpeechSynthesisUtterance !== 'function'){
+        warn('Este aparelho ainda não tem voz em inglês.');
+        clearActive();
+        return;
+      }
+      synth.cancel();
+      var u = new SpeechSynthesisUtterance(text);
+      var isPhrase = text.trim().split(/\s+/).length > 1;
+      u.lang = 'en-US'; u.rate = isPhrase ? 0.95 : 0.88; u.pitch = 1;
+      function score(v){
+        var n = /^en[-_]US/i.test(v.lang) ? 100 : 0;
+        if(/natural|neural|premium|enhanced/i.test(v.name)) n += 80;
+        if(/samantha|ava/i.test(v.name)) n += 65;
+        if(/google.*(us|english)|aria/i.test(v.name)) n += 55;
+        if(/zira/i.test(v.name)) n += 35;
+        if(v.localService) n += 5;
+        return n;
+      }
+      var en = synth.getVoices().filter(function(v){ return /^en[-_]/i.test(v.lang); });
+      var pick = en.sort(function(a,b){ return score(b) - score(a); })[0];
+      if(pick) u.voice = pick;
+      u.onstart = function(){ mark(btn, true); };
+      u.onend = function(){ if(active === btn) clearActive(); };
+      u.onerror = function(ev){
+        if(ev.error !== 'canceled' && ev.error !== 'interrupted') warn('Não consegui reproduzir o áudio agora.');
+        if(active === btn) clearActive();
+      };
+      synth.speak(u);
+    }
+
+    function requestSpeech(text, btn){
+      if(!host){ localSpeak(text, btn); return; }
+      acked = false;
+      var id = ++pendingId;
+      try{ host.postMessage({ source:'czk-posaula', type:'speak', id:id, text:text }, '*'); }
+      catch(e){ localSpeak(text, btn); return; }
+      fallbackTimer = setTimeout(function(){
+        if(!acked && active === btn) localSpeak(text, btn);
+      }, 700);
+    }
+
+    function play(btn){
+      var text = (btn.getAttribute('data-czk-say') || '').trim();
+      if(!text) return;
+      var wasActive = (active === btn);
+      stopAll();
+      if(wasActive) return;
+      active = btn; mark(btn, true);
+      // data-czk-audio já aceita um MP3 pronto (voz clonada do professor).
+      var url = btn.getAttribute('data-czk-audio');
+      if(url && /^https:\/\//i.test(url)){
+        audioEl = new Audio(url);
+        audioEl.onended = function(){ if(active === btn) clearActive(); };
+        audioEl.onerror = function(){ if(active === btn) requestSpeech(text, btn); };
+        var p = audioEl.play();
+        if(p && p.catch) p.catch(function(){ if(active === btn) requestSpeech(text, btn); });
+        return;
+      }
+      requestSpeech(text, btn);
+    }
+
+    window.addEventListener('message', function(ev){
+      var d = ev.data;
+      if(!d || d.source !== 'czk-app' || d.id !== pendingId) return;
+      if(d.type === 'speak-ack'){ acked = true; if(fallbackTimer){ clearTimeout(fallbackTimer); fallbackTimer = null; } return; }
+      if(d.type === 'speak-start'){ mark(active, true); return; }
+      if(d.type === 'speak-end'){ clearActive(); return; }
+      if(d.type === 'speak-error'){ warn('Este aparelho ainda não tem voz em inglês.'); clearActive(); }
+    });
+
+    document.addEventListener('click', function(ev){
+      var t = ev.target;
+      if(!t || !t.closest) return;
+      var btn = t.closest('[data-czk-say]');
+      if(btn){ ev.preventDefault(); play(btn); return; }
+      var pr = t.closest('[data-czk-action="print"]');
+      if(pr){ ev.preventDefault(); try{ window.print(); }catch(e){} }
+    });
+  })();
+  </script>
+</body>
+</html>
