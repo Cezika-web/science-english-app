@@ -991,7 +991,7 @@ function ChallengeQuestionScreen({ question, index, total, seconds, timeLimit, a
               <span style={{ minWidth:0, overflowWrap:'anywhere' }}>{labels[n]}</span>
             </button>;
           })}</div>
-          : !inlineBlank && <textarea autoFocus inputMode="text" enterKeyHint="done" value={answer} onChange={event => onAnswer(event.target.value)} onFocus={scrollTo} placeholder="Toque aqui e digite sua resposta…" style={{ display:'block', width:'100%', boxSizing:'border-box', minHeight:compact ? 78 : 112, padding:compact ? 14 : 20, borderRadius:24, border:'3px solid #5DE1FF', background:'var(--c-card)', color:'var(--c-ink)', caretColor:'#071B3A', WebkitTextFillColor:'#071B3A', touchAction:'manipulation', fontFamily:'inherit', fontSize:compact ? 24 : 28, fontWeight:800, lineHeight:1.4, textAlign:'center', resize:'none' }} />}
+          : !inlineBlank && <textarea autoFocus inputMode="text" enterKeyHint="done" value={answer} onChange={event => onAnswer(event.target.value)} onFocus={scrollTo} placeholder="Toque aqui e digite sua resposta…" style={{ display:'block', width:'100%', boxSizing:'border-box', minHeight:compact ? 78 : 112, padding:compact ? 14 : 20, borderRadius:24, border:'3px solid #5DE1FF', background:'#fff', color:'#071B3A', caretColor:'#071B3A', WebkitTextFillColor:'#071B3A', touchAction:'manipulation', fontFamily:'inherit', fontSize:compact ? 24 : 28, fontWeight:800, lineHeight:1.4, textAlign:'center', resize:'none' }} />}
         {error && <div role="alert" style={{ padding:'9px 11px', borderRadius:10, background:'rgba(255,183,77,.16)', color:'#FFD79A', fontSize:13, lineHeight:1.4 }}>{error}</div>}
       </div>
     </div>
