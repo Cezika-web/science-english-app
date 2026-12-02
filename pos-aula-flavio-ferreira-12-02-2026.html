@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="color-scheme" content="light" />
+  <title>Resumo Pós-Aula — Flavio Ferreira — CZK English</title>
+  <style>
+:root{
+  --page-bg: #f4f7fa;
+  --card-bg: #fff;
+  --ink: #1f2937;
+  --accent: #16A34A;
+  --accent-dark: #15803D;
+  --green: #36b37e;
+  --muted: #6b7280;
+  --border: #DCF0E3;
+  --card-width: 720px;
+}
+html,body{ height:100%; margin:0; padding:0; color:var(--ink); background:var(--page-bg); font-family:Inter,"Segoe UI",Roboto,Arial,sans-serif; }
+.wrap{ min-height:100%; display:flex; align-items:flex-start; justify-content:center; padding:48px 20px; }
+.card{ width:100%; max-width:var(--card-width); background:var(--card-bg); border-radius:18px; padding:28px; box-shadow:0 6px 22px rgba(33,47,60,0.06); border:1px solid rgba(15,33,64,0.03); }
+header{ display:flex; justify-content:space-between; align-items:flex-start; gap:12px; margin-bottom:8px; }
+.badge{ background:linear-gradient(180deg,#fff,#F0FDF4); border:1px solid var(--border); padding:8px 12px; border-radius:999px; color:var(--accent); font-weight:700; font-size:0.85rem; }
+h1{ margin:0; font-size:1.3rem; color:#0f1724; }
+.meta{ color:var(--muted); font-size:0.92rem; margin-top:6px; }
+.actions{ display:flex; gap:10px; }
+.btn{ display:inline-flex; align-items:center; gap:8px; padding:10px 14px; border-radius:10px; border:none; background:var(--accent); color:#fff; text-decoration:none; font-weight:600; cursor:pointer; box-shadow:0 6px 14px rgba(22,163,74,0.12); }
+main{ margin-top:18px; }
+section{ margin-top:18px; }
+.panel{ background:#F7FDF9; border-radius:12px; padding:16px; border:1px solid var(--border); }
+.outline-card{ border-radius:10px; border:1px solid var(--border); padding:16px; background:#fff; }
+.vocab-grid{ display:flex; gap:14px; flex-wrap:wrap; margin-top:10px; }
+.vocab{ flex:1; min-width:220px; border-radius:10px; padding:14px; border:2px solid #C9E9D5; background:#fff; }
+.vocab.green{ border-color:#c9f3dc; background:#f5fff6; }
+.vocab.yellow{ border-color:#fde68a; background:#fffdf0; }
+.vocab h3{ margin:0; font-size:1rem; color:#14532D; min-width:0; overflow-wrap:anywhere; }
+.vocab p{ margin:8px 0 0 0; color:var(--muted); font-size:0.95rem; }
+.vocab-head{ display:flex; align-items:center; justify-content:space-between; gap:10px; }
+.vocab-say{ flex:0 0 auto; width:40px; height:40px; padding:0; border-radius:50%; cursor:pointer;
+  border:1px solid #C9E9D5; background:#F0FDF4; color:#15803D; font-size:1rem; line-height:1;
+  display:inline-flex; align-items:center; justify-content:center; font-family:inherit; }
+.vocab-say:hover{ background:#DCFCE7; }
+.vocab-say[data-czk-speaking="true"]{ background:var(--accent); border-color:var(--accent-dark); color:#fff;
+  animation:czk-pulse 0.9s ease-in-out infinite; }
+@keyframes czk-pulse{ 0%,100%{ transform:scale(1); } 50%{ transform:scale(1.08); } }
+@media (prefers-reduced-motion:reduce){ .vocab-say[data-czk-speaking="true"]{ animation:none; } }
+.media-row{ display:flex; gap:14px; margin-top:12px; flex-wrap:wrap; }
+.media-btn{ background:#fff; border:1px solid var(--border); padding:12px 16px; border-radius:10px; font-weight:700; color:var(--accent); text-decoration:none; display:inline-flex; align-items:center; gap:10px; min-width:200px; justify-content:center; }
+.homework{ background:#f3fff6; border:1px solid #d7f5df; border-radius:10px; padding:14px; margin-top:10px; }
+.speaking{ margin-top:18px; padding:16px; border-radius:12px; background:linear-gradient(180deg,#fff,#F7FDF9); border:1px solid var(--border); max-width:640px; }
+.speaking h2{ margin:0 0 10px 0; font-size:1.05rem; color:#0f1724; }
+.talk-table{ width:100%; border-collapse:collapse; overflow:hidden; background:#fff; border:1px solid #DCF0E3; font-size:0.9rem; }
+.talk-table th,.talk-table td{ padding:8px 10px; text-align:left; }
+.talk-table th{ background:#E7F6EC; color:#14532D; font-weight:700; border-bottom:1px solid #C9E9D5; }
+.row-teacher{ background:#E7F6EC; }
+.row-student{ background:#F3F4F6; }
+.talk-label{ font-weight:700; }
+.talk-percent{ font-weight:700; color:#0f1724; }
+.talk-time{ color:var(--muted); }
+footer{ margin-top:20px; color:var(--muted); font-size:0.9rem; text-align:center; }
+.ie-badge{ display:flex; align-items:center; gap:10px; margin-bottom:8px; }
+.ie-flag{ width:34px; height:22px; border-radius:4px; overflow:hidden; display:flex; box-shadow:0 0 0 1px rgba(0,0,0,0.08); flex-shrink:0; }
+.ie-flag span{ flex:1; height:100%; }
+.ie-shamrock{ font-size:1.4rem; line-height:1; }
+.ie-title{ font-weight:800; color:#0f1724; font-size:1.1rem; }
+.expr-tag{ display:inline-block; background:#14532D; color:#fff; font-weight:800; font-size:0.85rem; padding:3px 10px; border-radius:6px; margin-bottom:8px; }
+@media (max-width:720px){ .card{padding:18px;border-radius:14px;} .vocab-grid,.media-row{flex-direction:column;} }
+    .practice { border-left:4px solid var(--accent); padding:10px 14px; margin:12px 0 0; background:#F7FDF9; }
+    .lesson-list { padding-left:22px; }
+    .lesson-list li { margin:0 0 9px; }
+    .lesson-list li:last-child { margin-bottom:0; }
+    .gloss { color:#525c66; }
+    .practice p { margin:0 0 7px; }
+    .practice p:last-child { margin-bottom:0; }
+    .pronunciation th, .pronunciation td { vertical-align:top; }
+    .section-link { display:inline-block; margin-top:10px; color:var(--accent-dark); font-weight:700; }
+    #proxima-aula { scroll-margin-top:16px; }
+    #czk-pos-aula {
+      color-scheme: light;
+      color: #1f2937;
+    }
+    #czk-pos-aula :where(h1, h2, h3) { color: #0f1724; }
+    #czk-pos-aula :where(p, li, td, strong, em, small, span) { color: #1f2937; }
+    #czk-pos-aula :where(.meta, .meta strong, .gloss, .vocab p small, .talk-time, footer p) { color: #525c66; }
+    #czk-pos-aula :where(.badge, .vocab h3, .vocab p em, .talk-table th) { color: #14532d; }
+    @media (max-width:540px) {
+      .wrap { padding:20px 10px; }
+      .card header { flex-wrap:wrap; }
+      .card header > div:first-child > div:first-child { align-items:flex-start !important; flex-direction:column; }
+      .talk-table th,.talk-table td { padding:7px; }
+    }
+    @media print {
+      .actions,.vocab-say { display:none; }
+      .wrap { padding:0; }
+      .card { box-shadow:none; border:0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <article class="card" id="czk-pos-aula">
+      <header>
+        <div>
+          <div style="display:flex;gap:10px;align-items:center;">
+            <span class="badge">PÓS-AULA</span>
+            <h1>Entrevista em inglês · Como apresentar sua experiência</h1>
+          </div>
+          <div class="meta" style="margin-top:8px;">
+            <strong>Professor:</strong> César &nbsp;•&nbsp;
+            <strong>Aluno:</strong> Flavio Ferreira &nbsp;•&nbsp;
+            <strong>Data:</strong> 12/02/2026
+          </div>
+        </div>
+        <div class="actions">
+          <a class="btn" href="#" data-czk-action="print" role="button">Imprimir / Salvar PDF</a>
+        </div>
+      </header>
+
+      <main>
+        <section class="panel" aria-label="Introdução">
+          <p style="margin:0;font-weight:600;color:#14532D;"><em>Flávio, hoje você treinou como abrir a entrevista e conectar sua experiência em logística no Brasil ao trabalho que faz hoje na Irlanda. Revise as frases em voz alta e dê atenção aos sons destacados.</em></p>
+          <a class="section-link" href="#proxima-aula">Ir para a próxima aula</a>
+        </section>
+
+        <section>
+          <h2>Resumo da Aula</h2>
+          <div class="outline-card">
+            <p style="margin-top:0;">Você contou que separava peças de trator na Case, no Brasil, e que hoje trabalha com recebimento, estoque e pedidos em uma operação de pescados na Irlanda. Na entrevista, essa sequência ajuda a mostrar que você já conhece as tarefas que a vaga pede.</p>
+            <h3>PPF · Past, Present, Future</h3>
+            <ul class="lesson-list">
+              <li><strong>Past.</strong> Explique o que você fazia no Brasil. <em lang="en">I used to do this in Brazil.</em></li>
+              <li><strong>Present.</strong> Diga o que faz hoje e, se couber, cite uma ou duas características. <em lang="en">I do the same thing here in Ireland.</em></li>
+              <li><strong>Future.</strong> A próxima etapa é falar sobre por que você quer essa vaga e o que gostaria de aprender.</li>
+            </ul>
+            <p style="margin-bottom:0;">Nas últimas repetições, sua entonação ficou mais natural. Antes de começar, respire, fale em blocos curtos e olhe de volta para o entrevistador depois de pensar.</p>
+          </div>
+        </section>
+
+        <section>
+          <h2>Frases usadas em aula</h2>
+          <div class="outline-card">
+            <h3 style="margin-top:0;">Abertura sobre sua experiência</h3>
+            <div class="practice">
+              <p lang="en"><strong>My background includes receiving goods, loading and unloading trucks, stock control and picking orders.</strong></p>
+              <p class="gloss">Minha experiência inclui receber mercadorias, carregar e descarregar caminhões, controlar o estoque e separar pedidos.</p>
+              <p lang="en"><strong>I used to do this in Brazil, and I do the same thing here in Ireland.</strong></p>
+              <p class="gloss">Eu fazia isso no Brasil e faço o mesmo aqui na Irlanda.</p>
+            </div>
+            <h3>Sobre você e seu jeito de trabalhar</h3>
+            <ul class="lesson-list">
+              <li><strong lang="en">I’m organized, proactive and hardworking.</strong> <span class="gloss">Sou organizado, proativo e esforçado.</span></li>
+              <li><strong lang="en">I’m dynamic.</strong> <span class="gloss">Sou dinâmico.</span></li>
+              <li><strong lang="en">I see the big picture at work.</strong> <span class="gloss">Tenho uma visão geral do trabalho. Entendo como as tarefas se conectam.</span></li>
+              <li><strong lang="en">My work aligns with the company’s goals.</strong> <span class="gloss">Meu trabalho está alinhado aos objetivos da empresa.</span></li>
+              <li><strong lang="en">I’m a good fit for this role.</strong> <span class="gloss">Meu perfil combina com essa função.</span></li>
+              <li><strong lang="en">I enjoy going to the gym and boxing.</strong> <span class="gloss">Gosto de ir à academia e de praticar boxe.</span></li>
+            </ul>
+          </div>
+        </section>
+
+        <section>
+          <h2>Vocabulário-chave</h2>
+          <div class="vocab-grid">
+            <div class="vocab">
+              <div class="vocab-head">
+                <h3 lang="en">receiving goods</h3>
+                <button type="button" class="vocab-say" data-czk-say="receiving goods" aria-label="Ouvir a pronúncia de receiving goods" aria-pressed="false" title="Ouvir receiving goods">&#128266;</button>
+              </div>
+              <p><em>receber mercadorias</em><br><small>Use para falar das entregas que chegam. Ex.: My background includes receiving goods.</small></p>
+            </div>
+            <div class="vocab green">
+              <div class="vocab-head">
+                <h3 lang="en">orders</h3>
+                <button type="button" class="vocab-say" data-czk-say="orders" aria-label="Ouvir a pronúncia de orders" aria-pressed="false" title="Ouvir orders">&#128266;</button>
+              </div>
+              <p><em>pedidos</em><br><small>Na expressão pick orders, significa separar os itens de cada pedido. Ex.: I pick orders.</small></p>
+            </div>
+            <div class="vocab yellow">
+              <div class="vocab-head">
+                <h3 lang="en">unload trucks</h3>
+                <button type="button" class="vocab-say" data-czk-say="unload trucks" aria-label="Ouvir a pronúncia de unload trucks" aria-pressed="false" title="Ouvir unload trucks">&#128266;</button>
+              </div>
+              <p><em>descarregar caminhões</em><br><small>Use unload para descarregar e load para carregar. Ex.: I load and unload trucks.</small></p>
+            </div>
+          </div>
+        </section>
+
+        <section>
+          <h2>Vocabulário completo da aula</h2>
+          <div class="outline-card">
+            <h3 style="margin-top:0;">Rotina de logística</h3>
+            <ul class="lesson-list">
+              <li><strong lang="en">goods</strong> · mercadorias</li>
+              <li><strong lang="en">stock control</strong> · controle de estoque</li>
+              <li><strong lang="en">pick orders</strong> · separar os itens dos pedidos. <strong lang="en">Create orders</strong> · criar pedidos no sistema.</li>
+              <li><strong lang="en">load and unload trucks</strong> · carregar e descarregar caminhões</li>
+              <li><strong lang="en">tractor parts</strong> · peças de trator</li>
+              <li><strong lang="en">solar panels</strong> · placas solares. <strong lang="en">Pipes</strong> · canos ou tubos.</li>
+            </ul>
+            <h3>Seu perfil profissional</h3>
+            <ul class="lesson-list">
+              <li><strong lang="en">background</strong> · experiência ou trajetória profissional</li>
+              <li><strong lang="en">currently</strong> · atualmente</li>
+              <li><strong lang="en">organized / proactive / dynamic / hardworking</strong> · organizado / proativo / dinâmico / esforçado</li>
+              <li><strong lang="en">the big picture</strong> · o contexto geral, como as partes do trabalho se conectam</li>
+              <li><strong lang="en">be aligned with the company’s goals</strong> · estar alinhado com os objetivos da empresa</li>
+              <li><strong lang="en">a good fit for this role</strong> · um perfil que combina com a função</li>
+            </ul>
+            <h3>Como entender o nome da vaga</h3>
+            <ul class="lesson-list">
+              <li><strong lang="en">warehouse</strong> · armazém ou depósito. É o local de trabalho.</li>
+              <li><strong lang="en">warehouse operative</strong> · auxiliar ou operador de armazém. Pode fazer recebimento, movimentação de estoque e separação de pedidos.</li>
+              <li><strong lang="en">goods in</strong> · recebimento de mercadorias, também usado para identificar o setor. Escreva <strong lang="en">goods in</strong>, com duas palavras e sem apóstrofo.</li>
+              <li><strong lang="en">goods in operative</strong> · auxiliar ou operador de recebimento. O foco é receber e conferir o que chega.</li>
+            </ul>
+            <p style="margin-bottom:0;">Use o título que aparece no anúncio ou no e-mail da entrevista para falar da vaga específica.</p>
+          </div>
+        </section>
+
+        <section>
+          <h2>Correções importantes</h2>
+          <div class="outline-card">
+            <h3 style="margin-top:0;">Pronúncia para treinar primeiro</h3>
+            <p>Leia a palavra devagar. Depois, encaixe a palavra no trecho e repita a frase inteira.</p>
+            <table class="talk-table pronunciation">
+              <thead><tr><th scope="col">Palavra na frase</th><th scope="col">Ajuste de pronúncia</th></tr></thead>
+              <tbody>
+                <tr><td lang="en"><strong>My background includes</strong></td><td>Em <em>includes</em>, dê força a <strong>cludes</strong> e junte /d/ + /z/ no fim.</td></tr>
+                <tr><td lang="en"><strong>receiving goods</strong></td><td>Em <em>receiving</em>, dê força a <strong>ceiv</strong> e mantenha a vibração do /v/. <em>Goods</em> termina em /dz/.</td></tr>
+                <tr><td lang="en"><strong>picking orders</strong></td><td>Dê força ao início de <em>orders</em> e termine com som de /z/. Treine <em>orders</em> antes do trecho inteiro.</td></tr>
+                <tr><td lang="en"><strong>loading and unloading trucks</strong></td><td>Em <em>unloading</em>, dê força a <strong>load</strong>. Treine <em>un<strong>LOAD</strong></em> e depois acrescente <em>trucks</em>.</td></tr>
+                <tr><td lang="en"><strong>I used to do this</strong></td><td>Junte <em>used to</em> (aprox. /ˈjuːstə/ na fala corrida) e diga <em>do this</em> como um bloco.</td></tr>
+                <tr><td lang="en"><strong>I worked in Brazil</strong></td><td>A terminação de <em>worked</em> tem som de /t/ depois do /k/, em uma sílaba só.</td></tr>
+                <tr><td lang="en"><strong>I’m organized and dynamic</strong></td><td>Feche <em>organized</em> com /d/. Em <em>dynamic</em>, a sílaba forte é a do meio, <strong>nam</strong> (/næm/).</td></tr>
+                <tr><td lang="en"><strong>for this role</strong> · <strong>at the gym</strong></td><td>Termine <em>role</em> com o som de /l/. Em <em>gym</em>, feche os lábios no /m/ final.</td></tr>
+              </tbody>
+            </table>
+            <h3>Ajustes nas sentenças</h3>
+            <ul class="lesson-list">
+              <li><strong lang="en">I used to do this in Brazil.</strong> Use <em>used to + verbo</em>. Aqui, o verbo é <em>do</em>.</li>
+              <li><strong lang="en">I’m aligned with the company’s goals.</strong> Depois de <em>I’m</em>, use <em>aligned</em> e marque o /d/ final. Com <em>my work</em> como sujeito, você também pode dizer <em lang="en">My work aligns with the company’s goals.</em></li>
+              <li><strong lang="en">I’m hardworking.</strong> Para descrever seu perfil, use o adjetivo <em>hardworking</em>. Para falar de uma ação, use <em lang="en">I work hard.</em></li>
+              <li><strong lang="en">I enjoy going to the gym.</strong> Use <em>I enjoy + verbo em -ing</em>. <em>Enjoy</em> já é o verbo.</li>
+              <li><strong lang="en">I’m a good fit for this role.</strong> Treine <em>a good fit</em> como um bloco, com o <em>a</em>, e complete com <em>for this role</em>.</li>
+            </ul>
+          </div>
+        </section>
+
+        <section>
+          <h2 style="margin-bottom:8px;">Gravação da aula</h2>
+          <div class="media-row">
+            <a class="media-btn" href="https://youtu.be/UGxIuhKR1dk" target="_blank" rel="noopener noreferrer" role="button"
+               style="background:linear-gradient(180deg,var(--accent-dark),var(--accent));color:#fff;border:none;width:100%;flex:1 1 100%;min-width:0;box-sizing:border-box;padding:14px 16px;">
+              🎥 Assistir gravação
+            </a>
+          </div>
+        </section>
+
+        <section class="speaking" aria-label="Distribuição de fala">
+          <h2>Tempo de Fala (Talk Time)</h2>
+          <table class="talk-table">
+            <thead>
+              <tr><th scope="col">Quem falou</th><th scope="col">Porcentagem</th><th scope="col">Duração aproximada</th></tr>
+            </thead>
+            <tbody>
+              <tr class="row-teacher">
+                <td><span class="talk-label">César (Professor)</span></td>
+                <td><span class="talk-percent">56%</span></td>
+                <td class="talk-time">29 min 26 s</td>
+              </tr>
+              <tr class="row-student">
+                <td><span class="talk-label">Flavio Ferreira</span></td>
+                <td><span class="talk-percent">44%</span></td>
+                <td class="talk-time">23 min 34 s</td>
+              </tr>
+            </tbody>
+          </table>
+          <p class="gloss" style="font-size:0.85rem;margin:8px 0 0;">Estimativa baseada nos trechos legendados de cada pessoa.</p>
+        </section>
+
+        <section>
+          <h2>Homework</h2>
+          <div class="homework">
+            <ol class="lesson-list" style="margin:0;">
+              <li>Ouça os três termos do vocabulário-chave e diga cada frase de exemplo em voz alta.</li>
+              <li>Na gravação, volte a <strong>33:30–37:05</strong> para ouvir as últimas repetições da abertura.</li>
+              <li>Faça duas tentativas de responder <strong lang="en">Tell me about yourself.</strong> Leia na primeira. Na segunda, use só as pistas <strong>Case no Brasil → trabalho na Irlanda</strong>.</li>
+            </ol>
+          </div>
+        </section>
+
+        <section id="proxima-aula" aria-labelledby="titulo-proxima-aula">
+          <h2 id="titulo-proxima-aula">Na próxima aula, a gente vai praticar isso</h2>
+          <div class="panel">
+            <p style="margin-top:0;">Amanhã, 3 de dezembro, vamos retomar sua apresentação e a pronúncia das palavras que você praticou hoje. Depois, vamos usar o <strong>PPF — Past, Present, Future</strong> para falar da sua experiência, da sua rotina e do seu interesse pela vaga.</p>
+            <p><strong>As frases abaixo são sugestões.</strong> Pense no que combina com a sua experiência e traga suas ideias para a aula. Uma ou duas frases para cada pergunta já são suficientes para começar.</p>
+            <ol class="lesson-list">
+              <li><strong>Past + Present · <span lang="en">Tell me about yourself.</span></strong><br>
+                <span lang="en">I worked at Case in Brazil, where I picked tractor parts. Now I work in logistics here in Ireland.</span><br>
+                <span class="gloss">Trabalhei na Case, no Brasil, onde separava peças de trator. Agora trabalho com logística aqui na Irlanda.</span>
+              </li>
+              <li><strong>Present · <span lang="en">What do you do in your current role?</span></strong><br>
+                <span lang="en">I receive goods, check stock and pick orders. I also load and unload trucks.</span><br>
+                <span class="gloss">Recebo mercadorias, confiro o estoque e separo pedidos. Também carrego e descarrego caminhões.</span>
+              </li>
+              <li><strong>Future · <span lang="en">Why are you interested in this role?</span></strong><br>
+                <span lang="en">I already have experience with this kind of work. I’d like to learn more about your products.</span><br>
+                <span class="gloss">Já tenho experiência com esse tipo de trabalho. Gostaria de aprender mais sobre os produtos de vocês.</span>
+              </li>
+            </ol>
+            <div class="practice">
+              <p><strong>Quer ensaiar antes da aula?</strong> Peça ajuda ao <strong>Dr. Eureka</strong> no app. Ele pode usar este pós-aula como referência para te ajudar a montar e praticar suas respostas.</p>
+              <p><em>Dr. Eureka, use meu pós-aula para me ajudar a treinar para a entrevista. Faça uma pergunta por vez em inglês, espere minha resposta e me ajude a deixá-la mais natural.</em></p>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer>
+        <p>© 2025 CZK English • czkenglish@gmail.com</p>
+      </footer>
+    </article>
+  </div>
+  <script>
+  (function(){
+    var host = window.parent === window ? null : window.parent;
+    var active = null, pendingId = 0, acked = false, fallbackTimer = null, audioEl = null;
+
+    function mark(btn, on){
+      if(!btn) return;
+      btn.setAttribute('data-czk-speaking', on ? 'true' : 'false');
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    }
+    function clearActive(){ mark(active, false); active = null; }
+
+    function warn(msg){
+      var box = document.getElementById('czk-audio-msg');
+      if(!box){
+        box = document.createElement('div');
+        box.id = 'czk-audio-msg';
+        box.setAttribute('role', 'status');
+        box.style.cssText = 'position:fixed;left:50%;bottom:16px;transform:translateX(-50%);max-width:92vw;'
+          + 'background:#FBF7F1;color:#5C4530;border:1px solid #E3D5C3;border-radius:10px;padding:10px 14px;'
+          + 'font:600 0.85rem Inter,"Segoe UI",Roboto,Arial,sans-serif;box-shadow:0 6px 18px rgba(0,0,0,.12);z-index:99;';
+        document.body.appendChild(box);
+      }
+      box.textContent = msg;
+      box.style.display = 'block';
+      clearTimeout(warn._t);
+      warn._t = setTimeout(function(){ box.style.display = 'none'; }, 4000);
+    }
+
+    function stopAll(){
+      if(fallbackTimer){ clearTimeout(fallbackTimer); fallbackTimer = null; }
+      if(audioEl){ try{ audioEl.pause(); }catch(e){} audioEl = null; }
+      try{ if(window.speechSynthesis) window.speechSynthesis.cancel(); }catch(e){}
+      if(host){ try{ host.postMessage({ source:'czk-posaula', type:'stop' }, '*'); }catch(e){} }
+      clearActive();
+    }
+
+    function localSpeak(text, btn){
+      var synth = window.speechSynthesis;
+      if(!synth || typeof window.SpeechSynthesisUtterance !== 'function'){
+        warn('Este aparelho ainda não tem voz em inglês.');
+        clearActive();
+        return;
+      }
+      synth.cancel();
+      var u = new SpeechSynthesisUtterance(text);
+      var isPhrase = text.trim().split(/\s+/).length > 1;
+      u.lang = 'en-US'; u.rate = isPhrase ? 0.95 : 0.88; u.pitch = 1;
+      function score(v){
+        var n = /^en[-_]US/i.test(v.lang) ? 100 : 0;
+        if(/natural|neural|premium|enhanced/i.test(v.name)) n += 80;
+        if(/samantha|ava/i.test(v.name)) n += 65;
+        if(/google.*(us|english)|aria/i.test(v.name)) n += 55;
+        if(/zira/i.test(v.name)) n += 35;
+        if(v.localService) n += 5;
+        return n;
+      }
+      var en = synth.getVoices().filter(function(v){ return /^en[-_]/i.test(v.lang); });
+      var pick = en.sort(function(a,b){ return score(b) - score(a); })[0];
+      if(pick) u.voice = pick;
+      u.onstart = function(){ mark(btn, true); };
+      u.onend = function(){ if(active === btn) clearActive(); };
+      u.onerror = function(ev){
+        if(ev.error !== 'canceled' && ev.error !== 'interrupted') warn('Não consegui reproduzir o áudio agora.');
+        if(active === btn) clearActive();
+      };
+      synth.speak(u);
+    }
+
+    function requestSpeech(text, btn){
+      if(!host){ localSpeak(text, btn); return; }
+      acked = false;
+      var id = ++pendingId;
+      try{ host.postMessage({ source:'czk-posaula', type:'speak', id:id, text:text }, '*'); }
+      catch(e){ localSpeak(text, btn); return; }
+      fallbackTimer = setTimeout(function(){
+        if(!acked && active === btn) localSpeak(text, btn);
+      }, 700);
+    }
+
+    function play(btn){
+      var text = (btn.getAttribute('data-czk-say') || '').trim();
+      if(!text) return;
+      var wasActive = (active === btn);
+      stopAll();
+      if(wasActive) return;
+      active = btn; mark(btn, true);
+      // data-czk-audio já aceita um MP3 pronto (voz clonada do professor).
+      var url = btn.getAttribute('data-czk-audio');
+      if(url && /^https:\/\//i.test(url)){
+        audioEl = new Audio(url);
+        audioEl.onended = function(){ if(active === btn) clearActive(); };
+        audioEl.onerror = function(){ if(active === btn) requestSpeech(text, btn); };
+        var p = audioEl.play();
+        if(p && p.catch) p.catch(function(){ if(active === btn) requestSpeech(text, btn); });
+        return;
+      }
+      requestSpeech(text, btn);
+    }
+
+    window.addEventListener('message', function(ev){
+      var d = ev.data;
+      if(!d || d.source !== 'czk-app' || d.id !== pendingId) return;
+      if(d.type === 'speak-ack'){ acked = true; if(fallbackTimer){ clearTimeout(fallbackTimer); fallbackTimer = null; } return; }
+      if(d.type === 'speak-start'){ mark(active, true); return; }
+      if(d.type === 'speak-end'){ clearActive(); return; }
+      if(d.type === 'speak-error'){ warn('Este aparelho ainda não tem voz em inglês.'); clearActive(); }
+    });
+
+    document.addEventListener('click', function(ev){
+      var t = ev.target;
+      if(!t || !t.closest) return;
+      var btn = t.closest('[data-czk-say]');
+      if(btn){ ev.preventDefault(); play(btn); return; }
+      var pr = t.closest('[data-czk-action="print"]');
+      if(pr){ ev.preventDefault(); try{ window.print(); }catch(e){} }
+    });
+  })();
+  </script>
+</body>
+</html>
