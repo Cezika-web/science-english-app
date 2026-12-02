@@ -360,6 +360,8 @@
 <script type="text/babel" data-presets="react" src="plano.jsx?v=94"></script>
 <script type="text/babel" data-presets="react" src="trilha.jsx?v=94"></script>
 <script type="text/babel" data-presets="react" src="novidades.jsx?v=94"></script>
+<script type="text/babel" data-presets="react" src="resumo-share.jsx?v=96"></script>
+<script type="text/babel" data-presets="react" src="resumo.jsx?v=96"></script>
 <script type="text/babel" data-presets="react">
 const FB_CONFIG = {
   apiKey:            "AIzaSyDgDlLyU15p8wQ1YtCN8NebGes_oq3atU8",
@@ -430,7 +432,7 @@ async function getFB() {
 // Falha de gravação (regra ainda não publicada, sem rede) nunca aparece para o aluno.
 const CzkUsage = (() => {
   // Versão do app que vai junto com o uso (para saber quem ainda roda versão velha). Mantenha igual ao CACHE do sw.js.
-  const APP_BUILD = 'v85';
+  const APP_BUILD = 'v96';
   const TICK = 1000, MIN_STEP = 200, FLUSH = 60000, NEW_VISIT = 30 * 60000;
   const BLIND_CAP = 10 * 60000, HOLD_CAP = 15 * 60000, MAX_FAILS = 5;
   const READ_MS = 180000;                 // maior pausa aceita na leitura do pós-aula (igual a LEITURA_SEG do adesao.js)
@@ -3375,7 +3377,7 @@ function PalavraDoDia({ vocab }) {
   );
 }
 
-function HomeTab({ student, posaulas, activities, onOpenPost, onGoActivities, adesao, onOpenAdesao, vocab }) {
+function HomeTab({ student, posaulas, activities, onOpenPost, onGoActivities, adesao, onOpenAdesao, vocab, resumo, onOpenResumo }) {
   const latest = posaulas[0] || null;
   const trLatest = latest ? TRILHAS[postTrilha(latest)] : null;   // a última aula é da trilha? Então o cartão ganha a cor dela.
   const [openGroups, setOpenGroups] = useState({});
@@ -3465,6 +3467,9 @@ function HomeTab({ student, posaulas, activities, onOpenPost, onGoActivities, ad
   return (
     <div className="scroll-area" style={{ padding: '16px 16px 8px', width: '100%', maxWidth: '100%', minWidth: 0, boxSizing: 'border-box', overflowX: 'hidden' }}>
       <InstallBanner />
+
+      {/* Resumo anual (resumo.jsx): só existe depois da data que o professor definiu e se o resumo do aluno estiver pronto */}
+      {typeof ResumoBanner === 'function' && resumo && <ResumoBanner resumo={resumo} onOpen={onOpenResumo} />}
 
       {/* Meta de estudo de hoje (aparece depois da liberação da Adesão): toque abre a página de adesão */}
       <div className="h-grid">
@@ -6566,6 +6571,13 @@ function App() {
     CzkUsage.setBucket({ area: usageArea, item: usageItem, blind: usageBlind });
   }, [usageArea, usageItem, usageBlind]);
   const adesao = useAdesaoData(student, posaulas, activities, tab, extras);   // meta de estudo e adesão (Início, Progresso e a página)
+  // Resumo anual (resumo.jsx). O typeof protege todo mundo caso o arquivo não carregue; o hook é chamado sempre na mesma ordem.
+  const resumo = typeof useResumoAnual === 'function' ? useResumoAnual(student, mirror) : null;
+  const [resumoAberto, setResumoAberto] = useState(null);   // null = fechado; { startId } = aberto
+  const resumoLink = useRef(new URLSearchParams(window.location.search).get('resumo') === '1');   // vindo do push: abre sozinho uma vez
+  useEffect(() => {
+    if (resumo?.pronto && resumoLink.current) { resumoLink.current = false; setResumoAberto({}); }
+  }, [resumo?.pronto]);
   // Atividades das aulas da trilha ficam só na aba da trilha; as demais telas (Início, plano, confete) usam só a lista geral.
   // Progresso e adesão continuam contando tudo, porque medem o estudo da aluna, não a lista.
   const tipoTrilhaAluno = student?.trilha?.tipo || '';
@@ -6898,6 +6910,7 @@ function App() {
         pixKey: dadosEscola.pixKey || '',
         escolaAdesao: dadosEscola.adesao || null,   // metas, coleta e data de liberação da Adesão
         escolaAssistente: dadosEscola.assistente === true,   // o professor liberou o assistente de dúvidas para esta escola
+        escolaResumo: dadosEscola.resumo || null,   // Resumo anual: data de liberação (liberarEm), slides e cartões que o aluno pode compartilhar (resumo.jsx)
       }));
     }
     await loadCourseReviews(dadosSeguros, fb, uid, dadosEscola);
@@ -7280,7 +7293,7 @@ function App() {
   // Chamada de três jeitos: botão/miniatura (recebe o clique, sem exercício) ou bolinha de exercício (recebe {enunciado, item}).
   const abrirAssistente = (ex) => { setExercicioDuvida(ex && typeof ex.item === 'string' ? ex : null); setDuvidaGeral(true); };   // no espelho abre só para ver: a folha usa resposta de exemplo (cfg.previa)
   const emAtividade = !!(openActivity || openPart || openExtra || readerPost);   // aqui ela também fica à mão, por cima da atividade
-  const assistenteBloqueado = !!(adesaoPage || openCorrecao || challengeView);   // no desafio e na correção, não
+  const assistenteBloqueado = !!(adesaoPage || openCorrecao || challengeView || resumoAberto);   // no desafio, na correção e no resumo, não
   // Nas telas principais: botão flutuante. Dentro das atividades ela vem no cabeçalho (ao lado do X), sem cobrir nada.
   const mostraBotaoIA = assistenteDoAluno && !assistenteBloqueado && !duvidaGeral && !emAtividade && !planoCfg && tab !== 'perfil';
   const contextoAssistente = openPart ? [openActivity?.title, openPart.title].filter(Boolean).join(' — ')
@@ -7377,7 +7390,7 @@ function App() {
         ) : (<>
         {adesaoPage && <AdesaoPage adesao={adesao} student={student} startDay={adesaoPage.dia} onClose={() => setAdesaoPage(null)} onPerfil={() => { setAdesaoPage(null); setTab('perfil'); }}
           onGo={kind => { setAdesaoPage(null); if (kind === 'vocab') setTab('vocab'); else if (kind === 'aulas') setTab('aulas'); else if (posaulas[0]) handleOpenPost(posaulas[0]); else setTab('aulas'); }} />}
-        {!adesaoPage && tab === 'home'   && <HomeTab   vocab={vocab} student={student} posaulas={posaulas} activities={activitiesGerais} onOpenPost={handleOpenPost} onGoActivities={handleGoActivities} adesao={adesao} onOpenAdesao={dia => setAdesaoPage({ dia })} />}
+        {!adesaoPage && tab === 'home'   && <HomeTab   vocab={vocab} student={student} posaulas={posaulas} activities={activitiesGerais} onOpenPost={handleOpenPost} onGoActivities={handleGoActivities} adesao={adesao} onOpenAdesao={dia => setAdesaoPage({ dia })} resumo={resumo} onOpenResumo={() => setResumoAberto({})} />}
         {!adesaoPage && tab === 'aulas'  && <AulasTab  activities={activitiesGerais} activitiesTrilha={activitiesTrilha} onOpenActivity={handleOpenActivity} onContinueActivity={handleContinueActivity} extras={extras} onOpenExtra={setOpenExtra} onOpenCorrecao={(wk, acts) => setOpenCorrecao({ wk, acts })} onOpenChallenge={(challenge) => { setSelectedChallenge(challenge || null); setChallengeView('hub'); }} challengeSimulation={combinedChallengeSimulation} challengeState={challengeState} challengeEnabled={challengePreviewAccess} trilhaProps={trilhaProps} />}
         {!adesaoPage && tab === 'progresso' && <ProgressTab adesao={adesao} onOpenAdesao={dia => setAdesaoPage({ dia })} student={student} posaulas={posaulas} activities={activities} reviewReports={reviewReports} onOpenReview={openReviewResult} challengeSimulation={combinedChallengeSimulation} challengeState={challengeState} challengeEnabled={challengePreviewAccess} onOpenChallenge={() => { setSelectedChallenge(null); setChallengeView('hub'); }} />}
         {!adesaoPage && tab === 'vocab'  && <VocabTab vocab={vocab} onViewChange={setVocabView} />}
@@ -7400,6 +7413,10 @@ function App() {
         aulasSemana={lessonDaysFromStudent(student, posaulas).size} durMin={Number(student?.aulaDuracao) > 0 ? Number(student.aulaDuracao) : 60}
         onSalvarMetas={patchStudent} onFim={() => fecharNovidade('adesao')}
         onVer={() => { fecharNovidade('adesao'); setAdesaoPage({ dia: null }); }} />}
+
+      {/* Resumo anual: a história em tela cheia (resumo.jsx). Só abre com o resumo do aluno pronto. */}
+      {resumoAberto && resumo?.pronto && typeof ResumoApp === 'function' &&
+        <ResumoApp resumo={resumo} student={student} mirror={mirror} startId={resumoAberto.startId} onClose={() => setResumoAberto(null)} />}
 
       {!mirror && student?.avisoCobranca?.ativo && !avisoCobrancaFechado &&
         <AvisoCobranca aviso={student.avisoCobranca} nome={student.firstName || ''} onClose={confirmarAvisoCobranca} />}

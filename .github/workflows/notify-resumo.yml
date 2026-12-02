@@ -1,0 +1,39 @@
+name: Notify students - annual summary (resumo anual)
+
+on:
+  schedule:
+    # A cada 15 minutos. Só faz algo quando a data de liberação do resumo (schools/{escola}.resumo.liberarEm) chegou
+    # e a escola ainda não foi avisada. Fora disso termina em segundos sem enviar nada.
+    - cron: '*/15 * * * *'
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Só mostrar o que enviaria (1 = sim, 0 = enviar de verdade)'
+        required: false
+        default: '1'
+
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        run: pip install google-auth requests
+
+      - name: Run tests of the notification rules
+        run: python .github/scripts/test_notify_resumo.py
+
+      - name: Notify students that the summary is ready
+        env:
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+          # Disparo manual vem com dry_run=1 por padrão (seguro); o agendamento não define nada e envia de verdade.
+          DRY_RUN: ${{ github.event.inputs.dry_run == '1' && '1' || '0' }}
+        run: python .github/scripts/notify_resumo.py

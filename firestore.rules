@@ -239,7 +239,7 @@ service cloud.firestore {
       allow create, delete: if isAdmin();
       allow update: if isAdmin() || (
         resource.data.ownerEmail == email()
-        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['fcmTokens', 'adesao'])
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['fcmTokens', 'adesao', 'resumo'])
       );
 
       match /avisos/{avisoId} {
@@ -480,6 +480,24 @@ service cloud.firestore {
         allow update: if isOwnStudent(uid) && usageDayIsSafe(day)
           && request.resource.data.secs.get('total', 0) >= resource.data.secs.get('total', 0);
         allow delete: if managesStudent(uid);
+      }
+
+      // Resumo anual (estilo "Wrapped"): UM documento por ano (`2026`), calculado e gravado pela equipe (painel, aba "Resumo anual").
+      // O aluno lê o próprio resumo e só pode registrar que viu, o placar do quiz e quantas vezes compartilhou, com limites.
+      // A data de liberação fica em schools/{escola}.resumo.liberarEm (o app só mostra depois dela).
+      match /resumo/{ano} {
+        allow read: if isOwnStudent(uid) || managesStudent(uid);
+        allow write: if managesStudent(uid);
+        allow update: if isOwnStudent(uid)
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['vistoEm', 'quizAcertos', 'compartilhou'])
+          && (!request.resource.data.diff(resource.data).affectedKeys().hasAny(['vistoEm'])
+              || request.resource.data.vistoEm == request.time)
+          && (!request.resource.data.diff(resource.data).affectedKeys().hasAny(['quizAcertos'])
+              || (request.resource.data.quizAcertos is int
+                  && request.resource.data.quizAcertos >= 0 && request.resource.data.quizAcertos <= 3))
+          && (!request.resource.data.diff(resource.data).affectedKeys().hasAny(['compartilhou'])
+              || (request.resource.data.compartilhou is int
+                  && request.resource.data.compartilhou >= 0 && request.resource.data.compartilhou <= 500));
       }
 
       // Toda subcoleção nova nasce fechada para o aluno até ganhar uma regra

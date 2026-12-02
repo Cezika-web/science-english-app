@@ -1001,6 +1001,7 @@
           <button class="tab" data-tab="challenge"><span class="ic">🏆</span><span class="lb">Desafio</span></button>
           <button class="tab" data-tab="duelos"><span class="ic">⚔️</span><span class="lb">Duelos e duplas</span></button>
           <button class="tab" data-tab="adesao"><span class="ic">📈</span><span class="lb">Adesão</span></button>
+          <button class="tab" data-tab="resumo"><span class="ic">✨</span><span class="lb">Science Highlights</span></button>
           <button class="tab" data-tab="avisos"><span class="ic">📣</span><span class="lb">Avisos</span></button>
           <button class="tab tab-review" data-tab="avaliacoes">
             <span class="row1"><span class="ic">⭐</span><span class="lb">Avaliações</span></span>
@@ -1098,6 +1099,11 @@
       <!-- ADESÃO: quanto cada aluno está envolvido no curso (admin/adesao-admin.js) -->
       <div class="tab-panel" id="tab-adesao">
         <div id="adesao-root"><div class="loading">Abra esta aba para carregar a adesão dos alunos.</div></div>
+      </div>
+
+      <!-- RESUMO ANUAL (estilo "Wrapped"): calcula e grava o resumo de cada aluno (admin/resumo-admin.js + ../resumo-calc.js) -->
+      <div class="tab-panel" id="tab-resumo">
+        <div id="resumo-root"><div class="loading">Abra esta aba para carregar o resumo anual.</div></div>
       </div>
 
       <!-- DESAFIO SEMANAL -->
@@ -2671,6 +2677,7 @@
   </div>
 
   <script src="../adesao.js"></script>
+  <script src="../resumo-calc.js"></script>
   <script type="module">
     import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js';
     import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged, createUserWithEmailAndPassword }
@@ -6774,6 +6781,7 @@
         if (tab.dataset.tab === 'challenge') loadChallengeAdmin();
         if (tab.dataset.tab === 'duelos') carregarDuelos();
         if (tab.dataset.tab === 'adesao') loadAdesaoAdmin();
+        if (tab.dataset.tab === 'resumo') loadResumoAdmin();
         if (tab.dataset.tab === 'calendar') loadCalendar();
         if (tab.dataset.tab === 'finance') loadFinance();
         if (tab.dataset.tab === 'curso') carregarCurso();
@@ -6793,8 +6801,8 @@
     // Quem administra a escola vê a interface dela — inclusive o César, ao
     // trocar de escola no seletor do topo.
     const ABAS_POR_MODO = {
-      manual:    ['students', 'groups', 'calendar', 'finance', 'challenge', 'duelos', 'adesao', 'creditos', 'posaula', 'processos', 'publish', 'correct', 'vocab', 'extras', 'curso', 'eurekia', 'falas', 'lab', 'avisos', 'avaliacoes', 'add', 'exalunos', 'pendencias'],
-      assistido: ['students', 'groups', 'calendar', 'finance', 'challenge', 'duelos', 'adesao', 'creditos', 'posaula', 'processos', 'publish', 'extras', 'avisos', 'avaliacoes', 'add', 'exalunos', 'pendencias'],
+      manual:    ['students', 'groups', 'calendar', 'finance', 'challenge', 'duelos', 'adesao', 'resumo', 'creditos', 'posaula', 'processos', 'publish', 'correct', 'vocab', 'extras', 'curso', 'eurekia', 'falas', 'lab', 'avisos', 'avaliacoes', 'add', 'exalunos', 'pendencias'],
+      assistido: ['students', 'groups', 'calendar', 'finance', 'challenge', 'duelos', 'adesao', 'resumo', 'creditos', 'posaula', 'processos', 'publish', 'extras', 'avisos', 'avaliacoes', 'add', 'exalunos', 'pendencias'],
     };
 
     function modoDaEscolaAtual() {
@@ -10211,6 +10219,27 @@
         return Promise.resolve();
       }
       return adesaoAdmin.load().catch(e => console.error('Aba Adesão:', e));
+    }
+
+    // Aba Resumo anual (admin/resumo-admin.js): calcula o "Wrapped" de cada aluno (../resumo-calc.js) e grava em students/{uid}/resumo/{ano}.
+    // Também por import(): se falhar, só esta aba some.
+    let resumoAdmin = null;
+    import('./resumo-admin.js').then(modulo => {
+      resumoAdmin = modulo.initResumoAdmin({
+        db, collection, getDocs, getDoc, doc, setDoc, updateDoc, serverTimestamp, deleteField,
+        getEscola: () => escolaAtual,
+        getRows: () => pendLinhasAtuais,
+        recarregarAlunos: () => loadStudents(),
+        // &resumo=1: o app abre direto na história do resumo (sem precisar tocar no banner da tela inicial). Modo espelho: nada é gravado.
+        abrirEspelho: uid => window.open('../?mirror=' + encodeURIComponent(uid) + '&resumo=1', '_blank'),
+      });
+    }).catch(e => console.error('Aba Resumo anual indisponível:', e));
+    function loadResumoAdmin() {
+      if (!resumoAdmin) {
+        document.getElementById('resumo-root').innerHTML = '<div class="loading">A aba Science Highlights não carregou. Recarregue a página (Ctrl+F5).</div>';
+        return Promise.resolve();
+      }
+      return resumoAdmin.load().catch(e => console.error('Aba Resumo anual:', e));
     }
     function pendRecalcularComAgenda() {
       if (!pendLinhasAtuais.length) return;
