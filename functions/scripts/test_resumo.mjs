@@ -115,6 +115,17 @@ ok('computeStudent: evolução, exercícios, uso e Desafio de um aluno', () => {
   assert.ok(x.palavras.total === 4 && x.palavras.top[0].n >= 1);
   assert.ok(x.gramatica === null || x.gramatica.length >= 2);
 });
+ok('slide do erro: só frase em inglês; anotação de aula e engano de informação ficam de fora', () => {
+  const notas = corr('Inverter nephew e niece', 'Nephew = sobrinho') + corr('k-nife', 'naif') + corr('Ler guess como “convidado”.', 'guess = palpite; guest = convidado.')
+    + corr('The Art Institute is between Madison Street and Jackson.', 'The Art Institute is between Monroe Street and Jackson.')
+    + corr('There is a concert at Soldier Field on Sunday.', 'There is a Bears game at Soldier Field on Sunday at three.');
+  const aluno = (extra) => ({ student: { uid: 'e', firstName: 'e' }, posts: [{ id: 'p', classDate: D('2026-08-10'), html: `<section><h2>🚨 Correções importantes</h2>${notas}${extra}</section>` }], activities: [], vocab: [], usage: [], desafio: [] });
+  assert.equal(R.computeStudent(aluno(''), { ano: 2026 }).erro, null);
+  const x = R.computeStudent(aluno(corr('I don’t have hungry.', 'I’m not hungry.')), { ano: 2026 });
+  assert.equal(x.erro.de, 'I don’t have hungry.'); assert.equal(x.erro.para, 'I’m not hungry.');
+  const y = R.computeStudent(aluno(corr('She like rock." / "I like stay my home.', 'She likes rock." / "I like to stay home.')), { ano: 2026 });
+  assert.equal(y.erro.de, 'She like rock.'); assert.equal(y.erro.para, 'She likes rock.');
+});
 ok('evolução exige exercícios suficientes em cada mês', () => {
   const x = R.computeStudent(mkAluno('bia', { certas: 5, erros: 2 }), { ano: 2026, evoMinEx: 30 });
   assert.equal(x.evolucao, null);

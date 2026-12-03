@@ -234,6 +234,66 @@
     }
     return out;
   }
+  // "Erro que virou aprendizado": só vale uma FRASE em inglês que saiu errada ao lado da mesma frase corrigida.
+  // Ficam de fora as anotações da aula (pronúncia, vocabulário, explicação em português) e os enganos de informação
+  // do exercício (nome de rua, dia do show), em que a frase não tinha erro de inglês.
+  function conjunto(s) { var o = Object.create(null); s.split(' ').forEach(function (w) { o[w] = 1; }); return o; }
+  var PT_NOTA = conjunto('que não uma um como com para por dos das os ou é de o e eu ela ele você dizer falar usar ler confundir inverter tratar pronunciar associar esquecer traduzir interpretar levar acrescentar definir entender escrever faltou troca trocar trocada palavra letra frase aula ordem sentido');
+  var GRAMATICAIS = conjunto('a an the to of from in on at for with by than do does did done is are am was were be been being have has had will would can could should shall may might must not no i you he she it we they me him her us them my your his its our their there this that these those some any much many how what why who where when which more most one ago since about into then too very also');
+  var IRREGULARES = Object.create(null);
+  ('take took taken|go went gone|buy bought|see saw seen|come came|get got gotten|give gave given|make made|say said|think thought|teach taught|eat ate eaten|drink drank drunk|speak spoke spoken|write wrote written|drive drove driven|know knew known|find found|leave left|lose lost|sell sold|tell told|feel felt|keep kept|sleep slept|meet met|run ran|sit sat|win won|fly flew flown|swim swam|grow grew grown|wear wore worn|break broke broken|choose chose chosen|forget forgot forgotten|begin began begun|bring brought|catch caught|fight fought|build built|send sent|spend spent|pay paid|hear heard|hold held|stand stood|child children|man men|woman women|person people|tooth teeth|foot feet|good better best|bad worse worst')
+    .split('|').forEach(function (g, i) { g.split(' ').forEach(function (w) { IRREGULARES[w] = i + 1; }); });
+  function palavrasDe(s) { return plain(s).split(/[^a-zà-ú0-9'-]+/).filter(Boolean); }
+  function semContracao(s) {
+    return palavrasDe(plain(s).replace(/\bcan't\b/g, 'can not').replace(/\bwon't\b/g, 'will not').replace(/n't\b/g, ' not').replace(/'m\b/g, ' am').replace(/'re\b/g, ' are')
+      .replace(/'ll\b/g, ' will').replace(/'ve\b/g, ' have').replace(/'d\b/g, ' would').replace(/\b(it|he|she|that|there|what|who|where|how)'s\b/g, '$1 is'));
+  }
+  function mesmaPalavra(x, y) {   // a mesma palavra em outra forma: like/likes, talk/talked, take/took
+    if (x === y || (IRREGULARES[x] && IRREGULARES[x] === IRREGULARES[y])) return true;
+    if (x[0] !== y[0]) return false;
+    var p = 0; while (p < x.length && x[p] === y[p]) p++;
+    var menor = Math.min(x.length, y.length);
+    return p >= 3 && p >= menor - 2 && Math.abs(x.length - y.length) <= 3;
+  }
+  function diferencas(a, b) {   // o que só existe de um lado (maior sequência comum de palavras)
+    var t = [], i, j;
+    for (i = a.length; i >= 0; i--) { t[i] = []; for (j = b.length; j >= 0; j--) t[i][j] = i === a.length || j === b.length ? 0 : a[i] === b[j] ? 1 + t[i + 1][j + 1] : Math.max(t[i + 1][j], t[i][j + 1]); }
+    var soA = [], soB = []; i = 0; j = 0;
+    while (i < a.length || j < b.length) {
+      if (i < a.length && j < b.length && a[i] === b[j]) { i++; j++; }
+      else if (j >= b.length || (i < a.length && t[i + 1][j] >= t[i][j + 1])) soA.push(a[i++]);
+      else soB.push(b[j++]);
+    }
+    return { comum: t[0][0], soA: soA, soB: soB };
+  }
+  var VARIACOES = /💡|✅|❌|\s•\s|["”]\s*(?:\/|\||e|ou|x|×)\s*["“]|\s[\/|]\s/;
+  function primeiraVersao(s) {   // quando a correção lista variações ('uma" / "outra'), fica só a primeira
+    return cleanSide(String(s || '').split(VARIACOES)[0]);
+  }
+  function temNota(s) { return palavrasDe(s).some(function (x) { return PT_NOTA[x]; }); }
+  function ehFrase(s) {
+    if (!s || s.length > 70 || /[=→≠×+\/|\[\]“”"«»‘]|(…|\.\.\.)(?![\s?!.]*$)|[A-Z]{2,}-|-[A-Z]{2,}/.test(s)) return false;
+    var sem = s.replace(/\bRio (de|Grande do) [A-Z]\w+/g, 'Rio');
+    return palavrasDe(sem).length >= 3 && !temNota(sem);
+  }
+  function fraseDeErro(c) {
+    // a segunda variação é uma anotação ("ordem trocada") = a explicação fala dela, não da frase
+    if (String(c.wrong || '').split(VARIACOES).slice(1).some(temNota) || /n[ãa]o\s+(est[áa]|[ée])\s+errad|os dois (existem|est[ãa]o)/i.test(c.why || '')) return null;
+    var de = primeiraVersao(c.wrong), para = primeiraVersao(c.right);
+    if (!ehFrase(de) || !ehFrase(para)) return null;
+    var a = semContracao(de), b = semContracao(para), d = diferencas(a, b), mudou = d.soA.length + d.soB.length;
+    if (!mudou || mudou > 6 || d.comum < 2 || d.comum < Math.min(a.length, b.length) / 2) return null;
+    function semPar(lista, outra) { return lista.filter(function (x) { return !GRAMATICAIS[x] && !outra.some(function (y) { return mesmaPalavra(x, y); }); }).length; }
+    // palavra nova que não é gramática nem outra forma de uma que saiu = mudou o assunto, não o inglês
+    return semPar(d.soB, d.soA) === 0 && semPar(d.soA, d.soB) <= 1 ? { de: de, para: para } : null;
+  }
+  function encurtar(s, max) {   // tira o espaço que sobra antes da pontuação, põe maiúscula e corta em fim de frase
+    s = String(s || '').replace(/\s+([.,;:!?)])(?=\s|$|[)"”])/g, '$1').replace(/([(“])\s+/g, '$1').trim();
+    s = s.charAt(0).toUpperCase() + s.slice(1);
+    if (s.length <= max) return s;
+    var c = s.slice(0, max), fim = Math.max(c.lastIndexOf('. '), c.lastIndexOf('! '), c.lastIndexOf('? '));
+    return fim > 60 ? c.slice(0, fim + 1) : c.slice(0, c.lastIndexOf(' ')).replace(/[\s,;:(—–-]+$/, '') + '…';
+  }
   function topicOf(p) {
     if (p.topic) return String(p.topic);
     var h = String(p.html || '').match(/<h1[^>]*>([\s\S]*?)<\/h1>/i);
@@ -325,12 +385,12 @@
     var temas = THEMES.filter(function (t) { return temaN[t.id]; }).map(function (t) { return { tema: t.nome, n: temaN[t.id] }; }).sort(function (a, b) { return b.n - a.n; }).slice(0, 4);
     out.gramatica = temaTot >= 3 && temas.length >= 2 ? temas.map(function (t) { return { tema: t.tema, pct: Math.round(100 * t.n / temaTot) }; }) : null;
 
-    // erro que virou aprendizado: a PRIMEIRA correção curta e clara das pós-aulas
+    // erro que virou aprendizado: a PRIMEIRA frase em inglês que saiu errada nas pós-aulas (sem nenhuma, não há slide)
     out.erro = null;
     for (var i = 0; i < allCorr.length; i++) {
-      var c = allCorr[i].c;
-      if (c.wrong && c.right && c.wrong.length <= 70 && c.right.length <= 70 && plain(c.wrong) !== plain(c.right) && !/=/.test(c.wrong)) {
-        out.erro = { de: c.wrong, para: c.right, tema: c.title, explica: c.why ? c.why.slice(0, 180) : '', mes: MESES[brt(allCorr[i].d).getUTCMonth()] };
+      var c = allCorr[i].c, f = fraseDeErro(c);
+      if (f) {
+        out.erro = { de: f.de, para: f.para, tema: c.title, explica: encurtar(c.why, 180), mes: MESES[brt(allCorr[i].d).getUTCMonth()] };
         break;
       }
     }

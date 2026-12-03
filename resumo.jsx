@@ -579,7 +579,7 @@ function resumoSlides(d, cfg) {
     deco: () => <>{rsmBlob('#16A34A', 260, '55%', '-90px', .35)}{rsmBlob('#BEF264', 120, '-40px', '78%', .25, 1)}</>,
     body: () => <>
       <div className="rsm-k rsm-rise">Um erro que virou aprendizado</div>
-      <h2 className="rsm-h rsm-rise" style={rsmDlay(1)}>Em {d.erro.mes} você escreveu assim…</h2>
+      <h2 className="rsm-h rsm-rise" style={rsmDlay(1)}>Em {d.erro.mes}, saiu assim na aula…</h2>
       <div className="rsm-vs">
         <div className="rsm-say-card rsm-bad rsm-rise" style={rsmDlay(2)}><small>❌ Antes</small><b>{d.erro.de}</b></div>
         <div className="rsm-arrow rsm-rise" style={rsmDlay(3)}>⬇</div>
