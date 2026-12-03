@@ -425,8 +425,19 @@ function rsmInjectCss() {
 }
 
 /* ───────── dados: liberação + documento do aluno ───────── */
+// Prévia do painel (👁 Ver, admin/resumo-admin.js): o painel calcula com os dados de agora e deixa o resumo no localStorage (mesmo
+// site), sem gravar nada no banco. Só vale no modo espelho (professor logado) e com ?previa=1.
+function rsmLerPrevia(uid, mirror) {
+  if (!mirror || !uid) return null;
+  try {
+    if (new URLSearchParams(window.location.search).get('previa') !== '1') return null;
+    const p = JSON.parse(localStorage.getItem('czk-previa-resumo:' + uid) || 'null');
+    return p && p.doc && p.cfg ? p : null;
+  } catch (e) { return null; }
+}
 function useResumoAnual(student, mirror) {
-  const cfg = student && student.escolaResumo ? student.escolaResumo : null;
+  const previa = React.useMemo(() => rsmLerPrevia(student && student.uid, mirror), [student && student.uid, mirror]);
+  const cfg = previa ? previa.cfg : (student && student.escolaResumo ? student.escolaResumo : null);
   const ano = Number(cfg && cfg.ano) || 2026;
   const quando = cfg && cfg.liberarEm ? new Date(cfg.liberarEm) : null;
   const quandoMs = quando && !isNaN(quando) ? quando.getTime() : 0;
@@ -444,6 +455,7 @@ function useResumoAnual(student, mirror) {
   }, [quandoMs, liberado]);
   React.useEffect(() => {
     if (!visivel) return undefined;
+    if (previa) { setDoc2(previa.doc); return undefined; }
     let cancelado = false;
     (async () => {
       try {
@@ -453,7 +465,7 @@ function useResumoAnual(student, mirror) {
       } catch (e) { if (!cancelado) setDoc2(null); }
     })();
     return () => { cancelado = true; };
-  }, [visivel, student && student.uid, ano]);
+  }, [visivel, student && student.uid, ano, previa]);
   const slidesCfg = cfg && Array.isArray(cfg.slides) ? cfg.slides : RSM_SHARE_PADRAO;
   const cartoesCfg = cfg && Array.isArray(cfg.cartoes) ? cfg.cartoes : RSM_CARTOES_PADRAO;
   return { cfg, ano, liberado, visivel, doc: visivel ? doc : undefined, pronto: !!(visivel && doc), slidesCfg, cartoesCfg };

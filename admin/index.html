@@ -10224,7 +10224,7 @@
     // Aba Resumo anual (admin/resumo-admin.js): calcula o "Wrapped" de cada aluno (../resumo-calc.js) e grava em students/{uid}/resumo/{ano}.
     // Também por import(): se falhar, só esta aba some.
     let resumoAdmin = null;
-    import('./resumo-admin.js').then(modulo => {
+    import('./resumo-admin.js?v=98').then(modulo => {
       resumoAdmin = modulo.initResumoAdmin({
         db, collection, getDocs, getDoc, doc, setDoc, updateDoc, serverTimestamp, deleteField,
         getEscola: () => escolaAtual,

@@ -5,7 +5,8 @@
  * (o mesmo dos testes). O ranking é "entre todos os alunos da escola", por isso precisa de todos de uma vez.
  *
  * Passo a passo na tela:  1) Calcular  →  2) Gravar  →  3) (data de liberação) o aluno passa a ver.
- * Antes da data o aluno não vê nada; o professor vê pelo "👁 Ver como o aluno" (modo espelho).
+ * "👁 Ver" mostra o resumo como o aluno vai ver: calcula com os dados de agora (se ainda não calculou) e abre o app em modo
+ * espelho dentro do painel. NÃO grava nada: o resumo calculado vai pelo localStorage (`czk-previa-resumo:{uid}`, ?previa=1).
  *
  * Configuração em `schools/{escola}.resumo`:
  *   ano, liberarEm (ISO com -03:00; vazio = desligado), push (avisar quando liberar), pushEm (preenchido pela GitHub Action),
@@ -35,7 +36,7 @@ export function initResumoAdmin(ctx) {
 
   const S = {
     loaded: false, loading: false, error: '', msg: null,                 // msg: { t:'ok'|'erro', x:'texto' }
-    ano: ANO, cfg: {}, rows: [], exist: {}, calc: null, busy: '', prog: '', mudou: false, editUid: null,
+    ano: ANO, cfg: {}, rows: [], exist: {}, calc: null, busy: '', prog: '', mudou: false, editUid: null, previa: null,
   };
   let F = { liberarEm: '', push: true, slides: SLIDES.map(s => s[0]), cartoes: CARTOES.map(c => c[0]), talkMin: R.DEFAULTS.talkMin, excluir: [] };
 
@@ -94,6 +95,20 @@ export function initResumoAdmin(ctx) {
   #resumo-root details.czrs-how summary{font-weight:800;cursor:pointer}
   #resumo-root details.czrs-how ul{margin:10px 0 0 18px;display:grid;gap:5px;color:#334155;font-size:.88rem}
   #resumo-root .czrs-load{padding:24px;text-align:center;color:var(--muted)}
+  .czrs-pv{position:fixed;inset:0;z-index:4000;background:rgba(15,23,36,.74);display:flex;align-items:center;justify-content:center;padding:10px}
+  .czrs-pv-box{display:flex;flex-direction:column;width:min(420px,100%);height:min(900px,97vh);background:#0f1724;border-radius:22px;overflow:hidden;box-shadow:0 30px 70px rgba(0,0,0,.5)}
+  .czrs-pv-hd{display:flex;align-items:center;gap:6px;padding:9px 10px;color:#fff}
+  .czrs-pv-hd button{border:0;background:rgba(255,255,255,.13);color:#fff;border-radius:10px;width:36px;height:36px;font-family:inherit;font-size:17px;font-weight:800;cursor:pointer;flex-shrink:0}
+  .czrs-pv-hd button:hover{background:rgba(255,255,255,.24)}
+  .czrs-pv-nm{flex:1;min-width:0;text-align:center}
+  .czrs-pv-nm b{display:block;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .czrs-pv-nm small{display:block;font-size:11.5px;opacity:.65}
+  .czrs-pv-tela{flex:1;position:relative;background:#000;min-height:0}
+  .czrs-pv-tela iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#000}
+  .czrs-pv-msg{position:absolute;inset:0;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:28px;text-align:center;color:#fff;font-size:14px;font-weight:600;line-height:1.5;background:#0f1724}
+  .czrs-pv-spin{width:34px;height:34px;border-radius:50%;border:4px solid rgba(255,255,255,.2);border-top-color:#BEF264;animation:czrs-girar 1s linear infinite}
+  @keyframes czrs-girar{to{transform:rotate(360deg)}}
+  .czrs-pv-pe{padding:9px 14px;font-size:11.5px;line-height:1.4;color:rgba(255,255,255,.72);text-align:center}
   @media(max-width:1100px){
     #resumo-root .czrs-tr{grid-template-columns:1fr auto;row-gap:4px}
     #resumo-root .czrs-tr.hd{display:none}
@@ -111,6 +126,7 @@ export function initResumoAdmin(ctx) {
     if (S.loaded && !force) { render(); return; }
     S.loading = true; S.error = '';
     injectCss();
+    limparPrevias();
     if (root() && !S.loaded) root().innerHTML = '<div class="czrs-load">Carregando o resumo anual...</div>';
     try {
       let rows = ctx.getRows();
@@ -146,7 +162,11 @@ export function initResumoAdmin(ctx) {
     let i = 0;
     await Promise.all(Array.from({ length: Math.min(n, items.length) }, async () => { while (i < items.length) { const k = i++; await fn(items[k], k); } }));
   }
-  function setProg(t) { S.prog = t; const el = document.getElementById('czrs-prog'); if (el) el.textContent = t; }
+  function setProg(t) {
+    S.prog = t;
+    const el = document.getElementById('czrs-prog'); if (el) el.textContent = t;
+    const pv = document.getElementById('czrs-pv-prog'); if (pv && t && S.busy === 'calc') pv.textContent = 'Calculando com os dados de agora (só na primeira vez)... ' + t;
+  }
 
   /* ───────── passo 1: ler os dados de cada aluno e calcular ───────── */
   const dataDoNome = p => {                                                      // a data do nome do arquivo é a data da aula: MM-DD-AAAA
@@ -155,8 +175,14 @@ export function initResumoAdmin(ctx) {
     const d = new Date(`${m[3]}-${m[1]}-${m[2]}T12:00:00-03:00`);
     return isNaN(d) || brt(d.getTime()).getUTCDate() !== Number(m[2]) ? null : d;   // data impossível: cai no classDate/createdAt
   };
-  async function calcular() {
-    if (S.busy) return;
+  let calculoEmAndamento = null;
+  function calcular() {                       // quem pedir durante um cálculo (ex.: o 👁) espera o mesmo
+    if (calculoEmAndamento) return calculoEmAndamento;
+    if (S.busy) return Promise.resolve();
+    calculoEmAndamento = calcularAgora().finally(() => { calculoEmAndamento = null; });
+    return calculoEmAndamento;
+  }
+  async function calcularAgora() {
     S.busy = 'calc'; S.msg = null; render();
     const falhas = [];
     try {
@@ -207,7 +233,7 @@ export function initResumoAdmin(ctx) {
       const out = R.computeAll(inputs, { ano, talkMin: Number(F.talkMin) || R.DEFAULTS.talkMin });
       S.calc = { quando: new Date(), docs: out.docs, stats: out.stats, falhas, nAlunos: alunos.length };
       S.mudou = false;
-      S.msg = { t: 'ok', x: `Pronto: ${Object.keys(out.docs).length} resumos calculados. Confira a tabela e clique em “Gravar”.` };
+      S.msg = { t: 'ok', x: `Pronto: ${Object.keys(out.docs).length} resumos calculados. Confira pelo 👁 Ver e, para o aluno receber, clique em “Gravar”.` };
     } catch (e) {
       console.error('Resumo anual:', e);
       S.msg = { t: 'erro', x: 'Não consegui calcular: ' + (e && e.message ? e.message : e) };
@@ -260,6 +286,84 @@ export function initResumoAdmin(ctx) {
     S.busy = ''; S.prog = '';
     render();
   }
+
+  /* ───────── 👁 prévia: o resumo como o aluno vai ver, com os dados de agora, sem gravar ───────── */
+  const CHAVE_PREVIA = 'czk-previa-resumo:';
+  function limparPrevias() { try { Object.keys(localStorage).filter(k => k.startsWith(CHAVE_PREVIA)).forEach(k => localStorage.removeItem(k)); } catch (e) {} }
+  const comResumo = () => S.rows.filter(r => S.calc && S.calc.docs[r.uid]);
+  // deixa o resumo calculado para o app ler (mesmo site) e devolve o endereço do espelho; null = aluno sem resumo
+  function prepararPrevia(uid) {
+    const calc = S.calc && S.calc.docs[uid]; if (!calc) return null;
+    const novo = JSON.parse(JSON.stringify(calc)), salvo = S.exist[uid] || {};
+    ['recado', 'recadoAudio', 'ocultar'].forEach(k => { if (salvo[k] !== undefined) novo[k] = salvo[k]; });
+    const cfg = { ano: S.ano, liberarEm: fromInput(F.liberarEm), slides: SLIDES.map(s => s[0]).filter(id => F.slides.includes(id)), cartoes: CARTOES.map(c => c[0]).filter(id => F.cartoes.includes(id)) };
+    localStorage.setItem(CHAVE_PREVIA + uid, JSON.stringify({ doc: novo, cfg }));
+    return '../?mirror=' + encodeURIComponent(uid) + '&resumo=1&previa=1&t=' + Date.now();
+  }
+  function janelaPrevia() {
+    let el = document.getElementById('czrs-pv'); if (el) return el;
+    el = document.createElement('div'); el.id = 'czrs-pv'; el.className = 'czrs-pv';
+    el.innerHTML = `<div class="czrs-pv-box" role="dialog" aria-modal="true" aria-label="Prévia do resumo">
+      <div class="czrs-pv-hd"><button data-pv="ant" title="Aluno anterior">‹</button>
+        <div class="czrs-pv-nm"><b id="czrs-pv-nome"></b><small>como o aluno vai ver</small></div>
+        <button data-pv="prox" title="Próximo aluno">›</button><button data-pv="aba" title="Abrir em uma aba nova">↗</button><button data-pv="x" title="Fechar">✕</button></div>
+      <div class="czrs-pv-tela"><div class="czrs-pv-msg" id="czrs-pv-msg"><div class="czrs-pv-spin"></div><p id="czrs-pv-prog"></p></div><iframe id="czrs-pv-if" title="App do aluno"></iframe></div>
+      <div class="czrs-pv-pe">Prévia com os dados de agora. Nada é gravado e o aluno não vê.<br>Para ele receber: Gravar e definir a data de liberação.</div></div>`;
+    el.addEventListener('click', e => {
+      if (e.target === el) return fecharPrevia();
+      const b = e.target.closest('[data-pv]'); if (!b) return;
+      const a = b.dataset.pv;
+      if (a === 'x') fecharPrevia();
+      else if (a === 'ant') passarPrevia(-1);
+      else if (a === 'prox') passarPrevia(1);
+      else if (a === 'aba') { const url = prepararPrevia(S.previa); if (url) window.open(url, '_blank'); }
+    });
+    document.body.appendChild(el);
+    return el;
+  }
+  function avisoPrevia(texto, girando) {
+    const m = document.getElementById('czrs-pv-msg'); if (!m) return;
+    m.style.display = 'flex';
+    m.querySelector('.czrs-pv-spin').style.display = girando ? '' : 'none';
+    document.getElementById('czrs-pv-prog').textContent = texto;
+  }
+  function mostrarPrevia(uid) {
+    const s = S.rows.find(r => r.uid === uid), fr = document.getElementById('czrs-pv-if'); if (!s || !fr) return;
+    S.previa = uid;
+    document.getElementById('czrs-pv-nome').textContent = nameOf(s);
+    const semTela = texto => { fr.onload = null; fr.src = 'about:blank'; avisoPrevia(texto, false); };
+    if (F.excluir.includes(uid)) return semTela('Este aluno está fora do ranking. Marque “no ranking” na lista e clique no 👁 de novo.');
+    let url = null;
+    try { url = prepararPrevia(uid); } catch (e) { return semTela('Não consegui preparar a prévia: ' + (e && e.message ? e.message : e)); }
+    if (!url) return semTela('Este aluno não tem aulas nem atividades no ano, então não recebe resumo.');
+    avisoPrevia('Abrindo o app como ' + (s.firstName || nameOf(s)) + '...', true);
+    fr.onload = () => { const m = document.getElementById('czrs-pv-msg'); if (m) m.style.display = 'none'; };
+    fr.src = url;
+  }
+  // uid vazio = botão geral: começa no primeiro aluno que tem resumo
+  async function abrirPrevia(uid) {
+    const primeiro = S.rows.find(r => !F.excluir.includes(r.uid)), alvo = uid || (primeiro && primeiro.uid);
+    if (!alvo) return;
+    S.previa = alvo;
+    janelaPrevia();
+    const s = S.rows.find(r => r.uid === alvo); document.getElementById('czrs-pv-nome').textContent = s ? nameOf(s) : '';
+    if (uid && F.excluir.includes(uid)) return mostrarPrevia(uid);
+    if (!S.calc || S.mudou) {
+      avisoPrevia('Calculando com os dados de agora (só na primeira vez, leva cerca de um minuto)...', true);
+      await calcular();
+      if (S.previa !== alvo || !document.getElementById('czrs-pv')) return;      // fechou enquanto calculava
+      if (!S.calc || S.mudou) return avisoPrevia((S.msg && S.msg.x) || 'Não consegui calcular. Feche e tente de novo.', false);
+    }
+    const lista = comResumo();
+    mostrarPrevia(!uid && !S.calc.docs[alvo] && lista.length ? lista[0].uid : alvo);
+  }
+  function passarPrevia(n) {
+    const lista = comResumo(); if (!lista.length || S.busy) return;
+    const i = lista.findIndex(r => r.uid === S.previa);
+    mostrarPrevia(lista[i < 0 ? 0 : (i + n + lista.length) % lista.length].uid);
+  }
+  function fecharPrevia() { const el = document.getElementById('czrs-pv'); if (el) el.remove(); S.previa = null; }
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && S.previa) fecharPrevia(); });
 
   /* ───────── configuração ───────── */
   async function salvarCfg() {
@@ -335,7 +439,7 @@ export function initResumoAdmin(ctx) {
       <div data-l="Visto em">${visto}</div><div data-l="Quiz">${quiz}</div><div data-l="Compartilhou">${comp}</div>
       <div class="czrs-acts">
         <label class="czrs-chip" title="Tirar o aluno do ranking (ex.: conta de teste). Recalcule depois."><input type="checkbox" data-f="incluir" data-uid="${esc(s.uid)}" ${fora ? '' : 'checked'}> no ranking</label>
-        <button class="czrs-btn sm" data-act="espelho" data-uid="${esc(s.uid)}" ${gravado ? '' : 'disabled'} title="Abre a história do resumo como o aluno vê (nada é gravado e o aluno não vê nada)">👁 Ver</button>
+        <button class="czrs-btn sm pri" data-act="previa" data-uid="${esc(s.uid)}" title="Ver o resumo como o aluno vai ver (dados de agora, nada é gravado)">👁 Ver</button>
         <button class="czrs-btn sm" data-act="recado" data-uid="${esc(s.uid)}" ${gravado ? '' : 'disabled'} title="Recado do professor e slides escondidos">${ex.recado ? '✏️ Recado ✓' : '✏️ Recado'}</button>
       </div></div>`;
   }
@@ -373,6 +477,10 @@ export function initResumoAdmin(ctx) {
       <p>O “Wrapped” do aluno: os melhores momentos do ano, o ranking entre todos os alunos da escola (só a melhor categoria de cada um, nunca a pior), Top 1, quiz e cartões para compartilhar. Você calcula e grava aqui; o aluno só vê na data de liberação.</p></div>
     ${S.msg ? `<div class="czrs-msg ${S.msg.t}">${esc(S.msg.x)}</div>` : ''}
 
+    <div class="czrs-card" style="border-color:var(--accent)"><h3>👁 Ver como os alunos vão ver</h3>
+      <div class="sub">Abre o resumo do jeito que o aluno vai ver quando você liberar, com os dados de agora. Calcula sozinho na primeira vez (cerca de um minuto) e não grava nada. Use ‹ e › para passar de aluno em aluno, ou o 👁 Ver na lista.</div>
+      <div class="czrs-row"><button class="czrs-btn pri" data-act="previa" data-uid="" ${S.rows.length ? '' : 'disabled'}>👁 Ver agora</button></div></div>
+
     <div class="czrs-card"><h3><span class="czrs-n">1</span> Liberação <span class="czrs-status ${stCls}">${stTxt}</span></h3>
       <div class="sub">Deixe vazio para manter desligado. Os alunos só passam a ver na data e hora escolhidas (horário de Brasília).</div>
       <div class="czrs-row"><label>Liberar em <input type="datetime-local" data-f="liberarEm" value="${esc(F.liberarEm)}"></label>
@@ -396,7 +504,7 @@ export function initResumoAdmin(ctx) {
     ${editor()}
 
     <div class="czrs-card"><h3>Alunos</h3>
-      <div class="sub">“Visto”, “Quiz” e “Comp.” mostram o que o aluno já fez no resumo (depois da liberação). Desmarque “no ranking” para contas de teste.</div>
+      <div class="sub">👁 Ver mostra o resumo de cada um. “Visto”, “Quiz” e “Comp.” mostram o que o aluno já fez (depois da liberação). Desmarque “no ranking” para contas de teste.</div>
       <div class="czrs-t"><div class="czrs-tr hd"><div>Aluno</div><div>Aulas</div><div>Talk</div><div>Melhor categoria</div><div>Top 1</div><div>Visto</div><div>Quiz</div><div>Comp.</div><div></div></div>
         ${S.rows.map(linhaAluno).join('') || '<div class="czrs-load">Nenhum aluno ativo.</div>'}</div></div>
 
@@ -429,7 +537,7 @@ export function initResumoAdmin(ctx) {
       else if (a === 'gravar') gravar();
       else if (a === 'salvar-cfg') salvarCfg();
       else if (a === 'desligar') { F.liberarEm = ''; salvarCfg(); }
-      else if (a === 'espelho') ctx.abrirEspelho(uid);
+      else if (a === 'previa') abrirPrevia(uid);
       else if (a === 'recado') { S.editUid = uid; render(); const t = document.getElementById('czrs-recado'); if (t) { t.scrollIntoView({ block: 'center' }); t.focus(); } }
       else if (a === 'fechar-recado') { S.editUid = null; render(); }
       else if (a === 'salvar-recado') salvarRecado(uid);
