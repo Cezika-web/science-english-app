@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Resumo Pós-Aula — Rebeca — CZK English</title>
+  <style>
+:root{
+  --page-bg: #f4f7fa;
+  --card-bg: #fff;
+  --accent: #16A34A;
+  --accent-dark: #15803D;
+  --green: #36b37e;
+  --muted: #6b7280;
+  --border: #DCF0E3;
+  --card-width: 720px;
+}
+html,body{ height:100%; margin:0; padding:0; background:var(--page-bg); font-family:Inter,"Segoe UI",Roboto,Arial,sans-serif; }
+.wrap{ min-height:100%; display:flex; align-items:flex-start; justify-content:center; padding:48px 20px; }
+.card{ width:100%; max-width:var(--card-width); background:var(--card-bg); border-radius:18px; padding:28px; box-shadow:0 6px 22px rgba(33,47,60,0.06); border:1px solid rgba(15,33,64,0.03); }
+header{ display:flex; justify-content:space-between; align-items:flex-start; gap:12px; margin-bottom:8px; }
+.badge{ background:linear-gradient(180deg,#fff,#F0FDF4); border:1px solid var(--border); padding:8px 12px; border-radius:999px; color:var(--accent); font-weight:700; font-size:0.85rem; }
+h1{ margin:0; font-size:1.3rem; color:#0f1724; }
+.meta{ color:var(--muted); font-size:0.92rem; margin-top:6px; }
+.actions{ display:flex; gap:10px; }
+.btn{ display:inline-flex; align-items:center; gap:8px; padding:10px 14px; border-radius:10px; border:none; background:var(--accent); color:#fff; text-decoration:none; font-weight:600; cursor:pointer; box-shadow:0 6px 14px rgba(22,163,74,0.12); }
+main{ margin-top:18px; }
+section{ margin-top:18px; }
+.panel{ background:#F7FDF9; border-radius:12px; padding:16px; border:1px solid var(--border); }
+.outline-card{ border-radius:10px; border:1px solid var(--border); padding:16px; background:#fff; }
+.vocab-grid{ display:flex; gap:14px; flex-wrap:wrap; margin-top:10px; }
+.vocab{ flex:1; min-width:220px; border-radius:10px; padding:14px; border:2px solid #C9E9D5; background:#fff; }
+.vocab.green{ border-color:#c9f3dc; background:#f5fff6; }
+.vocab.yellow{ border-color:#fde68a; background:#fffdf0; }
+.vocab h3{ margin:0; font-size:1rem; color:#14532D; min-width:0; overflow-wrap:anywhere; }
+.vocab p{ margin:8px 0 0 0; color:var(--muted); font-size:0.95rem; }
+.vocab-head{ display:flex; align-items:center; justify-content:space-between; gap:10px; }
+.vocab-say{ flex:0 0 auto; width:40px; height:40px; padding:0; border-radius:50%; cursor:pointer;
+  border:1px solid #C9E9D5; background:#F0FDF4; color:#15803D; font-size:1rem; line-height:1;
+  display:inline-flex; align-items:center; justify-content:center; font-family:inherit; }
+.vocab-say:hover{ background:#DCFCE7; }
+.vocab-say[data-czk-speaking="true"]{ background:var(--accent); border-color:var(--accent-dark); color:#fff;
+  animation:czk-pulse 0.9s ease-in-out infinite; }
+@keyframes czk-pulse{ 0%,100%{ transform:scale(1); } 50%{ transform:scale(1.08); } }
+@media (prefers-reduced-motion:reduce){ .vocab-say[data-czk-speaking="true"]{ animation:none; } }
+.media-row{ display:flex; gap:14px; margin-top:12px; flex-wrap:wrap; }
+.media-btn{ background:#fff; border:1px solid var(--border); padding:12px 16px; border-radius:10px; font-weight:700; color:var(--accent); text-decoration:none; display:inline-flex; align-items:center; gap:10px; min-width:200px; justify-content:center; }
+.homework{ background:#f3fff6; border:1px solid #d7f5df; border-radius:10px; padding:14px; margin-top:10px; }
+.speaking{ margin-top:18px; padding:16px; border-radius:12px; background:linear-gradient(180deg,#fff,#F7FDF9); border:1px solid var(--border); max-width:640px; }
+.speaking h2{ margin:0 0 10px 0; font-size:1.05rem; color:#0f1724; }
+.talk-table{ width:100%; border-collapse:collapse; overflow:hidden; background:#fff; border:1px solid #DCF0E3; font-size:0.9rem; }
+.talk-table th,.talk-table td{ padding:8px 10px; text-align:left; }
+.talk-table th{ background:#E7F6EC; color:#14532D; font-weight:700; border-bottom:1px solid #C9E9D5; }
+.row-teacher{ background:#E7F6EC; }
+.row-student{ background:#F3F4F6; }
+.talk-label{ font-weight:700; }
+.talk-percent{ font-weight:700; color:#0f1724; }
+.talk-time{ color:var(--muted); }
+footer{ margin-top:20px; color:var(--muted); font-size:0.9rem; text-align:center; }
+.ie-badge{ display:flex; align-items:center; gap:10px; margin-bottom:8px; }
+.ie-flag{ width:34px; height:22px; border-radius:4px; overflow:hidden; display:flex; box-shadow:0 0 0 1px rgba(0,0,0,0.08); flex-shrink:0; }
+.ie-flag span{ flex:1; height:100%; }
+.ie-shamrock{ font-size:1.4rem; line-height:1; }
+.ie-title{ font-weight:800; color:#0f1724; font-size:1.1rem; }
+.expr-tag{ display:inline-block; background:#14532D; color:#fff; font-weight:800; font-size:0.85rem; padding:3px 10px; border-radius:6px; margin-bottom:8px; }
+@media (max-width:720px){ .card{padding:18px;border-radius:14px;} .vocab-grid,.media-row{flex-direction:column;} }
+
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <article class="card" role="main">
+
+      <header>
+        <div>
+          <div style="display:flex;gap:10px;align-items:center;">
+            <span class="badge">PÓS-AULA</span>
+            <h1>Da entrevista à conversa: argue, discuss e fight</h1>
+          </div>
+          <div class="meta" style="margin-top:8px;">
+            <strong>Professor:</strong> César &nbsp;•&nbsp;
+            <strong>Aluna:</strong> Rebeca &nbsp;•&nbsp;
+            <strong>Data:</strong> 12/02/2026
+          </div>
+        </div>
+        <div class="actions">
+          <a class="btn" href="#" data-czk-action="print" role="button">Imprimir / Salvar PDF</a>
+        </div>
+      </header>
+
+      <main>
+
+        <section class="panel">
+          <p style="margin:0;font-weight:600;color:#14532D;"><em>Você retomou sua apresentação de entrevista sem consultar o roteiro. Depois, usou um vídeo sobre brigas de casal para praticar quando dizer <em>discuss</em>, <em>argue</em> ou <em>fight</em>.</em></p>
+        </section>
+
+        <section>
+          <h2 style="margin-bottom:8px;">Resumo da Aula</h2>
+          <div class="outline-card">
+            <p style="margin:0 0 8px;">Na revisão de entrevista, você recuperou três pontos da resposta: sua experiência em saúde no Brasil, com trabalho em hospital e ambulância, seu trabalho atual em um hotel na Irlanda e a forma como organiza suas tarefas no início da semana. Também usou as aulas de inglês como exemplo da sua disposição para aprender. Você manteve um bom ritmo e fez pausas que deixaram a resposta mais natural.</p>
+            <p style="margin:0 0 8px;">Para conectar a disposição para aprender ao investimento no inglês, praticamos <em>That’s why</em> e a alternativa mais formal <em>Therefore</em>. Também revisamos <em>I’m willing to learn</em>, com <em>to</em> seguido do verbo na forma base, e <em>take English lessons</em> para falar de aulas que você faz.</p>
+            <p style="margin:0;">No vídeo sobre motivos de brigas entre casais, você comentou tarefas domésticas, ciúmes, flerte, tempo de qualidade, família e tom de voz. Praticamos <em>discuss</em> para conversar sobre um assunto, <em>argue</em> para discutir com desentendimento e <em>fight</em> para brigar, inclusive verbalmente. Fechamos com a negativa <em>don’t</em> antes do verbo.</p>
+          </div>
+        </section>
+
+        <section>
+          <h2 style="margin-bottom:8px;">Frases usadas em aula</h2>
+          <div class="outline-card">
+            <ul>
+              <li><strong lang="en">I’m very happy.</strong> — Estou muito feliz.</li>
+              <li><strong lang="en">Can I try?</strong> — Posso tentar?</li>
+              <li><strong lang="en">I have experience in healthcare.</strong> — Tenho experiência na área da saúde.</li>
+              <li><strong lang="en">I plan my duties.</strong> — Eu planejo minhas tarefas.</li>
+              <li><strong lang="en">I have English lessons three times per week.</strong> — Faço aulas de inglês três vezes por semana.</li>
+              <li><strong lang="en">That’s why.</strong> — É por isso.</li>
+              <li><strong lang="en">Why do couples fight?</strong> — Por que os casais brigam?</li>
+              <li><strong lang="en">See you Friday.</strong> — Até sexta.</li>
+            </ul>
+          </div>
+        </section>
+
+        <section>
+          <h2 style="margin-bottom:8px;">Vocabulário-chave</h2>
+          <div class="vocab-grid">
+            <div class="vocab">
+              <div class="vocab-head">
+                <h3>argue</h3>
+                <button type="button" class="vocab-say" data-czk-say="argue"
+                        aria-label="Ouvir a pronúncia de argue" aria-pressed="false"
+                        title="Ouvir argue">&#128266;</button>
+              </div>
+              <p><em>(pt) discutir, ter uma discussão</em><br><small>Use <em>argue with</em> com a pessoa e <em>argue about</em> ou <em>argue over</em> com o assunto. <em lang="en">They argue about money.</em></small></p>
+            </div>
+            <div class="vocab green">
+              <div class="vocab-head">
+                <h3>discuss</h3>
+                <button type="button" class="vocab-say" data-czk-say="discuss"
+                        aria-label="Ouvir a pronúncia de discuss" aria-pressed="false"
+                        title="Ouvir discuss">&#128266;</button>
+              </div>
+              <p><em>(pt) conversar sobre, discutir um assunto</em><br><small>O assunto vem direto depois de <em>discuss</em>. <em lang="en">We discussed our plans for the weekend.</em></small></p>
+            </div>
+            <div class="vocab yellow">
+              <div class="vocab-head">
+                <h3>willing to learn</h3>
+                <button type="button" class="vocab-say" data-czk-say="willing to learn"
+                        aria-label="Ouvir a pronúncia de willing to learn" aria-pressed="false"
+                        title="Ouvir willing to learn">&#128266;</button>
+              </div>
+              <p><em>(pt) disposta a aprender</em><br><small>Use <em>be willing to</em> seguido do verbo na forma base. <em lang="en">I’m willing to learn.</em></small></p>
+            </div>
+          </div>
+        </section>
+
+        <section>
+          <h2 style="margin-bottom:8px;">Vocabulário completo da aula</h2>
+          <div class="outline-card">
+            <h3 style="margin-top:0;">Entrevista e rotina</h3>
+            <ul>
+              <li><strong lang="en">healthcare</strong> — área da saúde</li>
+              <li><strong lang="en">used to work</strong> — trabalhava, costumava trabalhar</li>
+              <li><strong lang="en">currently</strong> — atualmente</li>
+              <li><strong lang="en">organized person</strong> — pessoa organizada</li>
+              <li><strong lang="en">at the start of the week</strong> — no começo da semana</li>
+              <li><strong lang="en">plan my duties</strong> — planejar minhas tarefas</li>
+              <li><strong lang="en">take English lessons</strong> — fazer aulas de inglês</li>
+              <li><strong lang="en">three times a week / three times per week</strong> — três vezes por semana</li>
+              <li><strong lang="en">invest time and money in my English</strong> — investir tempo e dinheiro no meu inglês</li>
+              <li><strong lang="en">that’s why / therefore</strong> — é por isso / portanto</li>
+              <li><strong lang="en">about that</strong> — sobre isso</li>
+            </ul>
+            <h3>Conversa e relacionamentos</h3>
+            <ul>
+              <li><strong lang="en">argue / an argument</strong> — discutir, brigar verbalmente / uma discussão</li>
+              <li><strong lang="en">discuss / a discussion</strong> — conversar sobre / uma conversa ou discussão</li>
+              <li><strong lang="en">fight</strong> — brigar, verbal ou fisicamente, conforme o contexto</li>
+              <li><strong lang="en">jealous / jealousy</strong> — com ciúmes / ciúmes</li>
+              <li><strong lang="en">cheat on someone</strong> — trair alguém</li>
+              <li><strong lang="en">flirt with someone</strong> — flertar com alguém</li>
+              <li><strong lang="en">spend quality time together</strong> — passar tempo de qualidade juntos</li>
+              <li><strong lang="en">mother-in-law / in-laws</strong> — sogra / familiares por parte do cônjuge</li>
+              <li><strong lang="en">tone of voice</strong> — tom de voz</li>
+              <li><strong lang="en">communication styles</strong> — formas de se comunicar</li>
+            </ul>
+            <h3>Casa, academia e conversa inicial</h3>
+            <ul>
+              <li><strong lang="en">day off</strong> — dia de folga</li>
+              <li><strong lang="en">warm up</strong> — aquecer, fazer aquecimento</li>
+              <li><strong lang="en">leg pain</strong> — dor na perna</li>
+              <li><strong lang="en">motorcycle accident</strong> — acidente de moto</li>
+              <li><strong lang="en">chores</strong> — tarefas domésticas</li>
+              <li><strong lang="en">wash the dishes</strong> — lavar a louça</li>
+              <li><strong lang="en">sweep the floor</strong> — varrer o chão</li>
+              <li><strong lang="en">do the laundry</strong> — lavar a roupa</li>
+              <li><strong lang="en">eyeliner</strong> — delineador</li>
+            </ul>
+          </div>
+        </section>
+
+        <section>
+          <h2 style="margin-bottom:8px;">Correções importantes</h2>
+          <div class="outline-card">
+            <p style="margin:0 0 6px;"><strong>Artigo em <em>an organized person</em></strong></p>
+            <p style="margin:0 0 4px;color:#c53030;">❌ <span lang="en">I am organized person.</span></p>
+            <p style="margin:0 0 6px;color:#276749;">✅ <strong lang="en">I’m an organized person.</strong></p>
+            <p style="margin:0;">Use <em>an</em> antes de <em>organized person</em>. O artigo acompanha o substantivo singular <em>person</em> e vem antes do adjetivo.</p>
+            <p style="margin:14px 0 6px;"><strong>Forma do verbo depois de willing</strong></p>
+            <p style="margin:0 0 4px;color:#c53030;">❌ <span lang="en">I’m willing learning.</span></p>
+            <p style="margin:0 0 6px;color:#276749;">✅ <strong lang="en">I’m willing to learn.</strong></p>
+            <p style="margin:0;">A estrutura é <em>willing to</em> + verbo na forma base.</p>
+            <p style="margin:14px 0 6px;"><strong>Fazer aulas</strong></p>
+            <p style="margin:0 0 4px;color:#c53030;">❌ <span lang="en">I’m making English lessons.</span></p>
+            <p style="margin:0 0 6px;color:#276749;">✅ <strong lang="en">I take English lessons three times a week.</strong></p>
+            <p style="margin:0;">Use <em>take lessons</em> quando você faz as aulas como aluna.</p>
+            <p style="margin:14px 0 6px;"><strong>Verbo e substantivo</strong></p>
+            <p style="margin:0 0 4px;color:#c53030;">❌ <span lang="en">We have one discuss.</span></p>
+            <p style="margin:0 0 6px;color:#276749;">✅ <strong lang="en">We’re having a discussion.</strong></p>
+            <p style="margin:0;"><em>Discuss</em> é o verbo e <em>discussion</em> é o substantivo. Se quiser nomear o assunto diretamente, use <em>We’re discussing it.</em></p>
+            <p style="margin:14px 0 6px;"><strong>Negativa com they</strong></p>
+            <p style="margin:0 0 4px;color:#c53030;">❌ <span lang="en">They no talk.</span></p>
+            <p style="margin:0 0 6px;color:#276749;">✅ <strong lang="en">They don’t talk.</strong></p>
+            <p style="margin:0;">Use <em>don’t</em> + o verbo na forma base para dizer que elas não se falam.</p>
+            <p style="margin:14px 0 6px;"><strong>Negativa com what you say</strong></p>
+            <p style="margin:0 0 4px;color:#c53030;">❌ <span lang="en">What you say not my mind.</span></p>
+            <p style="margin:0 0 6px;color:#276749;">✅ <strong lang="en">What you say doesn’t change my mind.</strong></p>
+            <p style="margin:0;"><em>What you say</em> equivale a <em>it</em> nessa frase e pede <em>doesn’t</em>. A expressão <em>change my mind</em> significa mudar de ideia.</p>
+          </div>
+        </section>
+
+        <section aria-label="Como se diz na Irlanda">
+          <div class="ie-badge">
+            <span class="ie-flag" aria-hidden="true"><span style="background:#169b62;"></span><span style="background:#ffffff;"></span><span style="background:#ff883e;"></span></span>
+            <span class="ie-shamrock">☘️</span>
+            <span class="ie-title">Como se diz na Irlanda</span>
+          </div>
+          <div class="outline-card">
+            <div style="border-radius:10px;border:2px solid #c9f3dc;background:#f5fff6;padding:14px;margin-bottom:12px;">
+              <span class="expr-tag" lang="en">grinds</span>
+              <p style="margin:0 0 4px;color:var(--muted);font-size:0.85rem;">Na aula</p>
+              <p style="margin:0 0 10px;font-size:0.95rem;color:#374151;" lang="en">I have English lessons three times per week.</p>
+              <p style="margin:0 0 4px;color:var(--muted);font-size:0.85rem;">Na Irlanda</p>
+              <p style="margin:0 0 10px;font-size:1rem;font-weight:700;color:#14532D;" lang="en">I do English grinds three times a week.</p>
+              <p style="margin:0 0 10px;font-size:0.92rem;color:#374151;">Aulas particulares de inglês no contexto de reforço ou acompanhamento. Você vai ouvir <em>grinds</em> com frequência ao falar de reforço escolar e preparação para provas na Irlanda. Em entrevista, <em>private English lessons</em> deixa sua ideia clara. <a href="https://instituteofeducation.ie/dublin-weekly-grinds/" target="_blank" rel="noopener noreferrer">Institute of Education</a></p>
+              <p style="margin:0 0 3px;color:var(--muted);font-size:0.85rem;">Outro exemplo</p>
+              <p style="margin:0;font-size:0.93rem;color:#374151;"><span lang="en">My brother gets maths grinds on Saturdays.</span> <span style="color:var(--muted);">— Meu irmão faz aulas particulares de matemática aos sábados.</span></p>
+            </div>
+            <div style="border-radius:10px;border:2px solid #fde68a;background:#fffdf0;padding:14px;margin-bottom:12px;">
+              <span class="expr-tag" style="background:#92400e" lang="en">have a row</span>
+              <p style="margin:0 0 4px;color:var(--muted);font-size:0.85rem;">Na aula</p>
+              <p style="margin:0 0 10px;font-size:0.95rem;color:#374151;" lang="en">Why do couples fight?</p>
+              <p style="margin:0 0 4px;color:var(--muted);font-size:0.85rem;">Na Irlanda</p>
+              <p style="margin:0 0 10px;font-size:1rem;font-weight:700;color:#14532D;" lang="en">Why do couples have rows?</p>
+              <p style="margin:0 0 10px;font-size:0.92rem;color:#374151;">Ter uma briga verbal. É informal e funciona bem em conversas sobre conflitos. Nesse sentido, <em>row</em> rima com <em>now</em>. <a href="https://www.focloir.ie/ga/dictionary/ei/row" target="_blank" rel="noopener noreferrer">Foclóir</a></p>
+              <p style="margin:0 0 3px;color:var(--muted);font-size:0.85rem;">Outro exemplo</p>
+              <p style="margin:0;font-size:0.93rem;color:#374151;"><span lang="en">They had a row about the washing-up.</span> <span style="color:var(--muted);">— Eles brigaram por causa da louça.</span></p>
+            </div>
+          </div>
+        </section>
+
+        <section>
+          <h2 style="margin-bottom:8px;">Gravação da aula</h2>
+          <div class="media-row">
+            <a class="media-btn" href="https://youtu.be/Qy-r_A-TP9Q" target="_blank" rel="noopener noreferrer" role="button"
+               style="background:linear-gradient(180deg,var(--accent-dark),var(--accent));color:#fff;border:none;width:100%;flex:1 1 100%;min-width:0;box-sizing:border-box;padding:14px 16px;">
+              🎥 Assistir gravação
+            </a>
+          </div>
+        </section>
+
+        <section class="speaking" aria-label="Distribuição de fala">
+          <h2>Tempo de Fala (Talk Time)</h2>
+          <table class="talk-table">
+            <thead>
+              <tr><th>Quem falou</th><th>Porcentagem</th><th>Duração aproximada</th></tr>
+            </thead>
+            <tbody>
+              <tr class="row-teacher">
+                <td><span class="talk-label">César (Professor)</span></td>
+                <td><span class="talk-percent">55%</span></td>
+                <td class="talk-time">~26 minutos</td>
+              </tr>
+              <tr class="row-student">
+                <td><span class="talk-label">Rebeca</span></td>
+                <td><span class="talk-percent">45%</span></td>
+                <td class="talk-time">~21 minutos</td>
+              </tr>
+            </tbody>
+          </table>
+          <p style="margin:8px 0 0;color:var(--muted);font-size:0.85rem;">Estimativa pelos trechos de fala identificados na transcrição. A reprodução do vídeo ficou fora da conta.</p>
+        </section>
+
+        <section>
+          <h2 style="margin-bottom:8px;">Homework</h2>
+          <div class="homework">
+            <p style="margin:0 0 8px;">📌 <strong>Prática para a próxima aula</strong></p>
+            <ul style="margin:0 0 6px 18px;padding:0;font-size:0.94rem;color:var(--muted);">
+              <li>Faça as atividades de <em>argue</em> e <em>discuss</em> no app quando aparecerem. Depois, diga uma frase com cada verbo usando o mesmo assunto, como <em>money</em> ou <em>chores</em>.</li>
+              <li>Grave uma resposta de até 45 segundos sem ler o roteiro. Use <em>healthcare</em>, <em>hotel in Ireland</em> e <em>willing to learn</em> como pistas. Feche explicando por que você estuda inglês três vezes por semana com <em>That’s why</em>.</li>
+              <li>Leia este pós-aula de <strong>2 a 3 vezes</strong> durante a semana.</li>
+            </ul>
+          </div>
+        </section>
+
+      </main>
+
+      <footer>
+        <p style="margin:18px 0 0 0;color:var(--muted);font-size:0.9rem;">
+          © 2025 CZK English • Este conteúdo é exclusivo para fins educacionais. • Suporte: czkenglish@gmail.com
+        </p>
+      </footer>
+
+    </article>
+  </div>
+
+  <!-- ÁUDIO DAS PALAVRAS-CHAVE — uma única função para o pós-aula inteiro.
+       Aberto direto: fala aqui mesmo. Dentro do app: pede ao app e quem fala é ele
+       (o app remove este script e injeta o próprio, então nada daqui roda por lá). -->
+  <script>
+  (function(){
+    var host = window.parent === window ? null : window.parent;
+    var active = null, pendingId = 0, acked = false, fallbackTimer = null, audioEl = null;
+
+    function mark(btn, on){
+      if(!btn) return;
+      btn.setAttribute('data-czk-speaking', on ? 'true' : 'false');
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    }
+    function clearActive(){ mark(active, false); active = null; }
+
+    function warn(msg){
+      var box = document.getElementById('czk-audio-msg');
+      if(!box){
+        box = document.createElement('div');
+        box.id = 'czk-audio-msg';
+        box.setAttribute('role', 'status');
+        box.style.cssText = 'position:fixed;left:50%;bottom:16px;transform:translateX(-50%);max-width:92vw;'
+          + 'background:#FBF7F1;color:#5C4530;border:1px solid #E3D5C3;border-radius:10px;padding:10px 14px;'
+          + 'font:600 0.85rem Inter,"Segoe UI",Roboto,Arial,sans-serif;box-shadow:0 6px 18px rgba(0,0,0,.12);z-index:99;';
+        document.body.appendChild(box);
+      }
+      box.textContent = msg;
+      box.style.display = 'block';
+      clearTimeout(warn._t);
+      warn._t = setTimeout(function(){ box.style.display = 'none'; }, 4000);
+    }
+
+    function stopAll(){
+      if(fallbackTimer){ clearTimeout(fallbackTimer); fallbackTimer = null; }
+      if(audioEl){ try{ audioEl.pause(); }catch(e){} audioEl = null; }
+      try{ if(window.speechSynthesis) window.speechSynthesis.cancel(); }catch(e){}
+      if(host){ try{ host.postMessage({ source:'czk-posaula', type:'stop' }, '*'); }catch(e){} }
+      clearActive();
+    }
+
+    function localSpeak(text, btn){
+      var synth = window.speechSynthesis;
+      if(!synth || typeof window.SpeechSynthesisUtterance !== 'function'){
+        warn('Este aparelho ainda não tem voz em inglês.');
+        clearActive();
+        return;
+      }
+      synth.cancel();
+      var u = new SpeechSynthesisUtterance(text);
+      var isPhrase = text.trim().split(/\s+/).length > 1;
+      u.lang = 'en-US'; u.rate = isPhrase ? 0.95 : 0.88; u.pitch = 1;
+      function score(v){
+        var n = /^en[-_]US/i.test(v.lang) ? 100 : 0;
+        if(/natural|neural|premium|enhanced/i.test(v.name)) n += 80;
+        if(/samantha|ava/i.test(v.name)) n += 65;
+        if(/google.*(us|english)|aria/i.test(v.name)) n += 55;
+        if(/zira/i.test(v.name)) n += 35;
+        if(v.localService) n += 5;
+        return n;
+      }
+      var en = synth.getVoices().filter(function(v){ return /^en[-_]/i.test(v.lang); });
+      var pick = en.sort(function(a,b){ return score(b) - score(a); })[0];
+      if(pick) u.voice = pick;
+      u.onstart = function(){ mark(btn, true); };
+      u.onend = function(){ if(active === btn) clearActive(); };
+      u.onerror = function(ev){
+        if(ev.error !== 'canceled' && ev.error !== 'interrupted') warn('Não consegui reproduzir o áudio agora.');
+        if(active === btn) clearActive();
+      };
+      synth.speak(u);
+    }
+
+    function requestSpeech(text, btn){
+      if(!host){ localSpeak(text, btn); return; }
+      acked = false;
+      var id = ++pendingId;
+      try{ host.postMessage({ source:'czk-posaula', type:'speak', id:id, text:text }, '*'); }
+      catch(e){ localSpeak(text, btn); return; }
+      fallbackTimer = setTimeout(function(){
+        if(!acked && active === btn) localSpeak(text, btn);
+      }, 700);
+    }
+
+    function play(btn){
+      var text = (btn.getAttribute('data-czk-say') || '').trim();
+      if(!text) return;
+      var wasActive = (active === btn);
+      stopAll();
+      if(wasActive) return;
+      active = btn; mark(btn, true);
+      // data-czk-audio já aceita um MP3 pronto (voz clonada do professor).
+      var url = btn.getAttribute('data-czk-audio');
+      if(url && /^https:\/\//i.test(url)){
+        audioEl = new Audio(url);
+        audioEl.onended = function(){ if(active === btn) clearActive(); };
+        audioEl.onerror = function(){ if(active === btn) requestSpeech(text, btn); };
+        var p = audioEl.play();
+        if(p && p.catch) p.catch(function(){ if(active === btn) requestSpeech(text, btn); });
+        return;
+      }
+      requestSpeech(text, btn);
+    }
+
+    window.addEventListener('message', function(ev){
+      var d = ev.data;
+      if(!d || d.source !== 'czk-app' || d.id !== pendingId) return;
+      if(d.type === 'speak-ack'){ acked = true; if(fallbackTimer){ clearTimeout(fallbackTimer); fallbackTimer = null; } return; }
+      if(d.type === 'speak-start'){ mark(active, true); return; }
+      if(d.type === 'speak-end'){ clearActive(); return; }
+      if(d.type === 'speak-error'){ warn('Este aparelho ainda não tem voz em inglês.'); clearActive(); }
+    });
+
+    document.addEventListener('click', function(ev){
+      var t = ev.target;
+      if(!t || !t.closest) return;
+      var btn = t.closest('[data-czk-say]');
+      if(btn){ ev.preventDefault(); play(btn); return; }
+      var pr = t.closest('[data-czk-action="print"]');
+      if(pr){ ev.preventDefault(); try{ window.print(); }catch(e){} }
+    });
+  })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Resumo Pós-Aula — Gu — CZK English</title>
+  <style>
+:root{
+  --page-bg: #f4f7fa;
+  --card-bg: #fff;
+  --accent: #16A34A;
+  --accent-dark: #15803D;
+  --green: #36b37e;
+  --muted: #6b7280;
+  --border: #DCF0E3;
+  --card-width: 720px;
+}
+html,body{ height:100%; margin:0; padding:0; background:var(--page-bg); font-family:Inter,"Segoe UI",Roboto,Arial,sans-serif; }
+.wrap{ min-height:100%; display:flex; align-items:flex-start; justify-content:center; padding:48px 20px; }
+.card{ width:100%; max-width:var(--card-width); background:var(--card-bg); border-radius:18px; padding:28px; box-shadow:0 6px 22px rgba(33,47,60,0.06); border:1px solid rgba(15,33,64,0.03); }
+header{ display:flex; justify-content:space-between; align-items:flex-start; gap:12px; margin-bottom:8px; }
+.badge{ background:linear-gradient(180deg,#fff,#F0FDF4); border:1px solid var(--border); padding:8px 12px; border-radius:999px; color:var(--accent); font-weight:700; font-size:0.85rem; }
+h1{ margin:0; font-size:1.3rem; color:#0f1724; }
+.meta{ color:var(--muted); font-size:0.92rem; margin-top:6px; }
+.actions{ display:flex; gap:10px; }
+.btn{ display:inline-flex; align-items:center; gap:8px; padding:10px 14px; border-radius:10px; border:none; background:var(--accent); color:#fff; text-decoration:none; font-weight:600; cursor:pointer; box-shadow:0 6px 14px rgba(22,163,74,0.12); }
+main{ margin-top:18px; }
+section{ margin-top:18px; }
+.panel{ background:#F7FDF9; border-radius:12px; padding:16px; border:1px solid var(--border); }
+.outline-card{ border-radius:10px; border:1px solid var(--border); padding:16px; background:#fff; }
+.vocab-grid{ display:flex; gap:14px; flex-wrap:wrap; margin-top:10px; }
+.vocab{ flex:1; min-width:220px; border-radius:10px; padding:14px; border:2px solid #C9E9D5; background:#fff; }
+.vocab.green{ border-color:#c9f3dc; background:#f5fff6; }
+.vocab.yellow{ border-color:#fde68a; background:#fffdf0; }
+.vocab h3{ margin:0; font-size:1rem; color:#14532D; min-width:0; overflow-wrap:anywhere; }
+.vocab p{ margin:8px 0 0 0; color:var(--muted); font-size:0.95rem; }
+.vocab-head{ display:flex; align-items:center; justify-content:space-between; gap:10px; }
+.vocab-say{ flex:0 0 auto; width:40px; height:40px; padding:0; border-radius:50%; cursor:pointer;
+  border:1px solid #C9E9D5; background:#F0FDF4; color:#15803D; font-size:1rem; line-height:1;
+  display:inline-flex; align-items:center; justify-content:center; font-family:inherit; }
+.vocab-say:hover{ background:#DCFCE7; }
+.vocab-say[data-czk-speaking="true"]{ background:var(--accent); border-color:var(--accent-dark); color:#fff;
+  animation:czk-pulse 0.9s ease-in-out infinite; }
+@keyframes czk-pulse{ 0%,100%{ transform:scale(1); } 50%{ transform:scale(1.08); } }
+@media (prefers-reduced-motion:reduce){ .vocab-say[data-czk-speaking="true"]{ animation:none; } }
+.media-row{ display:flex; gap:14px; margin-top:12px; flex-wrap:wrap; }
+.media-btn{ background:#fff; border:1px solid var(--border); padding:12px 16px; border-radius:10px; font-weight:700; color:var(--accent); text-decoration:none; display:inline-flex; align-items:center; gap:10px; min-width:200px; justify-content:center; }
+.homework{ background:#f3fff6; border:1px solid #d7f5df; border-radius:10px; padding:14px; margin-top:10px; }
+.speaking{ margin-top:18px; padding:16px; border-radius:12px; background:linear-gradient(180deg,#fff,#F7FDF9); border:1px solid var(--border); max-width:640px; }
+.speaking h2{ margin:0 0 10px 0; font-size:1.05rem; color:#0f1724; }
+.talk-table{ width:100%; border-collapse:collapse; overflow:hidden; background:#fff; border:1px solid #DCF0E3; font-size:0.9rem; }
+.talk-table th,.talk-table td{ padding:8px 10px; text-align:left; }
+.talk-table th{ background:#E7F6EC; color:#14532D; font-weight:700; border-bottom:1px solid #C9E9D5; }
+.row-teacher{ background:#E7F6EC; }
+.row-student{ background:#F3F4F6; }
+.talk-label{ font-weight:700; }
+.talk-percent{ font-weight:700; color:#0f1724; }
+.talk-time{ color:var(--muted); }
+footer{ margin-top:20px; color:var(--muted); font-size:0.9rem; text-align:center; }
+.ie-badge{ display:flex; align-items:center; gap:10px; margin-bottom:8px; }
+.ie-flag{ width:34px; height:22px; border-radius:4px; overflow:hidden; display:flex; box-shadow:0 0 0 1px rgba(0,0,0,0.08); flex-shrink:0; }
+.ie-flag span{ flex:1; height:100%; }
+.ie-shamrock{ font-size:1.4rem; line-height:1; }
+.ie-title{ font-weight:800; color:#0f1724; font-size:1.1rem; }
+.expr-tag{ display:inline-block; background:#14532D; color:#fff; font-weight:800; font-size:0.85rem; padding:3px 10px; border-radius:6px; margin-bottom:8px; }
+@media (max-width:720px){ .card{padding:18px;border-radius:14px;} .vocab-grid,.media-row{flex-direction:column;} }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <article class="card" role="main">
+
+      <header>
+        <div>
+          <div style="display:flex;gap:10px;align-items:center;">
+            <span class="badge">PÓS-AULA</span>
+            <h1>Cash Flow, Client Projects &amp; the Challenge</h1>
+          </div>
+          <div class="meta" style="margin-top:8px;">
+            <strong>Professor:</strong> César &nbsp;•&nbsp;
+            <strong>Aluno:</strong> Gu &nbsp;•&nbsp;
+            <strong>Data:</strong> 12/02/2026
+          </div>
+        </div>
+        <div class="actions">
+          <a class="btn" href="#" data-czk-action="print" role="button">Imprimir / Salvar PDF</a>
+        </div>
+      </header>
+
+      <main>
+
+        <section class="panel">
+          <p style="margin:0;font-weight:600;color:#14532D;"><em>Gu, nesta aula você apresentou o site da empresa e explicou como funciona o intervalo entre pagar a equipe e receber dos clientes. No Desafio, revisamos os causativos e a ordem das palavras em perguntas no <span lang="en">present perfect</span>.</em></p>
+        </section>
+
+        <section>
+          <h2 style="margin-bottom:8px;">Resumo da Aula</h2>
+          <div class="outline-card">
+            <p style="margin:0 0 8px 0;">Começamos com uma conversa sobre a semana, um abraço inesperado e a divulgação de aulas no Instagram. Você mostrou o site da sua empresa e falou sobre a presença no Instagram e no LinkedIn, os custos de divulgação e o tempo necessário para manter os canais atualizados. Também conversamos sobre como remarcar aulas, usando <strong lang="en">reschedule</strong>.</p>
+            <p style="margin:0 0 8px 0;">Ao falar de uma visita comercial e de um possível projeto de automação, apareceu <strong lang="en">bidding</strong>, o processo de apresentar propostas para disputar um contrato. Você explicou o caminho do serviço até o recebimento: concluir o trabalho, reunir as informações, emitir a fatura e aguardar o pagamento. A conversa trouxe <strong lang="en">cash flow</strong>, <strong lang="en">invoice</strong>, <strong lang="en">loan</strong> e <strong lang="en">profit margin</strong>. Você também falou sobre sua sociedade e os planos de expandir a empresa.</p>
+            <p style="margin:0;">Na revisão do Desafio, retomamos a diferença entre indicar quem faz o serviço e destacar o que foi feito. Compare <strong lang="en">We had the technician test the machine</strong> (pedimos que o técnico testasse a máquina) e <strong lang="en">We had the machine tested</strong> (mandamos testar a máquina). No fim, transformamos a frase sobre a peça de reposição em pergunta, colocando <strong lang="en">has</strong> antes do sujeito.</p>
+          </div>
+        </section>
+
+        <section>
+          <h2 style="margin-bottom:8px;">Frases usadas em aula</h2>
+          <div class="outline-card">
+            <ul>
+              <li><strong lang="en">She&#x27;s doing things for the first time every day.</strong> — Ela está fazendo coisas pela primeira vez todos os dias.</li>
+              <li><strong lang="en">That takes a lot of time.</strong> — Isso leva muito tempo.</li>
+              <li><strong lang="en">We have to reschedule.</strong> — Temos que remarcar.</li>
+              <li><strong lang="en">I can&#x27;t leave Toyota, man.</strong> — Não posso sair da Toyota, cara.</li>
+              <li><strong lang="en">We finish the job.</strong> — A gente termina o serviço.</li>
+              <li><strong lang="en">We need time. We need money.</strong> — Precisamos de tempo. Precisamos de dinheiro.</li>
+              <li><strong lang="en">Do you intend to build your company to sell it?</strong> — Você pretende desenvolver sua empresa para vendê-la?</li>
+              <li><strong lang="en">The supplier has sent the replacement part.</strong> — O fornecedor já enviou a peça de reposição.</li>
+            </ul>
+          </div>
+        </section>
+
+        <section>
+          <h2 style="margin-bottom:8px;">Key Vocabulary</h2>
+          <div class="vocab-grid">
+            <div class="vocab">
+              <div class="vocab-head">
+                <h3 lang="en">cash flow</h3>
+                <button type="button" class="vocab-say" data-czk-say="cash flow"
+                        aria-label="Ouvir a pronúncia de cash flow" aria-pressed="false"
+                        title="Ouvir cash flow">&#128266;</button>
+              </div>
+              <p><em>(pt) fluxo de caixa</em><br><small>Movimento de dinheiro que entra e sai da empresa ao longo do tempo. <span lang="en">Late payments can affect our cash flow.</span></small></p>
+            </div>
+            <div class="vocab green">
+              <div class="vocab-head">
+                <h3 lang="en">invoice</h3>
+                <button type="button" class="vocab-say" data-czk-say="invoice"
+                        aria-label="Ouvir a pronúncia de invoice" aria-pressed="false"
+                        title="Ouvir invoice">&#128266;</button>
+              </div>
+              <p><em>(pt) fatura / documento de cobrança</em><br><small>Documento que informa o valor a pagar por produtos ou serviços. <span lang="en">We issue an invoice after we finish the job.</span></small></p>
+            </div>
+            <div class="vocab yellow">
+              <div class="vocab-head">
+                <h3 lang="en">bidding</h3>
+                <button type="button" class="vocab-say" data-czk-say="bidding"
+                        aria-label="Ouvir a pronúncia de bidding" aria-pressed="false"
+                        title="Ouvir bidding">&#128266;</button>
+              </div>
+              <p><em>(pt) processo de licitação ou concorrência</em><br><small>Processo em que empresas apresentam propostas para disputar um contrato. <span lang="en">We want to take part in the bidding process.</span></small></p>
+            </div>
+          </div>
+        </section>
+
+        <section>
+          <h2 style="margin-bottom:8px;">Vocabulário completo da aula</h2>
+          <div class="outline-card">
+            <h3 style="margin-top:0;">Finanças e pagamentos</h3>
+            <ul>
+              <li><strong lang="en">cash flow</strong> — fluxo de caixa</li>
+              <li><strong lang="en">invoice</strong> — fatura ou documento de cobrança</li>
+              <li><strong lang="en">issue an invoice</strong> — emitir uma fatura</li>
+              <li><strong lang="en">salary</strong> — salário</li>
+              <li><strong lang="en">get paid</strong> — receber pagamento</li>
+              <li><strong lang="en">profit</strong> — lucro</li>
+              <li><strong lang="en">profit margin</strong> — margem de lucro</li>
+              <li><strong lang="en">take out a loan</strong> — contratar um empréstimo</li>
+              <li><strong lang="en">interest</strong> — juros</li>
+              <li><strong lang="en">interest rate</strong> — taxa de juros</li>
+              <li><strong lang="en">tax</strong> — imposto</li>
+            </ul>
+            <h3>Empresa, divulgação e projetos</h3>
+            <ul>
+              <li><strong lang="en">social media</strong> — redes sociais</li>
+              <li><strong lang="en">advertising</strong> — publicidade</li>
+              <li><strong lang="en">marketing coordinator</strong> — coordenador ou coordenadora de marketing</li>
+              <li><strong lang="en">potential client</strong> — cliente em potencial</li>
+              <li><strong lang="en">bidding</strong> — processo de concorrência ou licitação</li>
+              <li><strong lang="en">automation</strong> — automação</li>
+              <li><strong lang="en">employee</strong> — funcionário</li>
+              <li><strong lang="en">employer</strong> — empregador</li>
+              <li><strong lang="en">partnership</strong> — sociedade ou parceria</li>
+              <li><strong lang="en">owner</strong> — dono ou proprietário</li>
+              <li><strong lang="en">expand the company</strong> — expandir a empresa</li>
+              <li><strong lang="en">have the final say</strong> — ter a palavra final</li>
+              <li><strong lang="en">supplier</strong> — fornecedor</li>
+              <li><strong lang="en">replacement part</strong> — peça de reposição</li>
+            </ul>
+            <h3>Conversa do dia a dia</h3>
+            <ul>
+              <li><strong lang="en">give someone a hug</strong> — dar um abraço em alguém</li>
+              <li><strong lang="en">I&#x27;m starving</strong> — estou morrendo de fome</li>
+              <li><strong lang="en">nice and neat</strong> — bem arrumado</li>
+              <li><strong lang="en">reschedule</strong> — remarcar</li>
+              <li><strong lang="en">absence</strong> — falta</li>
+              <li><strong lang="en">pick someone up</strong> — buscar alguém</li>
+              <li><strong lang="en">get a haircut</strong> — cortar o cabelo</li>
+              <li><strong lang="en">the million-dollar question</strong> — a pergunta de um milhão de dólares</li>
+              <li><strong lang="en">wedding</strong> — casamento</li>
+            </ul>
+          </div>
+        </section>
+
+        <section>
+          <h2 style="margin-bottom:8px;">Correções importantes</h2>
+          <div class="outline-card">
+            <p style="margin:0 0 6px 0;"><strong>1. A ordem depois de show</strong></p>
+            <p style="margin:0 0 4px 0;color:#c53030;">✗ <span lang="en">I will show for you.</span></p>
+            <p style="margin:0 0 14px 0;color:#276749;">✓ <strong lang="en">I’ll show you.</strong> — A pessoa vem logo depois de <em lang="en">show</em>. Com o objeto explícito, também funciona <em lang="en">I’ll show it to you</em>.</p>
+            <p style="margin:0 0 6px 0;"><strong>2. Como perguntar o significado de uma palavra</strong></p>
+            <p style="margin:0 0 4px 0;color:#c53030;">✗ <span lang="en">What’s bidding means?</span></p>
+            <p style="margin:0 0 14px 0;color:#276749;">✓ <strong lang="en">What does bidding mean?</strong> — Use <em lang="en">does</em> na pergunta e deixe <em lang="en">mean</em> na forma base.</p>
+            <p style="margin:0 0 6px 0;"><strong>3. Quem recebe salário</strong></p>
+            <p style="margin:0 0 4px 0;color:#c53030;">✗ <span lang="en">I pay my employers.</span></p>
+            <p style="margin:0 0 14px 0;color:#276749;">✓ <strong lang="en">I pay my employees.</strong> — <em lang="en">Employees</em> são os funcionários. <em lang="en">Employer</em> é quem os emprega. A empresa que contrata um serviço pode ser <em lang="en">the client</em>.</p>
+            <p style="margin:0 0 6px 0;"><strong>4. Como falar da emissão da fatura</strong></p>
+            <p style="margin:0 0 4px 0;color:#c53030;">✗ <span lang="en">I do the invoice.</span></p>
+            <p style="margin:0 0 14px 0;color:#276749;">✓ <strong lang="en">I issue the invoice.</strong> — <em lang="en">Issue an invoice</em> significa emitir uma fatura. Para destacar o envio, use <em lang="en">send the invoice</em>.</p>
+            <p style="margin:0 0 6px 0;"><strong>5. De onde vem o dinheiro</strong></p>
+            <p style="margin:0 0 4px 0;color:#c53030;">✗ <span lang="en">I take money in the bank.</span></p>
+            <p style="margin:0 0 14px 0;color:#276749;">✓ <strong lang="en">I borrow money from the bank.</strong> — <em lang="en">Borrow money from</em> indica de quem você toma dinheiro emprestado. Para dizer “contratar um empréstimo”, use <em lang="en">take out a loan</em>.</p>
+            <p style="margin:0 0 6px 0;"><strong>6. Como fazer um convite</strong></p>
+            <p style="margin:0 0 4px 0;color:#c53030;">✗ <span lang="en">I invite you for start a new project with me.</span></p>
+            <p style="margin:0 0 14px 0;color:#276749;">✓ <strong lang="en">I’d like to invite you to start a new project with me.</strong> — Use <em lang="en">invite someone to do something</em>. Para contar que já fez o convite, comece com <em lang="en">I invited you to…</em>.</p>
+            <p style="margin:0 0 6px 0;"><strong>7. Perguntas no present perfect</strong></p>
+            <p style="margin:0 0 4px 0;color:#c53030;">✗ <span lang="en">The supplier has the replacement sent part?</span></p>
+            <p style="margin:0 0 14px 0;color:#276749;">✓ <strong lang="en">Has the supplier sent the replacement part?</strong> — A ordem é <em lang="en">has + sujeito + particípio</em>. A expressão <em lang="en">the replacement part</em> fica junta.</p>
+          </div>
+        </section>
+
+        <section>
+          <h2 style="margin-bottom:8px;">Gravação da aula</h2>
+          <div class="media-row">
+            <a class="media-btn" href="https://youtu.be/q5hX42aCBlc" target="_blank" rel="noopener noreferrer" role="button"
+               style="background:linear-gradient(180deg,var(--accent-dark),var(--accent));color:#fff;border:none;width:100%;flex:1 1 100%;min-width:0;box-sizing:border-box;padding:14px 16px;">
+              🎥 Assistir gravação
+            </a>
+          </div>
+        </section>
+
+
+        <section class="speaking" aria-label="Distribuição de fala">
+          <h2>Tempo de Fala (Talk Time)</h2>
+          <table class="talk-table">
+            <thead>
+              <tr><th>Quem falou</th><th>Porcentagem</th><th>Duração aproximada</th></tr>
+            </thead>
+            <tbody>
+              <tr class="row-teacher">
+                <td><span class="talk-label">César (Professor)</span></td>
+                <td><span class="talk-percent">39%</span></td>
+                <td class="talk-time">17 min 26 s</td>
+              </tr>
+              <tr class="row-student">
+                <td><span class="talk-label">Gu</span></td>
+                <td><span class="talk-percent">61%</span></td>
+                <td class="talk-time">27 min 03 s</td>
+              </tr>
+            </tbody>
+          </table>
+          <p style="margin:10px 0 0;color:var(--muted);font-size:0.85rem;">Estimativa calculada pelos trechos com fala identificada na transcrição.</p>
+        </section>
+
+
+        <section>
+          <h2 style="margin-bottom:8px;">Homework</h2>
+          <div class="homework">
+            <p style="margin:0 0 8px 0;"><strong>Prática de revisão</strong></p>
+            <ul style="margin:0 0 6px 18px;padding:0;font-size:0.94rem;color:var(--muted);">
+              <li>Grave um áudio de 45 a 60 segundos explicando quando sua empresa emite a fatura, quando o cliente paga e como esse intervalo afeta o caixa. Use <strong lang="en">cash flow</strong>, <strong lang="en">issue an invoice</strong> e <strong lang="en">get paid</strong>.</li>
+              <li>Reescreva <em lang="en">We had the technician test the machine</em> com foco na máquina. Depois, transforme <em lang="en">The supplier has sent the replacement part</em> em pergunta e leia as duas respostas em voz alta.</li>
+              <li>Leia este pós-aula de <strong>2 a 3 vezes</strong> durante a semana.</li>
+            </ul>
+          </div>
+        </section>
+
+      </main>
+
+      <footer>
+        <p style="margin:18px 0 0 0;color:var(--muted);font-size:0.9rem;">
+          © 2025 CZK English • czkenglish@gmail.com
+        </p>
+      </footer>
+
+    </article>
+  </div>
+
+  <!-- ÁUDIO DAS PALAVRAS-CHAVE — uma única função para o pós-aula inteiro.
+       Aberto direto: fala aqui mesmo. Dentro do app: pede ao app e quem fala é ele
+       (o app remove este script e injeta o próprio, então nada daqui roda por lá). -->
+  <script>
+  (function(){
+    var host = window.parent === window ? null : window.parent;
+    var active = null, pendingId = 0, acked = false, fallbackTimer = null, audioEl = null;
+
+    function mark(btn, on){
+      if(!btn) return;
+      btn.setAttribute('data-czk-speaking', on ? 'true' : 'false');
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    }
+    function clearActive(){ mark(active, false); active = null; }
+
+    function warn(msg){
+      var box = document.getElementById('czk-audio-msg');
+      if(!box){
+        box = document.createElement('div');
+        box.id = 'czk-audio-msg';
+        box.setAttribute('role', 'status');
+        box.style.cssText = 'position:fixed;left:50%;bottom:16px;transform:translateX(-50%);max-width:92vw;'
+          + 'background:#FBF7F1;color:#5C4530;border:1px solid #E3D5C3;border-radius:10px;padding:10px 14px;'
+          + 'font:600 0.85rem Inter,"Segoe UI",Roboto,Arial,sans-serif;box-shadow:0 6px 18px rgba(0,0,0,.12);z-index:99;';
+        document.body.appendChild(box);
+      }
+      box.textContent = msg;
+      box.style.display = 'block';
+      clearTimeout(warn._t);
+      warn._t = setTimeout(function(){ box.style.display = 'none'; }, 4000);
+    }
+
+    function stopAll(){
+      if(fallbackTimer){ clearTimeout(fallbackTimer); fallbackTimer = null; }
+      if(audioEl){ try{ audioEl.pause(); }catch(e){} audioEl = null; }
+      try{ if(window.speechSynthesis) window.speechSynthesis.cancel(); }catch(e){}
+      if(host){ try{ host.postMessage({ source:'czk-posaula', type:'stop' }, '*'); }catch(e){} }
+      clearActive();
+    }
+
+    function localSpeak(text, btn){
+      var synth = window.speechSynthesis;
+      if(!synth || typeof window.SpeechSynthesisUtterance !== 'function'){
+        warn('Este aparelho ainda não tem voz em inglês.');
+        clearActive();
+        return;
+      }
+      synth.cancel();
+      var u = new SpeechSynthesisUtterance(text);
+      var isPhrase = text.trim().split(/\s+/).length > 1;
+      u.lang = 'en-US'; u.rate = isPhrase ? 0.95 : 0.88; u.pitch = 1;
+      function score(v){
+        var n = /^en[-_]US/i.test(v.lang) ? 100 : 0;
+        if(/natural|neural|premium|enhanced/i.test(v.name)) n += 80;
+        if(/samantha|ava/i.test(v.name)) n += 65;
+        if(/google.*(us|english)|aria/i.test(v.name)) n += 55;
+        if(/zira/i.test(v.name)) n += 35;
+        if(v.localService) n += 5;
+        return n;
+      }
+      var en = synth.getVoices().filter(function(v){ return /^en[-_]/i.test(v.lang); });
+      var pick = en.sort(function(a,b){ return score(b) - score(a); })[0];
+      if(pick) u.voice = pick;
+      u.onstart = function(){ mark(btn, true); };
+      u.onend = function(){ if(active === btn) clearActive(); };
+      u.onerror = function(ev){
+        if(ev.error !== 'canceled' && ev.error !== 'interrupted') warn('Não consegui reproduzir o áudio agora.');
+        if(active === btn) clearActive();
+      };
+      synth.speak(u);
+    }
+
+    function requestSpeech(text, btn){
+      if(!host){ localSpeak(text, btn); return; }
+      acked = false;
+      var id = ++pendingId;
+      try{ host.postMessage({ source:'czk-posaula', type:'speak', id:id, text:text }, '*'); }
+      catch(e){ localSpeak(text, btn); return; }
+      fallbackTimer = setTimeout(function(){
+        if(!acked && active === btn) localSpeak(text, btn);
+      }, 700);
+    }
+
+    function play(btn){
+      var text = (btn.getAttribute('data-czk-say') || '').trim();
+      if(!text) return;
+      var wasActive = (active === btn);
+      stopAll();
+      if(wasActive) return;
+      active = btn; mark(btn, true);
+      // data-czk-audio já aceita um MP3 pronto (voz clonada do professor).
+      var url = btn.getAttribute('data-czk-audio');
+      if(url && /^https:\/\//i.test(url)){
+        audioEl = new Audio(url);
+        audioEl.onended = function(){ if(active === btn) clearActive(); };
+        audioEl.onerror = function(){ if(active === btn) requestSpeech(text, btn); };
+        var p = audioEl.play();
+        if(p && p.catch) p.catch(function(){ if(active === btn) requestSpeech(text, btn); });
+        return;
+      }
+      requestSpeech(text, btn);
+    }
+
+    window.addEventListener('message', function(ev){
+      var d = ev.data;
+      if(!d || d.source !== 'czk-app' || d.id !== pendingId) return;
+      if(d.type === 'speak-ack'){ acked = true; if(fallbackTimer){ clearTimeout(fallbackTimer); fallbackTimer = null; } return; }
+      if(d.type === 'speak-start'){ mark(active, true); return; }
+      if(d.type === 'speak-end'){ clearActive(); return; }
+      if(d.type === 'speak-error'){ warn('Este aparelho ainda não tem voz em inglês.'); clearActive(); }
+    });
+
+    document.addEventListener('click', function(ev){
+      var t = ev.target;
+      if(!t || !t.closest) return;
+      var btn = t.closest('[data-czk-say]');
+      if(btn){ ev.preventDefault(); play(btn); return; }
+      var pr = t.closest('[data-czk-action="print"]');
+      if(pr){ ev.preventDefault(); try{ window.print(); }catch(e){} }
+    });
+  })();
+  </script>
+</body>
+</html>
