@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Resumo Pós-Aula — Giovanna Azzi — CZK English</title>
+  <style>
+:root{
+  --page-bg: #f4f7fa;
+  --card-bg: #fff;
+  --accent: #16A34A;
+  --accent-dark: #15803D;
+  --green: #36b37e;
+  --muted: #6b7280;
+  --border: #DCF0E3;
+  --card-width: 720px;
+}
+html,body{ height:100%; margin:0; padding:0; background:var(--page-bg); font-family:Inter,"Segoe UI",Roboto,Arial,sans-serif; }
+.wrap{ min-height:100%; display:flex; align-items:flex-start; justify-content:center; padding:48px 20px; }
+.card{ width:100%; max-width:var(--card-width); background:var(--card-bg); border-radius:18px; padding:28px; box-shadow:0 6px 22px rgba(33,47,60,0.06); border:1px solid rgba(15,33,64,0.03); }
+header{ display:flex; justify-content:space-between; align-items:flex-start; gap:12px; margin-bottom:8px; }
+.badge{ background:linear-gradient(180deg,#fff,#F0FDF4); border:1px solid var(--border); padding:8px 12px; border-radius:999px; color:var(--accent); font-weight:700; font-size:0.85rem; }
+h1{ margin:0; font-size:1.3rem; color:#0f1724; }
+.meta{ color:var(--muted); font-size:0.92rem; margin-top:6px; }
+.actions{ display:flex; gap:10px; }
+.btn{ display:inline-flex; align-items:center; gap:8px; padding:10px 14px; border-radius:10px; border:none; background:var(--accent); color:#fff; text-decoration:none; font-weight:600; cursor:pointer; box-shadow:0 6px 14px rgba(22,163,74,0.12); }
+main{ margin-top:18px; }
+section{ margin-top:18px; }
+.panel{ background:#F7FDF9; border-radius:12px; padding:16px; border:1px solid var(--border); }
+.outline-card{ border-radius:10px; border:1px solid var(--border); padding:16px; background:#fff; }
+.vocab-grid{ display:flex; gap:14px; flex-wrap:wrap; margin-top:10px; }
+.vocab{ flex:1; min-width:220px; border-radius:10px; padding:14px; border:2px solid #C9E9D5; background:#fff; }
+.vocab.green{ border-color:#c9f3dc; background:#f5fff6; }
+.vocab.yellow{ border-color:#fde68a; background:#fffdf0; }
+.vocab h3{ margin:0; font-size:1rem; color:#14532D; min-width:0; overflow-wrap:anywhere; }
+.vocab p{ margin:8px 0 0 0; color:var(--muted); font-size:0.95rem; }
+.vocab-head{ display:flex; align-items:center; justify-content:space-between; gap:10px; }
+.vocab-say{ flex:0 0 auto; width:40px; height:40px; padding:0; border-radius:50%; cursor:pointer;
+  border:1px solid #C9E9D5; background:#F0FDF4; color:#15803D; font-size:1rem; line-height:1;
+  display:inline-flex; align-items:center; justify-content:center; font-family:inherit; }
+.vocab-say:hover{ background:#DCFCE7; }
+.vocab-say[data-czk-speaking="true"]{ background:var(--accent); border-color:var(--accent-dark); color:#fff;
+  animation:czk-pulse 0.9s ease-in-out infinite; }
+@keyframes czk-pulse{ 0%,100%{ transform:scale(1); } 50%{ transform:scale(1.08); } }
+@media (prefers-reduced-motion:reduce){ .vocab-say[data-czk-speaking="true"]{ animation:none; } }
+.media-row{ display:flex; gap:14px; margin-top:12px; flex-wrap:wrap; }
+.media-btn{ background:#fff; border:1px solid var(--border); padding:12px 16px; border-radius:10px; font-weight:700; color:var(--accent); text-decoration:none; display:inline-flex; align-items:center; gap:10px; min-width:200px; justify-content:center; }
+.homework{ background:#f3fff6; border:1px solid #d7f5df; border-radius:10px; padding:14px; margin-top:10px; }
+.speaking{ margin-top:18px; padding:16px; border-radius:12px; background:linear-gradient(180deg,#fff,#F7FDF9); border:1px solid var(--border); max-width:640px; }
+.speaking h2{ margin:0 0 10px 0; font-size:1.05rem; color:#0f1724; }
+.talk-table{ width:100%; border-collapse:collapse; overflow:hidden; background:#fff; border:1px solid #DCF0E3; font-size:0.9rem; }
+.talk-table th,.talk-table td{ padding:8px 10px; text-align:left; }
+.talk-table th{ background:#E7F6EC; color:#14532D; font-weight:700; border-bottom:1px solid #C9E9D5; }
+.row-teacher{ background:#E7F6EC; }
+.row-student{ background:#F3F4F6; }
+.talk-label{ font-weight:700; }
+.talk-percent{ font-weight:700; color:#0f1724; }
+.talk-time{ color:var(--muted); }
+footer{ margin-top:20px; color:var(--muted); font-size:0.9rem; text-align:center; }
+.ie-badge{ display:flex; align-items:center; gap:10px; margin-bottom:8px; }
+.ie-flag{ width:34px; height:22px; border-radius:4px; overflow:hidden; display:flex; box-shadow:0 0 0 1px rgba(0,0,0,0.08); flex-shrink:0; }
+.ie-flag span{ flex:1; height:100%; }
+.ie-shamrock{ font-size:1.4rem; line-height:1; }
+.ie-title{ font-weight:800; color:#0f1724; font-size:1.1rem; }
+.expr-tag{ display:inline-block; background:#14532D; color:#fff; font-weight:800; font-size:0.85rem; padding:3px 10px; border-radius:6px; margin-bottom:8px; }
+@media (max-width:720px){ .card{padding:18px;border-radius:14px;} .vocab-grid,.media-row{flex-direction:column;} }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <article class="card" role="main">
+
+      <header>
+        <div>
+          <div style="display:flex;gap:10px;align-items:center;">
+            <span class="badge">PÓS-AULA</span>
+            <h1>Simple Past · Perguntas e vocabulário de viagem</h1>
+          </div>
+          <div class="meta" style="margin-top:8px;">
+            <strong>Professor:</strong> César &nbsp;•&nbsp;
+            <strong>Aluno:</strong> Giovanna Azzi &nbsp;•&nbsp;
+            <strong>Data:</strong> 12/03/2026
+          </div>
+        </div>
+        <div class="actions">
+          <a class="btn" href="#" data-czk-action="print" role="button">Imprimir / Salvar PDF</a>
+        </div>
+      </header>
+
+      <main>
+
+        <!-- PAINEL INTRO: resumo rápido da aula em 1-2 linhas -->
+        <section class="panel">
+          <p style="margin:0;font-weight:600;font-style:italic;color:#14532D;">Giovanna, você revisou verbos no passado, aprendeu a falar sobre passagens e assentos e praticou perguntas com <span lang="en">did</span>. No listening, usou esse vocabulário para acompanhar uma conversa sobre uma viagem de trem.</p>
+        </section>
+
+        <!-- RESUMO DETALHADO DA AULA -->
+        <section>
+          <h2 style="margin-bottom:8px;">Resumo da Aula</h2>
+          <div class="outline-card">
+            <p style="margin:0 0 8px 0;">A aula começou com uma conversa sobre a feira de inovações da escola. Depois, você relembrou as regras de escrita de verbos regulares com <em lang="en">studied</em>, <em lang="en">played</em> e <em lang="en">shopped</em>, além de rever irregulares como <em lang="en">went</em>, <em lang="en">left</em>, <em lang="en">wrote</em> e <em lang="en">slept</em>. Em <em lang="en">read</em>, a escrita permanece a mesma e o som muda de /riːd/ para /rɛd/.</p>
+            <p style="margin:0 0 8px 0;">Você comparou passagens de ida e de ida e volta, voos diretos e sem escalas, além de assentos na janela e no corredor. Nas perguntas, praticou <strong lang="en">did + sujeito + verbo na forma base</strong> e respostas curtas como <em lang="en">Yes, he did</em> e <em lang="en">No, he didn’t</em>. Também comparou <em lang="en">how many tickets</em> com <em lang="en">how much luggage</em>. Quando <em lang="en">who</em> é o sujeito, como em <em lang="en">Who returned the wallet?</em>, o verbo vai direto para o passado.</p>
+            <p style="margin:0;">Você ouviu o diálogo duas vezes, com legenda na segunda rodada. Na revisão, identificou que o passageiro perdeu o trem das três, que a próxima opção saía às cinco e chegava às 7h40 e que a viagem era sem paradas. A conversa também apresentou <em lang="en">You can say that again!</em> para concordar com ênfase.</p>
+          </div>
+        </section>
+
+        <section>
+          <h2 style="margin-bottom:8px;">Frases usadas em aula</h2>
+          <div class="outline-card">
+            <ul style="margin:0;padding-left:22px;">
+              <li><strong lang="en">Did he buy a nonstop ticket?</strong> — Ele comprou uma passagem para um voo sem escalas?</li>
+              <li><strong lang="en">Did we get aisle seats?</strong> — Conseguimos assentos no corredor?</li>
+              <li><strong lang="en">Where did you go?</strong> — Aonde você foi?</li>
+              <li><strong lang="en">How much luggage did she have?</strong> — Quanta bagagem ela tinha?</li>
+              <li><strong lang="en">How many tickets did you buy?</strong> — Quantas passagens você comprou?</li>
+              <li><strong lang="en">How many liters of water did you drink?</strong> — Quantos litros de água você bebeu?</li>
+              <li><strong lang="en">Who did they meet?</strong> — Quem eles encontraram?</li>
+              <li><strong lang="en">Who returned the wallet?</strong> — Quem devolveu a carteira?</li>
+              <li><strong lang="en">You can say that again!</strong> — Com certeza! / Nem me fale! (concordância enfática)</li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- KEY VOCABULARY: 3 palavras/expressões em destaque, cada uma com botão de áudio.
+             data-czk-say = SOMENTE o inglês (é o que será pronunciado). Nunca a tradução. -->
+        <section>
+          <h2 style="margin-bottom:8px;">Vocabulário-chave</h2>
+          <div class="vocab-grid">
+            <div class="vocab">
+              <div class="vocab-head">
+                <h3 lang="en">round-trip ticket</h3>
+                <button type="button" class="vocab-say" data-czk-say="round-trip ticket"
+                        aria-label="Ouvir a pronúncia de round-trip ticket" aria-pressed="false"
+                        title="Ouvir round-trip ticket">&#128266;</button>
+              </div>
+              <p><em>(pt) passagem de ida e volta</em><br><small>Inclui a viagem de ida e o retorno.<br><em lang="en">I bought a round-trip ticket.</em> — Comprei uma passagem de ida e volta.</small></p>
+            </div>
+            <div class="vocab green">
+              <div class="vocab-head">
+                <h3 lang="en">aisle seat</h3>
+                <button type="button" class="vocab-say" data-czk-say="aisle seat"
+                        aria-label="Ouvir a pronúncia de aisle seat" aria-pressed="false"
+                        title="Ouvir aisle seat">&#128266;</button>
+              </div>
+              <p><em>(pt) assento no corredor</em><br><small>Lugar ao lado do corredor. Em <em lang="en">aisle</em>, o <strong>s</strong> é mudo (/aɪl/).<br><em lang="en">Did we get aisle seats?</em> — Conseguimos assentos no corredor?</small></p>
+            </div>
+            <div class="vocab yellow">
+              <div class="vocab-head">
+                <h3 lang="en">luggage</h3>
+                <button type="button" class="vocab-say" data-czk-say="luggage"
+                        aria-label="Ouvir a pronúncia de luggage" aria-pressed="false"
+                        title="Ouvir luggage">&#128266;</button>
+              </div>
+              <p><em>(pt) bagagem</em><br><small>Use <em lang="en">how much</em> para perguntar a quantidade.<br><em lang="en">How much luggage did she have?</em> — Quanta bagagem ela tinha?</small></p>
+            </div>
+          </div>
+        </section>
+
+        <section>
+          <h2 style="margin-bottom:8px;">Vocabulário completo da aula</h2>
+          <div class="outline-card">
+
+            <h3 style="margin-top:0;">Passagens, voos e assentos</h3>
+            <ul>
+              <li><strong lang="en">passenger ticket</strong> — passagem de passageiro</li>
+              <li><strong lang="en">one-way ticket</strong> — passagem só de ida</li>
+              <li><strong lang="en">round-trip ticket</strong> — passagem de ida e volta</li>
+              <li><strong lang="en">direct flight</strong> — voo direto, que pode fazer uma parada e continuar com o mesmo número de voo</li>
+              <li><strong lang="en">nonstop flight</strong> — voo sem escalas</li>
+              <li><strong lang="en">window seat / aisle seat</strong> — assento na janela / no corredor</li>
+              <li><strong lang="en">luggage</strong> — bagagem. Para contar, use <em lang="en">bags</em> ou <em lang="en">pieces of luggage</em>.</li>
+              <li><strong lang="en">come back / return</strong> — voltar. Com objeto, <em lang="en">return</em> também significa devolver.</li>
+              <li><strong lang="en">miss a train / bus / flight</strong> — perder um trem / ônibus / voo. Em <em lang="en">missed</em>, o <strong>-ed</strong> tem som de /t/.</li>
+              <li><strong lang="en">arrive / comfortable</strong> — chegar / confortável</li>
+            </ul>
+
+            <h3>Verbos regulares no passado</h3>
+            <ul>
+              <li><strong lang="en">study → studied</strong> — estudar. Consoante + <strong>y</strong> vira <strong>-ied</strong>.</li>
+              <li><strong lang="en">play → played</strong> — jogar, brincar ou tocar. Vogal + <strong>y</strong> mantém o <strong>y</strong> antes de <strong>-ed</strong>.</li>
+              <li><strong lang="en">shop → shopped</strong> — fazer compras. Nesse verbo de uma sílaba, dobre o <strong>p</strong> antes de <strong>-ed</strong>.</li>
+              <li><strong lang="en">return → returned</strong> — voltar ou devolver. Acrescente <strong>-ed</strong>.</li>
+              <li><strong lang="en">arrive → arrived</strong> — chegar. Como o verbo já termina em <strong>e</strong>, acrescente <strong>-d</strong>.</li>
+            </ul>
+
+            <h3>Verbos irregulares revisados</h3>
+            <ul>
+              <li><strong lang="en">go → went</strong> — ir · <strong lang="en">leave → left</strong> — sair ou deixar</li>
+              <li><strong lang="en">buy → bought</strong> — comprar · <strong lang="en">get → got</strong> — conseguir ou pegar</li>
+              <li><strong lang="en">have → had</strong> — ter · <strong lang="en">do → did</strong> — fazer</li>
+              <li><strong lang="en">eat → ate</strong> — comer · <strong lang="en">drink → drank</strong> — beber</li>
+              <li><strong lang="en">make → made</strong> — fazer ou produzir. A aula usou <em lang="en">Made in China</em> como pista para lembrar <em lang="en">made</em>.</li>
+              <li><strong lang="en">meet → met</strong> — encontrar · <strong lang="en">sleep → slept</strong> — dormir</li>
+              <li><strong lang="en">write → wrote</strong> — escrever · <strong lang="en">fly → flew</strong> — voar. <em lang="en">Flight</em> significa voo.</li>
+              <li><strong lang="en">take → took</strong> — pegar ou levar · <strong lang="en">see → saw</strong> — ver · <strong lang="en">say → said</strong> — dizer</li>
+              <li><strong lang="en">read → read</strong> — ler. A escrita é igual. A forma base soa como <em lang="en">reed</em> (/riːd/) e o passado como <em lang="en">red</em> (/rɛd/).</li>
+            </ul>
+
+            <h3>Concordância</h3>
+            <ul style="margin-bottom:0;">
+              <li><strong lang="en">You can say that again!</strong> — expressão informal para concordar com ênfase.</li>
+            </ul>
+          </div>
+        </section>
+
+        <section>
+          <h2 style="margin-bottom:8px;">Correções importantes</h2>
+          <div class="outline-card">
+
+            <p style="margin:0 0 4px;"><strong>1. Perguntas com <em lang="en">did</em></strong></p>
+            <p style="margin:0 0 4px;color:#c53030;">❌ <span lang="en">How many tickets you bought?</span></p>
+            <p style="margin:0 0 14px;color:#276749;">✅ <strong lang="en">How many tickets did you buy?</strong> Depois de <em lang="en">did</em>, vem o sujeito (<em lang="en">you</em>) e depois o verbo na forma base (<em lang="en">buy</em>). A mesma regra vale com <em lang="en">didn’t</em> em negativas.</p>
+
+            <p style="margin:0 0 4px;"><strong>2. Quantidade de água</strong></p>
+            <p style="margin:0 0 4px;color:#c53030;">❌ <span lang="en">How many waters …?</span> (ao perguntar quanto alguém bebeu)</p>
+            <p style="margin:0 0 14px;color:#276749;">✅ <strong lang="en">How much water did you drink?</strong> Use <em lang="en">how much</em> para a quantidade de água. Para contar litros, use <em lang="en">how many liters of water</em>.</p>
+
+            <p style="margin:0 0 4px;"><strong>3. Bagagem no presente e no passado</strong></p>
+            <p style="margin:0 0 4px;color:#c53030;">❌ Traduzir <em lang="en">How much luggage did she have?</em> como “Quanta bagagem ela tem?”.</p>
+            <p style="margin:0 0 14px;color:#276749;">✅ <strong lang="en">How much luggage did she have?</strong> significa “Quanta bagagem ela tinha?”. No presente, use <strong lang="en">How much luggage does she have?</strong> O verbo <em lang="en">have</em> fica na forma base nas duas perguntas.</p>
+
+            <p style="margin:0 0 4px;"><strong>4. Quem encontrou e quem devolveu?</strong></p>
+            <p style="margin:0 0 4px;color:#c53030;">❌ Traduzir <em lang="en">Who did they meet?</em> como “Quem fez a reunião?”.</p>
+            <p style="margin:0 0 4px;color:#276749;">✅ <strong lang="en">Who did they meet?</strong> significa “Quem eles encontraram?”. <em lang="en">They</em> é o sujeito e <em lang="en">meet</em> significa encontrar.</p>
+            <p style="margin:0 0 14px;">Em <strong lang="en">Who returned the wallet?</strong>, <em lang="en">who</em> é o próprio sujeito. Nessa pergunta, ele vem seguido de <em lang="en">returned</em>, no passado.</p>
+
+            <p style="margin:0 0 4px;"><strong>5. Horário de chegada no listening</strong></p>
+            <p style="margin:0 0 4px;color:#c53030;">❌ Traduzir <em lang="en">It arrives at 7:40</em> como “Chegou às 7h40”.</p>
+            <p style="margin:0;color:#276749;">✅ <strong lang="en">It arrives at 7:40.</strong> significa “Chega às 7h40”. O <strong>-s</strong> indica o presente simples com <em lang="en">it</em>, usado aqui para falar do horário do trem.</p>
+          </div>
+        </section>
+
+        <!-- GRAVAÇÃO — só inclua esta seção se houver link do YouTube.
+             Sem link, remova a seção inteira: nada de botão morto. -->
+        <section>
+          <h2 style="margin-bottom:8px;">Gravação da aula</h2>
+          <div class="media-row">
+            <a class="media-btn" href="https://youtu.be/KxZK6KBp1OQ" target="_blank" rel="noopener noreferrer" role="button"
+               style="background:linear-gradient(180deg,var(--accent-dark),var(--accent));color:#fff;border:none;width:100%;flex:1 1 100%;min-width:0;box-sizing:border-box;padding:14px 16px;">
+              🎥 Assistir gravação
+            </a>
+          </div>
+        </section>
+
+        <!-- TALK TIME -->
+        <section class="speaking" aria-label="Distribuição de fala">
+          <h2>Tempo de Fala (Talk Time)</h2>
+          <table class="talk-table">
+            <thead>
+              <tr><th>Quem falou</th><th>Porcentagem</th><th>Duração aproximada</th></tr>
+            </thead>
+            <tbody>
+              <tr class="row-teacher">
+                <td><span class="talk-label">César (Professor)</span></td>
+                <td><span class="talk-percent">66%</span></td>
+                <td class="talk-time">~23 minutos</td>
+              </tr>
+              <tr class="row-student">
+                <td><span class="talk-label">Giovanna Azzi</span></td>
+                <td><span class="talk-percent">34%</span></td>
+                <td class="talk-time">~12 minutos</td>
+              </tr>
+            </tbody>
+          </table>
+          <p style="margin:8px 0 0;color:var(--muted);font-size:0.85rem;">Estimativa baseada nos trechos de fala identificados na transcrição, excluindo pausas e o áudio do vídeo.</p>
+        </section>
+
+        <!-- HOMEWORK -->
+        <section>
+          <h2 style="margin-bottom:8px;">Homework</h2>
+          <div class="homework">
+            <p style="margin:0 0 8px 0;">📌 <strong>Prática sugerida</strong></p>
+            <ul style="margin:0 0 6px 18px;padding:0;font-size:0.94rem;color:var(--muted);">
+              <li>Escreva três perguntas sobre uma viagem. Use <strong lang="en">did</strong> em uma, <strong lang="en">how many tickets</strong> em outra e <strong lang="en">how much luggage</strong> na terceira. Responda à pergunta com <em lang="en">did</em> com uma resposta curta.</li>
+              <li>Compare em voz alta <strong lang="en">Who did they meet?</strong> e <strong lang="en">Who returned the wallet?</strong>. Depois, reveja o listening a partir de <strong>52:11</strong> e diga em inglês o que aconteceu com o passageiro.</li>
+            </ul>
+          </div>
+        </section>
+
+      </main>
+
+      <footer>
+        <p style="margin:18px 0 0 0;color:var(--muted);font-size:0.9rem;">
+          © 2025 CZK English • Este conteúdo é exclusivo para fins educacionais. • Suporte: czkenglish@gmail.com
+        </p>
+      </footer>
+
+    </article>
+  </div>
+
+  <!-- ÁUDIO DAS PALAVRAS-CHAVE — uma única função para o pós-aula inteiro.
+       Aberto direto: fala aqui mesmo. Dentro do app: pede ao app e quem fala é ele
+       (o app remove este script e injeta o próprio, então nada daqui roda por lá). -->
+  <script>
+  (function(){
+    var host = window.parent === window ? null : window.parent;
+    var active = null, pendingId = 0, acked = false, fallbackTimer = null, audioEl = null;
+
+    function mark(btn, on){
+      if(!btn) return;
+      btn.setAttribute('data-czk-speaking', on ? 'true' : 'false');
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    }
+    function clearActive(){ mark(active, false); active = null; }
+
+    function warn(msg){
+      var box = document.getElementById('czk-audio-msg');
+      if(!box){
+        box = document.createElement('div');
+        box.id = 'czk-audio-msg';
+        box.setAttribute('role', 'status');
+        box.style.cssText = 'position:fixed;left:50%;bottom:16px;transform:translateX(-50%);max-width:92vw;'
+          + 'background:#FBF7F1;color:#5C4530;border:1px solid #E3D5C3;border-radius:10px;padding:10px 14px;'
+          + 'font:600 0.85rem Inter,"Segoe UI",Roboto,Arial,sans-serif;box-shadow:0 6px 18px rgba(0,0,0,.12);z-index:99;';
+        document.body.appendChild(box);
+      }
+      box.textContent = msg;
+      box.style.display = 'block';
+      clearTimeout(warn._t);
+      warn._t = setTimeout(function(){ box.style.display = 'none'; }, 4000);
+    }
+
+    function stopAll(){
+      if(fallbackTimer){ clearTimeout(fallbackTimer); fallbackTimer = null; }
+      if(audioEl){ try{ audioEl.pause(); }catch(e){} audioEl = null; }
+      try{ if(window.speechSynthesis) window.speechSynthesis.cancel(); }catch(e){}
+      if(host){ try{ host.postMessage({ source:'czk-posaula', type:'stop' }, '*'); }catch(e){} }
+      clearActive();
+    }
+
+    function localSpeak(text, btn){
+      var synth = window.speechSynthesis;
+      if(!synth || typeof window.SpeechSynthesisUtterance !== 'function'){
+        warn('Este aparelho ainda não tem voz em inglês.');
+        clearActive();
+        return;
+      }
+      synth.cancel();
+      var u = new SpeechSynthesisUtterance(text);
+      var isPhrase = text.trim().split(/\s+/).length > 1;
+      u.lang = 'en-US'; u.rate = isPhrase ? 0.95 : 0.88; u.pitch = 1;
+      function score(v){
+        var n = /^en[-_]US/i.test(v.lang) ? 100 : 0;
+        if(/natural|neural|premium|enhanced/i.test(v.name)) n += 80;
+        if(/samantha|ava/i.test(v.name)) n += 65;
+        if(/google.*(us|english)|aria/i.test(v.name)) n += 55;
+        if(/zira/i.test(v.name)) n += 35;
+        if(v.localService) n += 5;
+        return n;
+      }
+      var en = synth.getVoices().filter(function(v){ return /^en[-_]/i.test(v.lang); });
+      var pick = en.sort(function(a,b){ return score(b) - score(a); })[0];
+      if(pick) u.voice = pick;
+      u.onstart = function(){ mark(btn, true); };
+      u.onend = function(){ if(active === btn) clearActive(); };
+      u.onerror = function(ev){
+        if(ev.error !== 'canceled' && ev.error !== 'interrupted') warn('Não consegui reproduzir o áudio agora.');
+        if(active === btn) clearActive();
+      };
+      synth.speak(u);
+    }
+
+    function requestSpeech(text, btn){
+      if(!host){ localSpeak(text, btn); return; }
+      acked = false;
+      var id = ++pendingId;
+      try{ host.postMessage({ source:'czk-posaula', type:'speak', id:id, text:text }, '*'); }
+      catch(e){ localSpeak(text, btn); return; }
+      fallbackTimer = setTimeout(function(){
+        if(!acked && active === btn) localSpeak(text, btn);
+      }, 700);
+    }
+
+    function play(btn){
+      var text = (btn.getAttribute('data-czk-say') || '').trim();
+      if(!text) return;
+      var wasActive = (active === btn);
+      stopAll();
+      if(wasActive) return;
+      active = btn; mark(btn, true);
+      // data-czk-audio já aceita um MP3 pronto (voz clonada do professor).
+      var url = btn.getAttribute('data-czk-audio');
+      if(url && /^https:\/\//i.test(url)){
+        audioEl = new Audio(url);
+        audioEl.onended = function(){ if(active === btn) clearActive(); };
+        audioEl.onerror = function(){ if(active === btn) requestSpeech(text, btn); };
+        var p = audioEl.play();
+        if(p && p.catch) p.catch(function(){ if(active === btn) requestSpeech(text, btn); });
+        return;
+      }
+      requestSpeech(text, btn);
+    }
+
+    window.addEventListener('message', function(ev){
+      var d = ev.data;
+      if(!d || d.source !== 'czk-app' || d.id !== pendingId) return;
+      if(d.type === 'speak-ack'){ acked = true; if(fallbackTimer){ clearTimeout(fallbackTimer); fallbackTimer = null; } return; }
+      if(d.type === 'speak-start'){ mark(active, true); return; }
+      if(d.type === 'speak-end'){ clearActive(); return; }
+      if(d.type === 'speak-error'){ warn('Este aparelho ainda não tem voz em inglês.'); clearActive(); }
+    });
+
+    document.addEventListener('click', function(ev){
+      var t = ev.target;
+      if(!t || !t.closest) return;
+      var btn = t.closest('[data-czk-say]');
+      if(btn){ ev.preventDefault(); play(btn); return; }
+      var pr = t.closest('[data-czk-action="print"]');
+      if(pr){ ev.preventDefault(); try{ window.print(); }catch(e){} }
+    });
+  })();
+  </script>
+</body>
+</html>
