@@ -1466,6 +1466,11 @@ function applyCorrection(container, arr) {
   container.querySelectorAll('.ex-opt, .ex-match-chip').forEach(x => { x.style.pointerEvents = 'none'; });
 }
 
+// Parte liberada depois da correcao: esta em partesAbertas e ainda nao tem correcao propria.
+function parteLiberada(act, partId) {
+  return Array.isArray(act?.partesAbertas) && act.partesAbertas.includes(partId) && !act.correcao?.[partId];
+}
+
 function countExercises(html) {
   if (!html) return 0;
   try {
@@ -6167,6 +6172,7 @@ function PartModal({ part, activity, posaulas, onBack, onClose, onFinish, onSave
   const partId    = part ? (part.id || part.title || '') : '';
   const fb_item   = activity?.feedback && part ? (activity.feedback[part.id || part.title]) : null;
   const isCorrected = activity?.status === 'corrected';
+  const travada     = isCorrected && !parteLiberada(activity, part?.id || part?.title || '');
   const alreadyDone = !!(activity?.partsDone && activity.partsDone[partId]);
   const oralPrompts = Array.isArray(part?.oralExercise?.prompts) ? part.oralExercise.prompts : [];
   const savedOral = (activity?.respostas?.[partId]?._oral) || {};
@@ -6187,7 +6193,7 @@ function PartModal({ part, activity, posaulas, onBack, onClose, onFinish, onSave
     // clicar em "Finalizei". Assim, se fechar no meio, não perde nada.
     let touched = false, draftTimer = null;
     const flushDraft = () => {
-      if (!touched || isCorrected || !onSaveDraft) return;
+      if (!touched || travada || !onSaveDraft) return;
       if (Object.keys(valuesRef.current).length === 0) return;
       onSaveDraft(partId, { ...valuesRef.current });
     };
@@ -6198,7 +6204,7 @@ function PartModal({ part, activity, posaulas, onBack, onClose, onFinish, onSave
         if (typeof v === 'string' ? v.trim() !== '' : !!v) filled++;
       });
       setStats({ total: ctx.keyc.n, filled });
-      if (touched && !isCorrected && onSaveDraft) {
+      if (touched && !travada && onSaveDraft) {
         clearTimeout(draftTimer);
         draftTimer = setTimeout(flushDraft, 1200);
       }
@@ -6209,7 +6215,7 @@ function PartModal({ part, activity, posaulas, onBack, onClose, onFinish, onSave
     if (isCorrected && activity?.correcao && activity.correcao[partId]) {
       applyCorrection(container, activity.correcao[partId]);
     }
-    if (!isCorrected) addExerciseAsk(container, onAsk);   // depois de corrigida, a tela é só de leitura: sem bolinhas
+    if (!travada) addExerciseAsk(container, onAsk);   // depois de corrigida, a tela é só de leitura: sem bolinhas
     return () => { clearTimeout(draftTimer); flushDraft(); };
   }, [part]);
 
@@ -6247,7 +6253,7 @@ function PartModal({ part, activity, posaulas, onBack, onClose, onFinish, onSave
             <div style={{ fontSize: 11, color: 'var(--c-camel)', fontWeight: 800, textTransform: 'uppercase', letterSpacing: 0.5, marginBottom: 1 }}>{activity?.title}</div>
             <div style={{ fontSize: 14, fontWeight: 700, color: 'var(--c-ink)' }}>{part?.title || 'Parte'}</div>
           </div>
-          {total > 0 && !isCorrected && (
+          {total > 0 && !travada && (
             <div style={{ fontSize: 12, fontWeight: 800, color: pct === 100 ? 'var(--brand)' : 'var(--c-camel)', flexShrink: 0 }}>{pct}%</div>
           )}
           {onAsk && <EurekiaMini onClick={onAsk} />}
@@ -6280,7 +6286,7 @@ function PartModal({ part, activity, posaulas, onBack, onClose, onFinish, onSave
           </div>
         )}
 
-        {(!isCorrected || (!mirror && oralPrompts.length > 0 && oralFilled < oralPrompts.length)) && (
+        {(!travada || (!mirror && oralPrompts.some((prompt, index) => !savedOral?.[prompt.id || `clip-${index + 1}`]?.url))) && (
           <div style={{ padding: '12px 16px', paddingBottom: 'calc(16px + env(safe-area-inset-bottom, 0px))', borderTop: '1px solid var(--c-soft)', flexShrink: 0 }}>
             {!canFinish && (
               <div style={{ fontSize: 12, color: 'var(--t-D97706)', marginBottom: 8, textAlign: 'center', fontWeight: 600 }}>
@@ -6293,7 +6299,7 @@ function PartModal({ part, activity, posaulas, onBack, onClose, onFinish, onSave
               background: canFinish ? 'linear-gradient(180deg,var(--brand-light),var(--brand))' : 'var(--c-line2)',
               color: '#fff', boxShadow: canFinish ? '0 8px 20px rgba(var(--brand-rgb),0.3)' : 'none',
             }}>
-              {saving ? 'Salvando...' : isCorrected ? '🎤 Enviar gravações' : alreadyDone ? '✓ Salvar alteracoes' : 'Finalizei esta parte'}
+              {saving ? 'Salvando...' : travada ? '🎤 Enviar gravações' : alreadyDone ? '✓ Salvar alteracoes' : 'Finalizei esta parte'}
             </button>
           </div>
         )}
@@ -7179,7 +7185,7 @@ function App() {
     // o partsDone/finalizada de partes já concluídas.
     const act = openActivityRef.current;
     if (!act || !user || mirror) return;
-    if (act.status === 'corrected') return;
+    if (act.status === 'corrected' && !parteLiberada(act, partId)) return;
     const actId = act.id;
     const prev  = act.respostas || {};
     const merged = { ...prev, [partId]: { ...(prev[partId] || {}), ...values } };
@@ -7236,7 +7242,7 @@ function App() {
       }
       const partAnswers = { ...result.values, ...((result.oral || []).length ? { _oral:oralSaved } : {}) };
       const respostas = { ...(openActivity.respostas || {}), [partId]:partAnswers };
-      const completingOralAfterCorrection = openActivity.status === 'corrected' && (result.oral || []).some(clip => clip.blob);
+      const completingOralAfterCorrection = openActivity.status === 'corrected' && ((result.oral || []).some(clip => clip.blob) || parteLiberada(openActivity, partId));
       await fb.updateDoc(fb.doc(fb.db, 'students', user.uid, 'activities', actId), {
         respostas, partsDone: newDone, conclusao, finalizada: allDone,
         ...(completingOralAfterCorrection ? { oralReviewPending:true, oralSubmittedAt:fb.serverTimestamp() } : {}),
