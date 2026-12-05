@@ -29,10 +29,11 @@
   'use strict';
 
   // Ordem = prioridade no desempate e ordem dos cartões Top 1.
-  var METRICS = ['fala', 'acerto', 'atividades', 'aulas', 'constancia', 'minutos', 'desafio', 'evolucao'];
-  var VOLUME = { acerto: 1, atividades: 1, aulas: 1, minutos: 1 };   // categorias em que o ranking usa a taxa por semana de curso
+  var METRICS = ['fala', 'acerto', 'atividades', 'aulas', 'presenca', 'constancia', 'minutos', 'desafio', 'evolucao'];
+  var VOLUME = { acerto: 1, atividades: 1, aulas: 1 };   // categorias em que o ranking usa a taxa por semana de curso
+  // O tempo de estudo no app (minutos) é pelo TOTAL, sem importar quando o aluno começou (pedido do César em 05/12/2026).
   var BUCKETS = [5, 10, 20, 25, 50];
-  var DEFAULTS = { ano: 2026, minAlunos: 6, talkMin: 25, evoMinEx: 30, minAulasFala: 3, diaAtivoSeg: 180, minDiasUso: 7, metaDiaMinPadrao: 10, maxEmpateTop1: 3 };
+  var DEFAULTS = { ano: 2026, minAlunos: 6, talkMin: 25, evoMinEx: 30, minAulasFala: 3, diaAtivoSeg: 180, minDiasUso: 7, metaDiaMinPadrao: 10, maxEmpateTop1: 3, minDiasRecebe: 90, appDesde: '2026-06-13' };
   var MES3 = ['Jan', 'Fev', 'Mar', 'Abr', 'Mai', 'Jun', 'Jul', 'Ago', 'Set', 'Out', 'Nov', 'Dez'];
   var MESES = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
   var DIAS = ['domingo', 'segunda-feira', 'terça-feira', 'quarta-feira', 'quinta-feira', 'sexta-feira', 'sábado'];
@@ -162,6 +163,106 @@
   function hash(str) { var h = 2166136261; for (var i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
   function rng(seed) { var a = seed >>> 0; return function () { a = (a + 0x6D2B79F5) | 0; var t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
   function shuffle(arr, rand) { var a = arr.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(rand() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+
+  // ───────── presença nas aulas ─────────
+  // CÓPIA da conta de calculateAttendance do index.html (app do aluno), para o resumo mostrar o MESMO número que o aluno vê em
+  // "Progresso" (aulas seguidas sem faltar). Se a regra mudar lá, mude aqui: o teste test_resumo.mjs compara as duas.
+  function paAcento(s) { return String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''); }
+  function paData(v) { if (!v) return null; var d = v.toDate ? v.toDate() : new Date(v); return isNaN(d) ? null : d; }
+  function paDoArquivo(post) {
+    var fontes = [post && post.filename, post && post.url, post && post.id].filter(Boolean).map(String);
+    for (var i = 0; i < fontes.length; i++) {
+      var v = fontes[i]; try { v = decodeURIComponent(v); } catch (e) {}
+      var y, mo, dd, m = v.match(/(?:^|[^\d])(\d{2})[-_](\d{2})[-_](20\d{2})(?=[^\d]|$)/);
+      if (m) { mo = m[1]; dd = m[2]; y = m[3]; } else { m = v.match(/(?:^|[^\d])(20\d{2})[-_](\d{2})[-_](\d{2})(?=[^\d]|$)/); if (m) { y = m[1]; mo = m[2]; dd = m[3]; } }
+      if (!m) continue;
+      var p = new Date(+y, +mo - 1, +dd);
+      if (p.getFullYear() === +y && p.getMonth() === +mo - 1 && p.getDate() === +dd) return p;
+    }
+    return null;
+  }
+  function paRef(post) { return paDoArquivo(post) || paData(post && (post.classDate || post.createdAt)); }
+  function paChave(v) { var d = paData(v); return d ? d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2) : ''; }
+  function paSoma(date, n) { var d = new Date(date.getFullYear(), date.getMonth(), date.getDate()); d.setDate(d.getDate() + n); return d; }
+  function paFeriados(year) {
+    var a = year % 19, b = Math.floor(year / 100), cc = year % 100, d = Math.floor(b / 4), e = b % 4, f = Math.floor((b + 8) / 25);
+    var g = Math.floor((b - f + 1) / 3), h = (19 * a + b - d - g + 15) % 30, i = Math.floor(cc / 4), k = cc % 4, l = (32 + 2 * e + 2 * i - h - k) % 7;
+    var m = Math.floor((a + 11 * h + 22 * l) / 451), mes = Math.floor((h + l - 7 * m + 114) / 31) - 1, dia = ((h + l - 7 * m + 114) % 31) + 1;
+    var pascoa = new Date(year, mes, dia);
+    var fixos = [[0, 1], [3, 21], [4, 1], [8, 7], [9, 12], [10, 2], [10, 15], [10, 20], [11, 25]].map(function (x) { return paChave(new Date(year, x[0], x[1])); });
+    return new Set(fixos.concat([-48, -47, -2, 60].map(function (n) { return paChave(paSoma(pascoa, n)); })));
+  }
+  function paDiasDeAula(st, posts) {
+    var raw = st && st.aulaDias, vals = Array.isArray(raw) ? raw : String(raw == null ? '' : raw).split(/[,;|\s]+/);
+    var set = new Set(vals.map(Number).filter(function (x) { return x >= 0 && x <= 6; }));
+    var txt = paAcento([st && st.diasAulas, st && st.diasDaAula, st && st.diasSemana, st && st.diaAula].filter(Boolean).join(' '));
+    [[0, ['domingo', 'dom', 'sunday', 'sun']], [1, ['segunda', 'seg', 'monday', 'mon']], [2, ['terca', 'ter', 'tuesday', 'tue']], [3, ['quarta', 'qua', 'wednesday', 'wed']], [4, ['quinta', 'qui', 'thursday', 'thu']], [5, ['sexta', 'sex', 'friday', 'fri']], [6, ['sabado', 'sab', 'saturday', 'sat']]]
+      .forEach(function (n) { if (n[1].some(function (al) { return new RegExp('(^|[^a-z])' + al + '([^a-z]|$)').test(txt); })) set.add(n[0]); });
+    if (!set.size) { var cont = {}; posts.forEach(function (p) { var d = paRef(p); if (d) cont[d.getDay()] = (cont[d.getDay()] || 0) + 1; }); Object.keys(cont).forEach(function (k) { if (cont[k] >= 2) set.add(+k); }); }
+    return set;
+  }
+  function presencaDe(st, posaulas, agora) {
+    st = st || {}; posaulas = posaulas || [];
+    var dataTxt = function (v) { return typeof v === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(v) ? new Date(v + 'T00:00:00') : paData(v); };
+    var dias = paDiasDeAula(st, posaulas);
+    var inicioCurso = st.inicioCurso ? dataTxt(st.inicioCurso) : null;
+    var datas = posaulas.map(paRef).filter(Boolean).sort(function (a, b) { return a - b; });
+    var legado = datas.length ? paSoma(datas[0], -3) : null;
+    var inicio = inicioCurso && legado ? new Date(Math.min(inicioCurso.getTime(), legado.getTime())) : inicioCurso || legado;
+    var gradeDesde = st.aulaDiasDesde ? dataTxt(st.aulaDiasDesde) : null;
+    var corte = paSoma(agora ? new Date(agora) : new Date(), -1);
+    var excecoes = new Set((st.aulaExcecoes || []).map(String)), previstas = new Set();
+    var grades = (Array.isArray(st.aulaDiasHistorico) ? st.aulaDiasHistorico : []).map(function (it) { return { dias: new Set((Array.isArray(it && it.dias) ? it.dias : []).map(Number).filter(function (x) { return x >= 0 && x <= 6; })), de: dataTxt(it && it.desde), ate: dataTxt(it && it.ate) }; })
+      .filter(function (it) { return it.dias.size && it.de && it.ate; }).concat([{ dias: dias, de: gradeDesde || inicio, ate: corte }]).filter(function (it) { return it.dias.size && it.de && it.ate; });
+    grades.forEach(function (g) {
+      var de = inicio ? new Date(Math.max(inicio.getTime(), g.de.getTime())) : g.de, ate = new Date(Math.min(corte.getTime(), g.ate.getTime()));
+      for (var d = new Date(de); d <= ate; d = paSoma(d, 1)) if (g.dias.has(d.getDay())) previstas.add(paChave(d));
+    });
+    var presentes = new Set(), feitas = posaulas.length;
+    var acha = function (date) { if (!date) return ''; for (var n = 0; n <= 3; n++) { var k = paChave(paSoma(date, -n)); if (previstas.has(k) && !presentes.has(k)) return k; } return ''; };
+    var ordem = posaulas.map(function (p) { return { post: p, ref: paRef(p) }; }).sort(function (a, b) { return (a.ref ? a.ref.getTime() : 0) - (b.ref ? b.ref.getTime() : 0); });
+    var reposicoes = new Set(Object.keys(st.attendanceMakeups || {}).map(function (k) { return String((st.attendanceMakeups[k] || {}).makeupDate || ''); }).filter(function (k) { return /^\d{4}-\d{2}-\d{2}$/.test(k); }));
+    ordem.forEach(function (e) { var k = paChave(e.post.classDate); if (k && !presentes.has(k) && !reposicoes.has(k)) { previstas.add(k); presentes.add(k); e.exata = true; } });
+    var soltas = [];
+    ordem.forEach(function (e) { if (e.exata) return; var k = acha(e.ref); if (k) presentes.add(k); else soltas.push(e); });
+    var livres = Array.from(previstas).filter(function (k) { return !presentes.has(k); }).sort();
+    soltas.forEach(function (e) { var r = paChave(e.ref), lim = e.ref ? paChave(paSoma(e.ref, 14)) : ''; var i = r ? livres.findIndex(function (k) { return k >= r && (!lim || k <= lim); }) : -1; if (i >= 0) presentes.add(livres.splice(i, 1)[0]); });
+    (Array.isArray(st.attendancePresentDates) ? st.attendancePresentDates : []).forEach(function (v) { var k = String(v); if (/^\d{4}-\d{2}-\d{2}$/.test(k) && previstas.has(k)) presentes.add(k); });
+    if (feitas && (!inicio || !grades.length || !presentes.size)) return { maxStreak: feitas, currentStreak: feitas, held: feitas, misses: 0, inferredOnly: true, trackingStartKey: '' };
+    var primeira = Array.from(presentes).sort()[0] || '', fer = {}, marcadas = [];
+    if (previstas.size && primeira) Array.from(previstas).sort().forEach(function (k) {
+      if (k < primeira) return; var y = +k.slice(0, 4); fer[y] = fer[y] || paFeriados(y);
+      if (!presentes.has(k) && (fer[y].has(k) || excecoes.has(k))) return;
+      marcadas.push({ key: k, present: presentes.has(k) });
+    });
+    var base = st.attendanceBaseline || {}, ate = /^\d{4}-\d{2}-\d{2}$/.test(String(base.through || '')) ? String(base.through) : '';
+    var bP = ate ? Math.max(0, Number(base.attended || 0)) : 0, bF = ate ? Math.max(0, Number(base.misses || 0)) : 0;
+    var contadas = ate ? marcadas.filter(function (x) { return x.key > ate; }) : marcadas;
+    var atual = ate && bF === 0 ? bP : 0, maior = atual;
+    contadas.forEach(function (x) { atual = x.present ? atual + 1 : 0; maior = Math.max(maior, atual); });
+    var faltasAgora = contadas.filter(function (x) { return !x.present; }).length;
+    var held = ate ? bP + posaulas.filter(function (p) { return paChave(paRef(p)) > ate; }).length : feitas;
+    return { maxStreak: maior, currentStreak: atual, held: held, misses: bF + faltasAgora, inferredOnly: false, trackingStartKey: primeira };
+  }
+
+  // ───────── quem recebe o resumo ─────────
+  // Aluno atual recebe sempre; ex-aluno, só com `minDiasRecebe` dias de curso ou mais desde que o app existe (`appDesde`).
+  // Atual com menos que isso é `recente`: o resumo dele diz que faz pouco tempo que há aula.
+  // Começo: início do curso do cadastro (sem ele, a criação da conta). Fim: o dia em que virou ex-aluno; aluno ativo conta até
+  // o dia da liberação (`ateKey`). `manual` (true/false) é a escolha do professor no painel e vale mais que a regra.
+  function quemRecebe(st, ateKey, manual, cfgIn) {
+    var cfg = Object.assign({}, DEFAULTS, cfgIn || {});
+    st = st || {};
+    var chave = function (v) { if (typeof v === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(v)) return v; var d = toDate(v); return d ? dayKey(d) : null; };
+    var inicio = chave(st.inicioCurso) || chave(st.createdAt);
+    if (inicio && inicio < cfg.appDesde) inicio = cfg.appDesde;
+    var fim = ateKey || null, saida = st.archived ? chave(st.archivedAt) : null;
+    if (saida && (!fim || saida < fim)) fim = saida;
+    var dias = inicio && fim && !(st.archived && !saida) ? Math.max(0, Math.round((keyDate(fim) - keyDate(inicio)) / 86400000)) : null;
+    var pelaRegra = !st.archived || (dias != null && dias >= cfg.minDiasRecebe);
+    var recente = !st.archived && dias != null && dias < cfg.minDiasRecebe;
+    return { recebe: typeof manual === 'boolean' ? manual : pelaRegra, pelaRegra: pelaRegra, recente: recente, dias: dias, inicio: inicio, fim: fim, ex: !!st.archived };
+  }
 
   // ───────── pós-aula ─────────
   function postDate(p) { return toDate(p.classDate) || toDate(p.createdAt); }
@@ -311,7 +412,7 @@
     var cfg = Object.assign({}, DEFAULTS, cfgIn || {});
     var ano = cfg.ano, s = inp.student || {};
     var first = s.firstName || String(s.name || 'Aluno').split(' ')[0];
-    var out = { uid: s.uid, first: first, avisos: [] };
+    var out = { uid: s.uid, first: first, avisos: [], ex: !!s.archived };
 
     // pós-aulas do ano (a data vale a do nome do arquivo, que o envio grava em classDate/createdAt)
     var posts = (inp.posts || []).filter(function (p) { var d = postDate(p); return d && yearOf(d) === ano; })
@@ -408,6 +509,13 @@
       out.estudo = { minutos: Math.round(totSec / 60), dias: nDias, maiorSequencia: streakOf(dias), diaFavorito: nDias >= 10 ? DIAS[fav] : null, metaDias: metaDias, desde: Object.keys(dias).sort()[0] || null, mapa: Object.keys(dias).sort() };
     } else out.estudo = null;
 
+    // presença nas aulas (aulas seguidas sem faltar), a mesma do "Progresso" do aluno. Sem grade suficiente o app só estima: aí não usamos.
+    var pa = inp.registro ? presencaDe(s, inp.registro, (s.archived && toDate(s.archivedAt)) || cfg.agora) : null;   // ex-aluno: não conta falta depois que saiu
+    out.presenca = pa && !pa.inferredOnly && pa.held > 0 && pa.maxStreak > 0 ? { sequencia: pa.maxStreak, atual: pa.currentStreak, aulas: pa.held, faltas: pa.misses, desde: pa.trackingStartKey } : null;
+
+    var qr = quemRecebe(s, cfg.ateKey || dayKey(toDate(cfg.agora) || new Date()), undefined, cfg);
+    out.recente = qr.recente ? { desde: qr.inicio } : null;
+
     // Desafio
     var pts = 0, sem = 0, melhor = null;
     (inp.desafio || []).forEach(function (w) {
@@ -438,6 +546,7 @@
       case 'acerto': return x.atividades && x.atividades.respondidas > 0 ? x.atividades.certas : null;
       case 'atividades': return x.atividades && x.atividades.respondidas > 0 ? x.atividades.respondidas : null;
       case 'aulas': return x.aulas > 0 ? x.aulas : null;
+      case 'presenca': return x.presenca ? x.presenca.sequencia : null;
       case 'constancia': return x.estudo ? x.estudo.maiorSequencia : null;
       case 'minutos': return x.estudo ? x.estudo.minutos : null;
       case 'desafio': return x.desafio ? x.desafio.pontos : null;
@@ -466,8 +575,9 @@
     acerto: function (x) { return { n: x.atividades.certas }; },
     atividades: function (x) { return { n: x.atividades.respondidas }; },
     aulas: function (x) { return { n: x.aulas }; },
+    presenca: function (x) { return { n: x.presenca.sequencia }; },
     constancia: function (x) { return { n: x.estudo.maiorSequencia }; },
-    minutos: function (x) { return { n: Math.max(1, Math.round(x.estudo.minutos / 60)), suf: ' h' }; },
+    minutos: function (x) { var m = x.estudo.minutos; return m >= 60 ? { n: Math.floor(m / 60), suf: ' h ' + ('0' + (m % 60)).slice(-2) + ' min' } : { n: m, suf: ' min' }; },
     desafio: function (x) { return { n: x.desafio.pontos }; },
     evolucao: function (x) { return { n: x.evolucao.ganho, pre: '+' }; },
   };
@@ -505,6 +615,13 @@
     var xs = inputs.map(function (i) { return computeStudent(i, cfg); }).filter(function (x) { return x.aulas > 0 || (x.atividades && x.atividades.respondidas > 0); });
     var geradoEm = (cfg.agora ? toDate(cfg.agora) : new Date()).toISOString();
     var stats = { alunos: xs.length, porCategoria: {}, top1: {}, semDados: {} };
+    // período dos números de estudo no app: do primeiro uso medido na escola até o dia do cálculo (aparece escrito para o aluno)
+    var estudoDesde = null;
+    inputs.forEach(function (i) { (i.usage || []).forEach(function (u) {
+      var k = String(u.date || u.id || '').slice(0, 10);
+      if (/^\d{4}-\d{2}-\d{2}$/.test(k) && +k.slice(0, 4) === cfg.ano && Number((u.secs && u.secs.total) || 0) > 0 && (!estudoDesde || k < estudoDesde)) estudoDesde = k;
+    }); });
+    var ate = dayKey(toDate(geradoEm));
 
     var tot = {}, fx = {};   // ranking por TOTAL (Top 1) e por faixa (taxa)
     METRICS.forEach(function (m) {
@@ -536,15 +653,16 @@
 
       // talk time: só se não for baixo, ou se estiver na metade de cima do ranking de fala
       var mostraFala = !!x.fala && (x.fala.pct >= cfg.talkMin || (posicao.fala && posicao.fala.bucket));
-      var topV = {}; top1.forEach(function (m) { topV[m] = TOP1_FMT[m](x); });
+      var topV = {}; top1.forEach(function (m) { topV[m] = TOP1_FMT[m](x); if (tot[m][x.uid].ties > 0) topV[m].empate = true; });
 
       docs[x.uid] = {
         v: 1, ano: cfg.ano, geradoEm: geradoEm,
-        aluno: { primeiroNome: x.first },
+        crit: { estudoDesde: estudoDesde, ate: ate },
+        aluno: { primeiroNome: x.first }, exAluno: !!x.ex, recente: x.recente,
         aulas: { total: x.aulas, lidas: x.lidas, desde: x.primeiraAula },
         fala: mostraFala ? x.fala : null,
         estudo: x.estudo, palavras: x.palavras, expressoes: x.expressoes, gramatica: x.gramatica, erro: x.erro,
-        atividades: x.atividades, desafio: x.desafio,
+        atividades: x.atividades, desafio: x.desafio, presenca: x.presenca,
         evolucao: x.evolucao && x.evolucao.ganho > 0 ? x.evolucao : null,
         posicao: posicao, top1: top1, top1Valores: topV,
         principal: principal ? { id: principal.id, bucket: principal.bucket, rank: principal.rank } : null,
@@ -558,7 +676,7 @@
 
   return {
     METRICS: METRICS, BUCKETS: BUCKETS, DEFAULTS: DEFAULTS, THEMES: THEMES, CHUNKS: CHUNKS, MES3: MES3, MESES: MESES, DIAS: DIAS,
-    computeStudent: computeStudent, computeAll: computeAll, buildQuiz: buildQuiz, bucketOf: bucketOf,
+    presencaDe: presencaDe, quemRecebe: quemRecebe, computeStudent: computeStudent, computeAll: computeAll, buildQuiz: buildQuiz, bucketOf: bucketOf,
     talkFromPost: talkFromPost, correctionsFromHtml: correctionsFromHtml, parseSeconds: parseSeconds, topicOf: topicOf,
     util: { toDate: toDate, dayKey: dayKey, monthKey: monthKey, addDays: addDays, text: text, hasWord: hasWord, plain: plain, mondayOf: mondayOf },
   };

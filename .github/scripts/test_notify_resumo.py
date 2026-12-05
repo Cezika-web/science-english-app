@@ -62,6 +62,17 @@ class AvisoResumo(unittest.TestCase):
         self.assertFalse(nr.deve_avisar({}, self.agora))
         self.assertFalse(nr.deve_avisar(None, self.agora))
 
+    def test_so_avisa_quem_recebe(self):
+        self.assertTrue(nr.tem_resumo(200, {"fields": {}}))
+        self.assertFalse(nr.tem_resumo(404, None))
+        self.assertFalse(nr.tem_resumo(200, {"fields": {"bloqueado": {"booleanValue": True}}}))
+
+    def test_texto_de_quem_comecou_ha_pouco(self):
+        novo = {"fields": {"recente": {"mapValue": {"fields": {}}}}}
+        self.assertIn("faz pouco tempo", nr.corpo_do_aviso(novo, "Ana"))
+        for outro in ({"fields": {}}, {"fields": {"recente": {"nullValue": None}}}, None):
+            self.assertNotIn("faz pouco tempo", nr.corpo_do_aviso(outro, "Ana"))
+
     def test_tokens_sem_repetir(self):
         f = {"fcmToken": {"stringValue": "a"}, "fcmTokens": {"arrayValue": {"values": [{"stringValue": "a"}, {"stringValue": "b"}]}}}
         self.assertEqual(nr.tokens_do_aluno(f), ["a", "b"])

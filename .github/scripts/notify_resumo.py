@@ -26,6 +26,9 @@ TITULO = "✨ Seu Science Highlights {ano} está pronto!"
 CORPO = "{nome}, seus melhores momentos do ano e tudo o que você aprendeu estão esperando. Toque para ver."
 
 
+CORPO_RECENTE = "{nome}, faz pouco tempo que a gente tem aula, mas o seu Science Highlights já está pronto. Toque para ver."
+
+
 # ── funções puras (testadas em test_notify_resumo.py) ────────────────────────
 def parse_iso(valor):
     """Texto ISO (com ou sem fuso) → datetime com fuso, ou None se não der para ler."""
@@ -66,6 +69,17 @@ def deve_avisar(resumo, agora):
         return False
     quando = parse_iso(resumo.get("liberarEm"))
     return bool(quando and quando <= agora)
+
+
+def tem_resumo(status, corpo):
+    """True se o aluno tem resumo gravado e o professor não o tirou de quem recebe (`bloqueado`)."""
+    return status == 200 and fv((corpo or {}).get("fields", {}).get("bloqueado", {})) is not True
+
+
+def corpo_do_aviso(resumo_doc, nome):
+    """Quem começou há pouco (`recente` no resumo) recebe o texto próprio."""
+    recente = "mapValue" in (resumo_doc or {}).get("fields", {}).get("recente", {})
+    return (CORPO_RECENTE if recente else CORPO).format(nome=nome)
 
 
 def tokens_do_aluno(fields):
@@ -145,12 +159,12 @@ def main():
         enviados = falhas = sem_resumo = sem_token = 0
         for a in alunos:
             f = a.get("fields", {})
-            if fv(f.get("schoolId", {})) != sid:
+            if (fv(f.get("schoolId", {})) or "science-english") != sid:      # ex-alunos entram: vale ter resumo
                 continue
             uid = a["name"].split("/")[-1]
             nome = fv(f.get("firstName", {})) or "Aluno"
             doc = requests.get(f"{base_url}/students/{uid}/resumo/{ano}", headers=headers)
-            if doc.status_code != 200:
+            if not tem_resumo(doc.status_code, doc.json() if doc.status_code == 200 else None):
                 sem_resumo += 1
                 continue
             tokens = tokens_do_aluno(f)
@@ -162,7 +176,7 @@ def main():
                     print(f"   (dry-run) push para {nome}")
                     enviados += 1
                     continue
-                r = push(project_id, headers, t, TITULO.format(ano=ano), CORPO.format(nome=nome))
+                r = push(project_id, headers, t, TITULO.format(ano=ano), corpo_do_aviso(doc.json(), nome))
                 if r.status_code == 200:
                     enviados += 1
                 else:

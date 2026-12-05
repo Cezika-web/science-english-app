@@ -4,6 +4,7 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
+import vm from 'node:vm';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 
@@ -188,6 +189,41 @@ ok('o documento do aluno nunca traz o número de alunos nem dados de outros', ()
   const s = JSON.stringify(docs.ana);
   assert.ok(!/"n":/.test(s) || !s.includes('"alunos"'), 'sem campo de total de alunos');
   assert.ok(!s.includes('gabi') && !s.includes('bruno'), 'sem nome nem uid de outros alunos');
+});
+
+ok('presença nas aulas: mesma conta de calculateAttendance do app do aluno', () => {
+  const app = fs.readFileSync(path.join(raiz, 'index.html'), 'utf8');
+  const pegar = nome => { const ini = app.indexOf('function ' + nome + '('); let p = app.indexOf('(', ini), n = 0; do { if (app[p] === '(') n++; else if (app[p] === ')') n--; p++; } while (n); let b = app.indexOf('{', p), d = 0, k = b; do { if (app[k] === '{') d++; else if (app[k] === '}') d--; k++; } while (d); return app.slice(ini, k); };
+  const ctx = { PROGRESS_COLORS: {} }; vm.createContext(ctx);
+  vm.runInContext(app.match(/const semAcento = .*;/)[0] + '\n' + ['dateFrom', 'postFilenameDate', 'postReferenceDate', 'dateKey', 'addDays', 'easterDate', 'nationalHolidayKeys', 'lessonDaysFromStudent', 'calculateAttendance'].map(pegar).join('\n') + '\nthis.f = calculateAttendance;', ctx);
+  const post = k => { const [y, m, d] = k.split('-'); return { filename: `pos-aula-x-${m}-${d}-${y}.html`, createdAt: k + 'T20:00:00-03:00' }; };
+  const casos = [
+    [{ aulaDias: [2], inicioCurso: '2026-09-01' }, ['2026-09-01', '2026-09-08', '2026-09-22', '2026-09-29', '2026-10-06', '2026-10-13']],
+    [{ aulaDias: [1, 3], inicioCurso: '2026-08-03', aulaExcecoes: ['2026-08-12'] }, ['2026-08-03', '2026-08-05', '2026-08-10', '2026-08-17', '2026-08-19', '2026-08-24']],
+    [{ aulaDias: [5], attendanceBaseline: { through: '2026-08-31', attended: 20, misses: 0 } }, ['2026-09-04', '2026-09-11', '2026-09-25']],
+    [{ aulaDias: [4], attendancePresentDates: ['2026-09-17'] }, ['2026-09-03', '2026-09-10', '2026-09-24']],
+  ];
+  const quando = new Date('2026-10-20T12:00:00-03:00');
+  const real = Date; casos.forEach(([aluno, datas]) => {
+    const posts = datas.map(post);
+    ctx.Date = class extends real { constructor(...a) { super(...(a.length ? a : [quando.getTime()])); } };
+    const a = ctx.f(aluno, posts), b = R.presencaDe(aluno, posts, quando);
+    assert.deepStrictEqual([b.maxStreak, b.currentStreak, b.misses, b.held], [a.maxStreak, a.currentStreak, a.misses, a.held], JSON.stringify(aluno));
+  });
+});
+
+ok('quem recebe: atual sempre, ex só com 90 dias desde o app; a escolha do professor vale mais', () => {
+  const q = (st, manual) => R.quemRecebe(st, '2026-12-15', manual);
+  assert.equal(q({ inicioCurso: '2026-01-01', archived: true, archivedAt: '2026-11-10T13:00:00Z' }).dias, 150);   // antes de o app existir não conta
+  assert.deepStrictEqual([q({ inicioCurso: '2026-09-16' }).recebe, q({ inicioCurso: '2026-09-16' }).recente], [true, false]);
+  assert.deepStrictEqual([q({ inicioCurso: '2026-11-11' }).recebe, q({ inicioCurso: '2026-11-11' }).recente], [true, true]);
+  assert.equal(q({}).recebe, true);                                                                                 // atual sem data: recebe
+  assert.equal(q({ inicioCurso: '2026-09-10', archived: true, archivedAt: '2026-12-01T12:00:00Z' }).recebe, false);
+  assert.equal(q({ inicioCurso: '2026-06-11', archived: true, archivedAt: '2026-09-08T17:00:00Z' }).recebe, false);
+  assert.equal(q({ inicioCurso: '2026-06-11', archived: true, archivedAt: '2026-09-08T17:00:00Z' }, true).recebe, true);
+  assert.equal(q({ inicioCurso: '2026-07-01' }, false).recebe, false);
+  assert.equal(q({ inicioCurso: '2026-01-01', archived: true }).recebe, false);                                    // ex sem data de saída: só à mão
+  assert.equal(q({ createdAt: '2026-07-01T10:00:00Z' }).recebe, true);
 });
 
 console.log(`\n${n} verificações passaram.`);

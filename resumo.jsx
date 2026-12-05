@@ -17,21 +17,23 @@ const RSM_CAT = {   // emoji, "que mais ___", título, legenda do número (Top 1
   acerto:     { em: '🎯', frase: 'acertaram exercícios',          tit: 'Exercícios certos',       sub: 'exercícios certos' },
   atividades: { em: '✅', frase: 'responderam exercícios',        tit: 'Exercícios respondidos',  sub: 'exercícios respondidos' },
   aulas:      { em: '🎓', frase: 'fizeram aulas',                 tit: 'Aulas feitas',            sub: 'aulas feitas' },
-  constancia: { em: '🔥', frase: 'apareceram dia após dia',       tit: 'Constância',              sub: 'dias seguidos — a maior sequência' },
+  presenca:   { em: '📅', frase: 'ficaram aulas seguidas sem faltar', tit: 'Aulas sem faltar', sub: 'aulas seguidas sem faltar' },
+  constancia: { em: '🔥', frase: 'estudaram dias seguidos no app', tit: 'Dias seguidos no app', sub: 'dias seguidos estudando no app' },
   minutos:    { em: '⏱️', frase: 'estudaram no app',              tit: 'Tempo de estudo',         sub: 'de estudo no app' },
   desafio:    { em: '🏆', frase: 'pontuaram no Desafio',          tit: 'Desafio',                 sub: 'pontos no Desafio' },
   evolucao:   { em: '📈', frase: 'evoluíram desde que começaram', tit: 'Evolução',                sub: 'pontos de acerto a mais desde que você começou' },
 };
 const RSM_PERSONA = {   // emoji, nome (2 linhas), descrição, 3 traços
-  fala:       ['💬', ['Clube dos', 'Conversadores'], 'Quem fala mais aprende mais rápido. Você não tem medo de errar — e isso muda tudo.', ['Fala sem medo', 'Pergunta muito', 'Aula é seu forte']],
-  acerto:     ['🎯', ['Clube dos', 'Detalhistas'], 'Você presta atenção nos detalhes — e isso aparece nas suas notas.', ['Olho clínico', 'Poucos erros', 'Revisa tudo']],
-  atividades: ['✅', ['Clube do', 'Mão na Massa'], 'Quem faz, aprende. Você não deixa atividade pela metade.', ['Faz tudo', 'Disciplina', 'Entrega sempre']],
-  aulas:      ['🎓', ['Clube dos', 'Presentes'], 'Você não perde aula. Presença é o seu forte.', ['Sempre presente', 'Pontual', 'Compromisso']],
-  constancia: ['🔥', ['Clube dos', 'Constantes'], 'Pouco todo dia vale mais que muito de vez em quando — e você provou isso.', ['Rotina de aço', 'Não some', 'Hábito feito']],
-  minutos:    ['⏱️', ['Clube dos', 'Maratonistas'], 'Você estuda muito além da aula. O app virou parte da sua rotina.', ['Sempre no app', 'Tempo bem usado', 'Ritmo forte']],
-  desafio:    ['🏆', ['Clube dos', 'Competidores'], 'Você ama um desafio — e entrega pontos quando a semana aperta.', ['Espírito de jogo', 'Foco total', 'Não desiste']],
-  evolucao:   ['📈', ['Clube dos', 'Foguetes'], 'Poucos evoluíram tanto desde que começaram. Você está subindo rápido.', ['Evolução rápida', 'Aprende com o erro', 'Só sobe']],
-  none:       ['🌱', ['Clube dos', 'Começos'], 'Todo inglês fluente começou como o seu: um passo de cada vez.', ['Em construção', 'Tem potencial', '2027 é seu']],
+  fala:       ['💬', ['Clube dos', 'Conversadores'], 'Os Conversadores usam o inglês de verdade: arriscam, perguntam, contam histórias e não esperam a frase sair perfeita para falar. É falando que a fluência aparece.', ['Fala sem medo', 'Pergunta muito', 'Aula é seu forte']],
+  acerto:     ['🎯', ['Clube dos', 'Detalhistas'], 'Os Detalhistas leem com calma, revisam antes de enviar e transformam cada correção em acerto na próxima. Capricho é a marca de vocês.', ['Olho clínico', 'Poucos erros', 'Revisa tudo']],
+  atividades: ['✅', ['Clube do', 'Mão na Massa'], 'Quem é do Mão na Massa não deixa para depois: pratica entre uma aula e outra e chega na próxima com tudo fresco. Quem faz, aprende.', ['Faz tudo', 'Disciplina', 'Entrega sempre']],
+  aulas:      ['🎓', ['Clube dos', 'Presentes'], 'Os Presentes aparecem. Semana cheia ou semana calma, a aula acontece, e é essa frequência que sustenta o progresso o ano inteiro.', ['Sempre presente', 'Pontual', 'Compromisso']],
+  presenca:   ['📅', ['Clube dos', 'Sem Falta'], 'Quem é Sem Falta aparece aula após aula. Semana cheia ou semana calma, vocês estão lá, e é essa presença seguida que constrói a fluência.', ['Não falta', 'Compromisso', 'Sempre na aula']],
+  constancia: ['🔥', ['Clube dos', 'Constantes'], 'Os Constantes sabem que um pouco todo dia vale mais que muito de vez em quando. Vocês fizeram o inglês virar rotina, e isso é raro.', ['Rotina de aço', 'Não some', 'Hábito feito']],
+  minutos:    ['⏱️', ['Clube dos', 'Maratonistas'], 'Os Maratonistas vão muito além da aula: abrem o app, voltam no pós-aula, revisam vocabulário. O inglês faz parte do dia de vocês.', ['Sempre no app', 'Tempo bem usado', 'Ritmo forte']],
+  desafio:    ['🏆', ['Clube dos', 'Competidores'], 'Os Competidores amam um desafio: encaram as perguntas novas toda semana e voltam para fazer melhor. A disputa é o combustível de vocês.', ['Espírito de jogo', 'Foco total', 'Não desiste']],
+  evolucao:   ['📈', ['Clube dos', 'Foguetes'], 'Os Foguetes são quem mais cresceu: o inglês de hoje está bem à frente do inglês de quando começaram. Cada mês, um degrau a mais.', ['Evolução rápida', 'Aprende com o erro', 'Só sobe']],
+  none:       ['🌱', ['Clube dos', 'Começos'], 'Todo inglês fluente começou como o seu: um passo de cada vez. Este ano foi o ponto de partida, e o próximo capítulo é todo seu.', ['Em construção', 'Tem potencial', '2027 é seu']],
 };
 const RSM_FW = [['hello', 8, 16, .22], ['went', 70, 13, .18], ['Luckily', 22, 18, .2], ['Staycation', 55, 15, .24], ['I’d like', 84, 12, .17], ['by the way', 38, 17, .19], ['Until', 10, 14, .18], ['Argue', 63, 19, .16], ['yesterday', 30, 13, .2], ['because', 78, 16, .17], ['How was…?', 48, 12, .19], ['Let’s go!', 15, 15, .22]];
 const RSM_DIA = d => { const [a, m, dd] = String(d).split('-'); return dd + '/' + m; };
@@ -44,7 +46,7 @@ const rsmDlay = i => ({ '--d': `${i * 130}ms` });
  * A abertura vira o elemento "En" e o Top 1 vira o "Elemento Nº 1". Aprovado pelo César em 14/11 (mockup cientifico-completo.html, ?tema=AC).
  * A camada vale para a história e para as imagens de compartilhar (RsmSlideItem usa a mesma). Classes novas: rsm-x-*. */
 const RSM_SYM = { intro: 'En', aulas: 'Au', minutos: 'Mi', palavras: 'Pa', chunks: 'Ex', gramatica: 'Gr', erro: 'Er', constancia: 'Co', melhor: 'Me', evolucao: 'Ev', clube: 'Cl', ranking: 'Rk', top1: 'T1', recado: 'Rc', quizintro: 'Qz', fim: 'Fi' };
-const RSM_SYM_CAT = { fala: 'Tk', acerto: 'Ac', atividades: 'At', aulas: 'Au', constancia: 'Co', minutos: 'Mi', desafio: 'De', evolucao: 'Ev' };
+const RSM_SYM_CAT = { fala: 'Tk', acerto: 'Ac', atividades: 'At', aulas: 'Au', presenca: 'Pr', constancia: 'Co', minutos: 'Mi', desafio: 'De', evolucao: 'Ev' };
 // Fórmulas: brincadeira, mas só com ideias que a pesquisa sustenta. Nos slides que têm cartão de ciência a fórmula não aparece (colidia com o título).
 const RSM_FORM = { intro: 'Prática + Feedback + Hábito = Inglês', aulas: 'Fala + Feedback = Fluência', minutos: 'Tempo × Foco = Resultado', palavras: 'Palavra + Revisão espaçada = Memória', chunks: 'Blocos prontos → fala natural', gramatica: 'Regra + Uso = Naturalidade', erro: 'Erro + Feedback = Aprendizado', constancia: 'Dia após dia > Maratona', melhor: 'Foco × Desafio = Pontos', evolucao: 'Acerto ≈ 85% → aprendizado ↑', clube: 'Você = a melhor versão de ontem', ranking: 'Dedicação → Top X%', top1: 'Treino + Coragem = Nº 1', recado: 'Professor + Aluno = Progresso', quizintro: 'Teste > Releitura', q1: 'Teste > Releitura', q2: 'Teste > Releitura', q3: 'Teste > Releitura', fim: 'Hipótese confirmada ✔' };
 const rsmPad2 = n => String(n).padStart(2, '0');
@@ -55,7 +57,7 @@ function RsmAtomo({ style, color, w }) {
     <g fill={color}><circle r="8" /><circle cx="92" r="5.5" /><circle cx="92" r="5.5" transform="rotate(60) scale(-1,1)" /><circle cx="92" r="5.5" transform="rotate(120)" /></g></svg>;
 }
 function RsmCamada({ s, d, i }) {
-  const dark = rsmEscuro(s), id = s.id, ink = dark ? '#fff' : '#0B1B16';
+  const dark = rsmEscuro(s), id = s.base || s.id, ink = dark ? '#fff' : '#0B1B16';
   const l0 = dark ? 'rgba(255,255,255,.04)' : 'rgba(11,27,22,.05)';
   const grade = `linear-gradient(${l0} 1px,transparent 1px),linear-gradient(90deg,${l0} 1px,transparent 1px)`;
   const cor = dark ? 'rgba(190,242,100,.13)' : 'rgba(6,78,59,.09)';
@@ -66,6 +68,67 @@ function RsmCamada({ s, d, i }) {
     {RSM_SYM[id] ? <div className="rsm-x-tag" style={{ color: ink }}><i>{rsmPad2(i + 1)}</i><b>{RSM_SYM[id]}</b></div> : null}
     {RSM_FORM[id] && !rsmCiencia(id, d) ? <div className="rsm-x-form" style={{ color: ink }}>{RSM_FORM[id]}</div> : null}</div>;
 }
+
+/* ───────── o que cada conquista significa, por extenso (Top 1, ranking, clube e cartões de compartilhar) ─────────
+ * Pedido do César (05/12/2026): são as telas que as pessoas mais vão compartilhar; cada uma diz o que foi, por que é difícil
+ * e exatamente como foi contado (período e base de comparação). */
+function rsmPeriodo(d) {
+  const c = d.crit || {};
+  return (c.estudoDesde ? 'de ' + RSM_DIA(c.estudoDesde) : 'desde outubro') + (c.ate ? ' até ' + RSM_DIA(c.ate) : ' até hoje');
+}
+function rsmFeito(m, d) {
+  const f = d.fala || {}, at = d.atividades || {}, es = d.estudo || {}, ev = d.evolucao || {}, ds = d.desafio || {}, au = d.aulas || {};
+  if (m === 'fala') return { fez: 'passou tempo falando em aula', voce: `${f.pct}% da conversa nas aulas foi sua`,
+    dificil: 'Esse é um dos objetivos mais difíceis: falar em outro idioma exige coragem, raciocínio rápido e disposição para errar na frente de alguém.',
+    como: `média do seu tempo de fala nas ${f.nAulas || au.total} aulas de 2026: ${f.pct}% da conversa foi sua.` };
+  if (m === 'acerto') return { fez: 'acertou exercícios', voce: `${rsmFmt(at.certas)} exercícios certos`,
+    dificil: 'Não é só fazer: é ler com atenção, revisar e aprender com cada correção, o ano inteiro.',
+    como: `${rsmFmt(at.certas)} exercícios certos nas atividades corrigidas de 2026.` };
+  if (m === 'atividades') return { fez: 'respondeu exercícios', voce: `${rsmFmt(at.respondidas)} exercícios respondidos`,
+    dificil: 'Praticar fora da aula exige disciplina: é escolher estudar quando ninguém está olhando.',
+    como: `${rsmFmt(at.respondidas)} exercícios respondidos nas atividades corrigidas de 2026.` };
+  if (m === 'aulas') return { fez: 'fez aulas', voce: `${au.total} aulas`,
+    dificil: 'Estar presente o ano todo, mesmo nas semanas corridas, é uma das coisas mais raras no aprendizado de um idioma.',
+    como: `${au.total} aulas em 2026.` };
+  if (m === 'presenca') { const p = d.presenca || {}; return { fez: 'ficou aulas seguidas sem faltar', voce: `${p.sequencia} aulas seguidas sem faltar`,
+    dificil: 'Uma única falta zera a contagem: manter essa presença semana após semana é muito raro.',
+    como: `sua maior sequência foi de ${p.sequencia} aulas seguidas sem faltar, pelo registro de presença das aulas${p.desde ? ' desde ' + RSM_DIA(p.desde) : ''}.` }; }
+  if (m === 'constancia') return { fez: 'estudou dias seguidos no app', voce: `${es.maiorSequencia} dias seguidos`,
+    dificil: 'Criar um hábito diário é muito difícil: bastava um dia parado para a contagem voltar ao zero.',
+    como: `sua maior sequência foi de ${es.maiorSequencia} dias seguidos no app, ${rsmPeriodo(d)}.` };
+  if (m === 'minutos') return { fez: 'passou tempo estudando no app', voce: `${rsmHms(es.minutos * 60)} no app`,
+    dificil: 'Estudar por conta própria, sem ninguém cobrando, é um dos maiores sinais de dedicação que existem.',
+    como: `${rsmHms(es.minutos * 60)} no app ${rsmPeriodo(d)}. Vale o tempo total: não importa quando cada um começou.` };
+  if (m === 'desafio') return { fez: 'pontuou no Desafio semanal', voce: `${rsmFmt(ds.pontos)} pontos no Desafio`,
+    dificil: 'O Desafio traz perguntas novas toda semana: ficar no topo pede foco do começo ao fim.',
+    como: `${rsmFmt(ds.pontos)} pontos somados em ${ds.semanas} semanas de Desafio em 2026.` };
+  if (m === 'evolucao') return { fez: 'evoluiu desde que começou', voce: `+${ev.ganho} pontos de acerto`,
+    dificil: 'Evoluir de verdade é difícil: significa voltar nos erros e melhorar mês após mês.',
+    como: `seu acerto nas atividades subiu ${ev.ganho} pontos: de ${ev.de}% em ${ev.deMes} para ${ev.para}% em ${ev.paraMes}.` };
+  return null;
+}
+// como a faixa ("entre os X%") foi calculada: nas categorias de volume vale a média por semana; no resto, o próprio número
+function rsmComparacao(m, d) {
+  const F = rsmFeito(m, d); if (!F) return '';
+  if (m === 'acerto' || m === 'atividades' || m === 'aulas') return `Você: ${F.voce}. Comparamos a média por semana desde que cada aluno começou, para quem entrou depois ter a mesma chance.`;
+  if (m === 'minutos') return `Você: ${F.voce}. Comparamos o tempo total no app ${rsmPeriodo(d)}, sem importar quando cada um começou.`;
+  if (m === 'presenca') return `Você: ${F.voce}. Comparamos a maior sequência de aulas sem falta de cada aluno.`;
+  if (m === 'constancia') return `Você: ${F.voce}. Comparamos a maior sequência de dias seguidos no app, ${rsmPeriodo(d)}.`;
+  if (m === 'fala') return `Você: ${F.voce}. Comparamos a média do tempo de fala nas aulas de 2026.`;
+  if (m === 'desafio') return `Você: ${F.voce}. Comparamos a soma dos pontos no Desafio em 2026.`;
+  return `Você: ${F.voce}. Comparamos quanto o acerto de cada um subiu do primeiro ao último mês.`;
+}
+function rsmPorqueClube(d) {
+  const m = d.principal && d.principal.id;
+  if (!m || !RSM_CAT[m] || !rsmFeito(m, d)) return { texto: <>Todo mundo começa em algum ponto. O seu inglês está sendo construído agora, aula por aula.</>, como: '' };
+  const F = rsmFeito(m, d), t1 = (d.top1 || []).indexOf(m) >= 0, emp = t1 && d.top1Valores && d.top1Valores[m] && d.top1Valores[m].empate;
+  return t1 ? { texto: <>Você entrou neste clube porque, entre todos os alunos da Science English, <b>{emp ? 'está em 1º lugar entre quem mais' : 'foi quem mais'} {F.fez}</b>.</>, como: 'Como contamos: ' + F.como }
+    : { texto: <>Você entrou neste clube porque está <b>entre os {d.principal.bucket}% da Science English</b> que mais {RSM_CAT[m].frase}.</>, como: rsmComparacao(m, d) };
+}
+
+// tempo no app só aparece quando é bom de mostrar (2 h ou mais, ou na metade de cima da escola): como o app só mede desde outubro,
+// um número pequeno pareceria o ano inteiro e desanimaria
+const rsmMostraTempo = d => !!(d.estudo && (d.estudo.minutos >= 120 || (d.posicao && d.posicao.minutos && d.posicao.minutos.bucket)));
 
 /* ───────── cartões "🔬 Ciência": uma comparação com pesquisa, feita com os números do próprio aluno ─────────
  * Regras: só aparece quando o resultado é positivo para o aluno (nunca soa como "você está atrás"); sempre com a fonte na tela;
@@ -126,8 +189,11 @@ const RSM_CSS = `
 .rsm-k{font-size:12.5px;font-weight:900;letter-spacing:1.4px;text-transform:uppercase;opacity:.85;margin-bottom:10px}
 .rsm-mega{font-size:88px;font-weight:900;line-height:.9;letter-spacing:-3px}
 .rsm-mega span{font-size:46px;letter-spacing:-1px;display:block;margin-top:4px}
-.rsm-big{font-size:84px;font-weight:900;line-height:.95;letter-spacing:-3px}
+.rsm-big{font-size:84px;font-weight:900;line-height:.95;letter-spacing:-3px;white-space:nowrap}
 .rsm-big small{font-size:34px;letter-spacing:-.5px;font-weight:900}
+.rsm-big small.rsm-bsub{display:block;font-size:30px;line-height:1.15;margin-top:6px}
+.rsm-fit{width:100%;flex:none}
+.rsm-fit-in{display:flex;flex-direction:column;transform-origin:0 0}
 .rsm-h{font-size:30px;font-weight:900;line-height:1.08;letter-spacing:-.6px}
 .rsm-p{font-size:17px;font-weight:700;line-height:1.38;margin-top:12px;opacity:.92}
 .rsm-rise{opacity:0;animation:rsm-rise .7s cubic-bezier(.2,.9,.3,1) var(--d,0ms) both}
@@ -226,12 +292,12 @@ const RSM_CSS = `
 .rsm-wave i{flex:1;background:#16A34A;border-radius:3px;opacity:.85;animation:rsm-w 1s ease-in-out infinite alternate}
 @keyframes rsm-w{from{height:20%}to{height:100%}}
 .rsm-play small{font-size:12px;font-weight:900}
-.rsm-cta{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:#fff;color:#14352A;border-radius:99px;padding:14px 26px;font-size:16.5px;font-weight:900;box-shadow:0 6px 0 rgba(0,0,0,.18);margin-top:22px}
+.rsm-cta{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:#fff;color:#14352A;border-radius:99px;padding:14px 26px;font-size:16.5px;font-weight:900;box-shadow:0 6px 0 rgba(0,0,0,.18);margin-top:22px;font-family:inherit;border:0;cursor:pointer}
 .rsm-cta:active{transform:translateY(3px);box-shadow:0 3px 0 rgba(0,0,0,.18)}
 .rsm-cta.rsm-ghost{background:rgba(255,255,255,.2);color:#fff;box-shadow:none;padding:12px 20px;font-size:14.5px}
 .rsm-qh{font-size:27px;font-weight:900;line-height:1.15;letter-spacing:-.4px}
 .rsm-opts{display:grid;gap:10px;margin-top:20px}
-.rsm-opt{display:flex;align-items:center;gap:12px;text-align:left;background:rgba(255,255,255,.14);border:2px solid rgba(255,255,255,.25);border-radius:18px;padding:13px 14px;font-size:17px;font-weight:800;line-height:1.2;transition:.2s}
+.rsm-opt{display:flex;align-items:center;gap:12px;text-align:left;font-family:inherit;color:inherit;cursor:pointer;background:rgba(255,255,255,.14);border:2px solid rgba(255,255,255,.25);border-radius:18px;padding:13px 14px;font-size:17px;font-weight:800;line-height:1.2;transition:.2s}
 .rsm-opt:not(:disabled):hover{background:rgba(255,255,255,.24)}
 .rsm-opt b{flex:none;width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.22);display:flex;align-items:center;justify-content:center;font-size:14px}
 .rsm-opt.rsm-ok{background:#16A34A;border-color:#BBF7D0}
@@ -409,12 +475,49 @@ const RSM_CSS = `
 .rsm-ac .rsm-tile:nth-child(4)::before,.rsm-ac .rsm-g>div:nth-child(4)::before{content:"04"}
 .rsm-ac.s-melhor .rsm-tile:nth-child(1)::after{content:"At"}.rsm-ac.s-melhor .rsm-tile:nth-child(2)::after{content:"Ac"}.rsm-ac.s-melhor .rsm-tile:nth-child(3)::after{content:"De"}.rsm-ac.s-melhor .rsm-tile:nth-child(4)::after{content:"Pl"}
 .rsm-ac.s-fim .rsm-g>div:nth-child(1)::after{content:"Au"}.rsm-ac.s-fim .rsm-g>div:nth-child(2)::after{content:"Pa"}.rsm-ac.s-fim .rsm-g>div:nth-child(3)::after{content:"Ac"}.rsm-ac.s-fim .rsm-g>div:nth-child(4)::after{content:"Di"}
+.rsm-ac.s-fim .rsm-g>div.rsm-g-pr::after{content:"Pr"}
 .rsm-sci-row{display:flex;gap:11px;align-items:flex-start}
 .rsm-sci-tx{flex:1;min-width:0}
 .rsm-sbadge{flex:none;position:relative;width:50px;height:56px;border:2px solid var(--c,#BEF264);border-radius:10px;background:color-mix(in srgb,var(--c,#BEF264) 15%,transparent);color:var(--c,#BEF264);margin-top:2px}
 .rsm-sbadge i{position:absolute;left:5px;top:3px;font:700 9px ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-style:normal}
 .rsm-sbadge b{position:absolute;left:0;right:0;bottom:6px;text-align:center;font-size:23px;font-weight:900}
 .rsm-sci.rsm-lt .rsm-sbadge{color:#14532D;border-color:#14532D;background:rgba(20,83,45,.1)}
+.rsm-nav{position:absolute;bottom:calc(env(safe-area-inset-bottom,0px) + 24px);z-index:6;width:42px;height:42px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(0,0,0,.22);color:#fff;font:800 24px/1 Nunito,sans-serif;display:grid;place-items:center;padding:0 0 3px}
+.rsm-ant{left:14px}.rsm-prox{right:14px}
+.rsm-t1n .rsm-x-gel{width:160px;height:170px;margin:16px auto 12px}
+.rsm-t1n .rsm-x-gel .crown{font-size:34px;top:-23px}
+.rsm-t1n .rsm-x-gel .n{font-size:13px;left:10px;top:9px}
+.rsm-t1n .rsm-x-gel .m{font-size:10px;right:10px;top:11px}
+.rsm-t1n .rsm-x-gel b{font-size:66px;top:28px}
+.rsm-t1n .rsm-x-gel span{font-size:14px;bottom:36px;padding:0 6px;line-height:1.1}
+.rsm-t1n .rsm-x-gel small{font-size:15px;bottom:11px}
+.rsm-t1de{font-size:11px;font-weight:900;letter-spacing:1.2px;text-transform:uppercase;color:#FFE08A;background:rgba(0,0,0,.3);border-radius:99px;padding:4px 11px}
+.rsm-t1par{font-size:23px;font-weight:900;color:#FDE047;line-height:1.1}
+.rsm-t1msg{font-size:15.5px;font-weight:700;line-height:1.35;margin-top:6px}
+.rsm-t1msg b{color:#FEF3C7;font-weight:900;text-decoration:underline;text-decoration-color:#FDE047;text-underline-offset:3px}
+.rsm-t1dif{font-size:12.5px;line-height:1.4;margin-top:8px;color:#FDE68A;font-weight:700}
+.rsm-t1como{margin-top:9px;font-size:11.5px;line-height:1.4;background:rgba(0,0,0,.3);border:1px solid rgba(253,224,71,.35);border-radius:12px;padding:8px 11px;text-align:left;font-weight:600;width:100%}
+.rsm-t1n .rsm-t1chips{margin-top:9px}
+.rsm-rk-como{font-size:12px;font-weight:700;line-height:1.4;margin-top:8px;background:rgba(0,0,0,.25);border-radius:12px;padding:8px 11px}
+.rsm-ac.s-ranking .rsm-dots{margin-top:14px}
+.rsm-ac.s-clube .rsm-club{padding-top:16px;padding-bottom:14px}
+.rsm-ac.s-clube .rsm-club .rsm-em{font-size:58px}
+.rsm-ac.s-clube .rsm-club h2{font-size:24px}
+.rsm-ac.s-clube .rsm-club p{font-size:13px}
+.rsm-porque{margin-top:11px;background:rgba(0,0,0,.26);border-radius:14px;padding:10px 12px;font-size:13px;font-weight:700;line-height:1.4;text-align:left}
+.rsm-porque b{color:#FDE047}
+.rsm-porque small{display:block;margin-top:6px;font-size:11px;font-weight:600;opacity:.85;line-height:1.4}
+.rsm-bloco{margin-top:10px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:16px;padding:10px 13px}
+.rsm-bloco small{display:block;font-size:11px;font-weight:900;letter-spacing:.8px;text-transform:uppercase;color:#BEF264}
+.rsm-bloco p{font-size:12.5px;font-weight:700;margin-top:4px;opacity:.92}
+.rsm-seq{display:flex;align-items:center;gap:12px;margin-top:2px}
+.rsm-seq b{font-size:58px;font-weight:900;line-height:1;letter-spacing:-2px}
+.rsm-seq span{font-size:16px;font-weight:900;line-height:1.15}
+.rsm-duo{display:flex;gap:18px;margin-top:4px}
+.rsm-duo b{display:block;font-size:28px;font-weight:900;line-height:1}
+.rsm-duo span{font-size:11.5px;font-weight:800;opacity:.9;line-height:1.2;display:block}
+.rsm-ac .rsm-heat-p{margin-top:8px;gap:2px;max-width:62%}
+.rsm-ac.s-constancia .rsm-sci{margin-top:9px}
 .rsm-roll{width:100%;height:100%;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;background:#064E3B}
 @media (prefers-reduced-motion: reduce){ .rsm-t1rays,.rsm-t1glow,.rsm-t1sp,.rsm-fw,.rsm-sweep,.rsm-blob{animation:none!important} }
 `;
@@ -461,7 +564,7 @@ function useResumoAnual(student, mirror) {
       try {
         const fb = await getFB();
         const s = await fb.getDoc(fb.doc(fb.db, 'students', student.uid, 'resumo', String(ano)));
-        if (!cancelado) setDoc2(s.exists() ? s.data() : null);
+        if (!cancelado) setDoc2(s.exists() && !s.data().bloqueado ? s.data() : null);   // bloqueado = o professor tirou o aluno de quem recebe
       } catch (e) { if (!cancelado) setDoc2(null); }
     })();
     return () => { cancelado = true; };
@@ -511,13 +614,36 @@ function rsmFala(texto) {
   try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(texto); u.lang = 'en-US'; u.rate = .9; speechSynthesis.speak(u); } catch (e) {}
 }
 
-// Quem começou há pouco: a primeira aula do ano tem menos de 2 meses no dia da liberação (ou hoje, se ainda não há data).
-function rsmRecemChegado(d, cfg) {
-  const ini = new Date(((d.aulas && d.aulas.desde) || '') + 'T12:00:00-03:00');
-  if (isNaN(ini)) return false;
-  const lib = new Date((cfg && cfg.liberarEm) || '');
-  const doisMeses = new Date(ini); doisMeses.setMonth(doisMeses.getMonth() + 2);
-  return (isNaN(lib) ? new Date() : lib) < doisMeses;
+// Divide a altura da tela do slide (pedido do César, 05/12/2026): o conteúdo começa logo abaixo do cabeçalho, cresce até
+// caber (no máximo `max`) e o que sobra se espalha entre os blocos. Em tela pequena encolhe em vez de cortar.
+// Usa transform (e não zoom) porque assim as medidas são iguais em todo navegador.
+function rsmDividirTela(tela, miolo, max) {
+  const caixa = miolo && miolo.parentNode, slide = caixa && caixa.parentNode;
+  if (!tela || !slide || !slide.clientHeight) return;
+  const area = slide.getBoundingClientRect(), esc = area.height / slide.clientHeight || 1;
+  const medir = (seletor, f) => [...tela.querySelectorAll(seletor)].map(e => f(e.getBoundingClientRect()) / esc);
+  const topo = Math.max(60, ...medir('.rsm-shead,.rsm-x-tag,.rsm-x-form', b => b.bottom - area.top)) + 14;
+  const baixo = Math.max(16, ...medir('.rsm-shbtn,.rsm-nav', b => area.bottom - b.top)) + 12;
+  slide.style.justifyContent = 'flex-start'; slide.style.paddingTop = topo + 'px'; slide.style.paddingBottom = baixo + 'px';
+  const livre = slide.clientHeight - topo - baixo;
+  miolo.style.rowGap = '0px'; miolo.style.paddingTop = '0px';
+  const estoura = () => [...miolo.querySelectorAll('*')].some(e => e.offsetWidth > miolo.clientWidth + 1)
+    || [...miolo.querySelectorAll('.rsm-big,.rsm-h,.rsm-x-h1,.rsm-qh')].some(e => e.scrollWidth > e.clientWidth + 1)
+    || [...miolo.querySelectorAll('.rsm-rk-row')].some(e => [...e.children].reduce((t, f) => t + f.offsetWidth, 0) > e.clientWidth + 1)
+    || (k > 1 && [...miolo.querySelectorAll('.rsm-acts')].some(e => [...e.children].some(f => f.offsetTop !== e.children[0].offsetTop)));
+  let k = max;
+  for (;;) {
+    miolo.style.width = (100 / k) + '%'; miolo.style.transform = 'scale(' + k + ')';
+    if ((miolo.offsetHeight * k <= livre && !estoura()) || k <= .72) break;
+    k = Math.round((k - .02) * 100) / 100;
+  }
+  let sobra = Math.max(0, livre / k - miolo.offsetHeight);
+  const blocos = [...miolo.children].filter(e => e.offsetHeight > 0 && getComputedStyle(e).position !== 'absolute').length;
+  const vao = blocos > 1 ? Math.min(24, sobra * .75 / (blocos - 1)) : 0;
+  miolo.style.rowGap = vao + 'px';
+  sobra -= vao * Math.max(0, blocos - 1);
+  miolo.style.paddingTop = Math.max(Math.min(sobra / 2, 40), sobra * .4) + 'px';      // slide com pouco conteúdo fica perto do meio
+  caixa.style.height = (miolo.offsetHeight * k) + 'px';
 }
 
 /* ───────── os slides ───────── */
@@ -526,7 +652,7 @@ function rsmRecemChegado(d, cfg) {
 function resumoSlides(d, cfg) {
   const nome = (d.aluno && d.aluno.primeiroNome) || 'Aluno';
   const L = [], oculto = new Set(d.ocultar || []);
-  const add = s => { if (!oculto.has(s.id)) L.push(s); };
+  const add = s => { if (!oculto.has(s.base || s.id)) L.push(s); };
   const cat = d.principal ? RSM_CAT[d.principal.id] : null;
   const top1 = d.top1 || [];
 
@@ -538,8 +664,8 @@ function resumoSlides(d, cfg) {
       <div className="rsm-k rsm-rise">Science Highlights apresenta</div>
       <div className="rsm-x-el rsm-pop" style={{ '--d': '300ms' }}><i className="n">2026</i><i className="m">{nome}</i><b>En</b><span>English</span><small>{d.aulas ? d.aulas.total : 0} aulas · {d.palavras ? d.palavras.total : 0} palavras</small></div>
       <h1 className="rsm-x-h1 rsm-rise" style={rsmDlay(3)}>A tabela periódica do seu ano</h1>
-      <p className="rsm-p rsm-rise" style={rsmDlay(4)}>{rsmRecemChegado(d, cfg)
-        ? <>{nome}, você está aqui há menos de 2 meses, mas já tem conteúdo para a gente analisar.</>
+      <p className="rsm-p rsm-rise" style={rsmDlay(4)}>{d.recente
+        ? <>{nome}, faz pouco tempo que a gente tem aula{d.recente.desde ? ' (começamos em ' + RSM_DIA(d.recente.desde) + ')' : ''}, mas olha o que já aconteceu.</>
         : <>{nome}, separei os seus elementos do ano.</>}</p>
       <div className="rsm-in-tap">Toque para avançar <span>›</span></div></div> });
 
@@ -552,13 +678,14 @@ function resumoSlides(d, cfg) {
         <p className="rsm-p rsm-rise" style={rsmDlay(2)}>Em <b>{d.fala.pct}%</b> do tempo de fala, quem estava falando era <b>você</b>.</p>
         <div className="rsm-split rsm-rise" style={rsmDlay(3)}><div className="rsm-a">César {100 - d.fala.pct}%</div><div className="rsm-b" style={{ '--w': d.fala.pct + '%' }}>Você</div></div>
         <div className="rsm-legend rsm-rise" style={rsmDlay(4)}><span>&nbsp;</span><span>{d.fala.pct}%{d.fala.seg ? ' · ' + rsmHms(d.fala.seg) + ' de fala' : ''}</span></div></>
-        : <p className="rsm-p rsm-rise" style={rsmDlay(2)}>Cada aula foi um passo a mais. 🚶</p>}</> });
+        : <p className="rsm-p rsm-rise" style={rsmDlay(2)}>Cada aula foi um passo a mais.{' '}🚶</p>}</> });
 
-  if (d.estudo) add({ id: 'minutos', nome: 'Minutos no app', dur: 7000, bg: 'linear-gradient(160deg,#BE123C,#F43F5E 60%,#FB923C)', fg: '#fff',
+  if (rsmMostraTempo(d)) add({ id: 'minutos', nome: 'Minutos no app', dur: 7000, bg: 'linear-gradient(160deg,#BE123C,#F43F5E 60%,#FB923C)', fg: '#fff',
     deco: () => <>{rsmBlob('#FDBA74', 240, '-80px', '-50px', .4)}{rsmBlob('#FDE047', 120, '68%', '70%', .35, 1)}</>,
     body: c => <>
-      <div className="rsm-k rsm-rise">Fora da aula, no app</div>
-      <div className="rsm-big rsm-rise" style={rsmDlay(1)}><RsmCount n={d.estudo.minutos} still={c.still} /><br /><small>minutos estudando</small></div>
+      <div className="rsm-k rsm-rise">Fora da aula, no app · {rsmPeriodo(d)}</div>
+      <div className="rsm-big rsm-rise" style={rsmDlay(1)}><RsmCount n={d.estudo.minutos} still={c.still} /><small className="rsm-bsub">minutos estudando</small></div>
+      <p className="rsm-p rsm-rise" style={{ ...rsmDlay(2), fontSize: 13, opacity: .85, marginTop: 6 }}>Dentro do app, contados desde {d.crit && d.crit.estudoDesde ? RSM_DIA(d.crit.estudoDesde) : 'outubro'}, quando ele começou a medir o tempo.</p>
       <p className="rsm-p rsm-rise" style={rsmDlay(3)}>Dá <b>{rsmHms(d.estudo.minutos * 60)}</b>.{d.estudo.minutos >= 44 ? <> É como assistir a <b>{rsmFmt(Math.round(d.estudo.minutos / 22))} episódios de Friends</b> 📺 — só que aprendendo.</> : null}</p>
       {d.estudo.metaDias > 0 ? <p className="rsm-p rsm-rise" style={rsmDlay(4)}>Você bateu a sua meta diária em <b>{d.estudo.metaDias} dias</b>. 💪</p> : null}</> });
 
@@ -599,21 +726,28 @@ function resumoSlides(d, cfg) {
       {d.erro.explica ? <p className="rsm-p rsm-rise" style={{ ...rsmDlay(5), fontSize: 14 }}>{d.erro.explica}</p> : <p className="rsm-p rsm-rise" style={rsmDlay(5)}>Agora você já sabe. 🎯</p>}
       <RsmCiencia id="erro" d={d} delay={6} /></> });
 
-  if (d.estudo && d.estudo.dias >= 3) add({ id: 'constancia', nome: 'Constância', dur: 8500, bg: 'linear-gradient(160deg,#052E22,#065F46)', fg: '#fff',
+  const pres = d.presenca && d.presenca.sequencia >= 3 ? d.presenca : null, noApp = d.estudo && d.estudo.dias >= 3 ? d.estudo : null;
+  if (pres || noApp) add({ id: 'constancia', nome: 'Constância', dur: 8500, bg: 'linear-gradient(160deg,#052E22,#065F46)', fg: '#fff',
     deco: () => <>{rsmBlob('#16A34A', 250, '58%', '-80px', .4)}{rsmBlob('#BEF264', 110, '-30px', '82%', .25, 1)}</>,
     body: c => {
-      const dias = new Set(d.estudo.mapa || []), ini = (d.estudo.mapa && d.estudo.mapa[0]) || d.estudo.desde;
-      // semanas (seg–dom) do primeiro dia estudado até o último; no máximo 17 colunas para caber na tela
-      const cells = []; let k = ini; const wd = new Date(ini + 'T12:00:00-03:00').getUTCDay(); let cur = new Date(new Date(ini + 'T12:00:00-03:00').getTime() - ((wd + 6) % 7) * 86400000);
-      const last = new Date((d.estudo.mapa[d.estudo.mapa.length - 1] || ini) + 'T12:00:00-03:00').getTime();
-      const total = Math.min(17 * 7, Math.ceil((last - cur.getTime()) / 86400000) + 1);
-      for (let i = 0; i < Math.max(7, Math.ceil(total / 7) * 7); i++) { const key = new Date(cur.getTime() + i * 86400000 - 3 * 3600000).toISOString().slice(0, 10); cells.push(dias.has(key)); }
+      let cells = [];
+      if (noApp) {
+        const dias = new Set(noApp.mapa || []), ini = (noApp.mapa && noApp.mapa[0]) || noApp.desde;
+        // semanas (seg–dom) do primeiro dia estudado até o último; no máximo 17 colunas para caber na tela
+        const wd = new Date(ini + 'T12:00:00-03:00').getUTCDay(), cur = new Date(new Date(ini + 'T12:00:00-03:00').getTime() - ((wd + 6) % 7) * 86400000);
+        const last = new Date(((noApp.mapa && noApp.mapa[noApp.mapa.length - 1]) || ini) + 'T12:00:00-03:00').getTime();
+        const total = Math.min(17 * 7, Math.ceil((last - cur.getTime()) / 86400000) + 1);
+        for (let i = 0; i < Math.max(7, Math.ceil(total / 7) * 7); i++) { const key = new Date(cur.getTime() + i * 86400000 - 3 * 3600000).toISOString().slice(0, 10); cells.push(dias.has(key)); }
+      }
       return <>
         <div className="rsm-k rsm-rise">Constância</div>
-        <h2 className="rsm-h rsm-rise" style={rsmDlay(1)}>Você apareceu em <RsmCount n={d.estudo.dias} still={c.still} />{' '}dias.</h2>
-        <div className="rsm-heat" style={{ '--cols': Math.max(12, Math.ceil(cells.length / 7)) }}>{cells.map((on, i) => <i key={i} className={on ? 'rsm-l3' : ''} style={{ '--d': (Math.floor(i / 7) * 55 + i % 7 * 8) + 'ms' }} />)}</div>
-        <div className="rsm-trio rsm-rise" style={rsmDlay(6)}><div><b>{d.estudo.maiorSequencia}</b><span>dias seguidos<br />(sua maior sequência)</span></div>{d.estudo.diaFavorito ? <div style={{ flex: 1.25 }}><b style={{ fontSize: 21, lineHeight: 1.1, padding: '5px 0' }}>{d.estudo.diaFavorito}</b><span>seu dia favorito de estudar</span></div> : null}</div>
-        <RsmCiencia id="constancia" d={d} delay={7} /></>;
+        {pres ? <div className="rsm-bloco rsm-rise" style={rsmDlay(1)}><small>📅 Nas aulas{pres.desde ? ' · desde ' + RSM_DIA(pres.desde) : ''}</small>
+          <div className="rsm-seq"><b><RsmCount n={pres.sequencia} still={c.still} /></b><span>aulas seguidas<br />sem faltar</span></div>
+          <p>Foi a sua maior sequência{d.exAluno ? '.' : pres.atual >= pres.sequencia ? ', e ela continua valendo.' : pres.atual > 0 ? `. Agora você está com ${pres.atual}.` : '.'}</p></div> : null}
+        {noApp ? <div className="rsm-bloco rsm-rise" style={rsmDlay(3)}><small>📱 No app · {rsmPeriodo(d)}</small>
+          <div className="rsm-duo"><div><b><RsmCount n={noApp.dias} still={c.still} /></b><span>dias estudando</span></div><div><b>{noApp.maiorSequencia}</b><span>dias seguidos<br />(maior sequência)</span></div></div>
+          <div className="rsm-heat rsm-heat-p" style={{ '--cols': Math.max(14, Math.ceil(cells.length / 7)) }}>{cells.map((on, i) => <i key={i} className={on ? 'rsm-l3' : ''} style={{ '--d': (Math.floor(i / 7) * 55 + i % 7 * 8) + 'ms' }} />)}</div></div> : null}
+        <RsmCiencia id="constancia" d={d} delay={5} /></>;
     } });
 
   if (d.desafio && d.desafio.melhor) add({ id: 'melhor', nome: 'Melhor semana', dur: 8000, bg: 'linear-gradient(160deg,#FDE047,#FACC15 70%,#F59E0B)', fg: '#3A2500',
@@ -649,7 +783,8 @@ function resumoSlides(d, cfg) {
     deco: () => <>{rsmBlob('#F9A8D4', 240, '-80px', '-40px', .4)}{rsmBlob('#FDE047', 130, '66%', '76%', .3, 1.2)}</>,
     body: () => <>
       <div className="rsm-k rsm-rise">Seu clube</div>
-      <div className="rsm-club rsm-pop" style={{ '--d': '200ms' }}><div className="rsm-em">{P[0]}</div><h2>{P[1][0]}<br />{P[1][1]}</h2><p>{P[2]}</p><div className="rsm-tr">{P[3].map(t => <span key={t}>{t}</span>)}</div></div></> });
+      <div className="rsm-club rsm-pop" style={{ '--d': '200ms' }}><div className="rsm-em">{P[0]}</div><h2>{P[1][0]}<br />{P[1][1]}</h2><p>{P[2]}</p><div className="rsm-tr">{P[3].map(t => <span key={t}>{t}</span>)}</div>
+        {(() => { const q = rsmPorqueClube(d); return <div className="rsm-porque">{q.texto}{q.como ? <small>📏 {q.como}</small> : null}</div>; })()}</div></> });
 
   if (d.principal && cat) add({ id: 'ranking', nome: 'Entre todos os alunos', dur: 16000, bg: 'linear-gradient(165deg,#0B1020 0%,#1B1B4B 55%,#312E81 100%)', fg: '#fff',
     deco: () => <>{rsmBlob('#BEF264', 280, '48%', '-120px', .16)}{rsmBlob('#F472B6', 210, '-100px', '68%', .2, 1.3)}</>,
@@ -658,28 +793,31 @@ function resumoSlides(d, cfg) {
       const outros = (d.secundarias || []).filter(s => RSM_CAT[s.id]);
       return <>
         <div className="rsm-k rsm-rise">Entre TODOS os alunos da Science English</div>
-        <div className="rsm-rk-pre rsm-rise" style={rsmDlay(2)}>{nome}, você ficou entre os</div>
+        <div className="rsm-rk-pre rsm-rise" style={rsmDlay(2)}>Parabéns, {nome}! Você ficou entre os</div>
         <div className="rsm-rk-row"><div className="rsm-rk-num rsm-pop" style={{ '--d': '1000ms' }}><span><RsmCount n={d.principal.bucket} from={100} delay={1000} dur={1500} still={c.still} /></span><i>%</i></div><div className="rsm-rk-em" style={{ '--d': '1700ms' }}>{cat.em}</div></div>
         <div className="rsm-rk-line rsm-rise" style={{ '--d': '2000ms' }}>que mais {cat.frase}</div>
+        <div className="rsm-rk-como rsm-rise" style={{ '--d': '2300ms' }}>📏 {rsmComparacao(d.principal.id, d)}</div>
         <div className="rsm-dots">{Array.from({ length: 24 }, (_, i) => <i key={i} className={i + 1 === me ? 'rsm-me' : i + 1 <= cut ? 'rsm-in' : ''} style={{ '--d': (2000 + i * 40) + 'ms' }} />)}</div>
         <div className="rsm-lg rsm-rise" style={{ '--d': '2900ms' }}><span><b style={{ background: '#fff', boxShadow: '0 0 0 2px #F472B6' }} />você</span><span><b style={{ background: '#BEF264' }} />seu grupo</span><span><b style={{ background: 'rgba(255,255,255,.25)' }} />demais alunos</span></div>
         {outros.length ? <div className="rsm-hls rsm-rise" style={{ '--d': '3200ms' }}>{outros.map(o => <div key={o.id}>{RSM_CAT[o.id].em} Também entre os <b>{o.bucket}%</b> que mais {RSM_CAT[o.id].frase}</div>)}</div> : null}</>;
     } });
 
-  if (top1.length && RSM_CAT[top1[0]]) {
-    const m = top1[0], C = RSM_CAT[m], v = (d.top1Valores && d.top1Valores[m]) || { n: 0 }, outros = top1.slice(1).filter(x => RSM_CAT[x]), extra = m === 'evolucao' && d.evolucao ? `De ${d.evolucao.de}% em ${d.evolucao.deMes} para ${d.evolucao.para}% em ${d.evolucao.paraMes}` : '';
-    add({ id: 'top1', nome: 'Top 1', dur: 14000, bg: 'radial-gradient(112% 62% at 50% 30%,#8A6212 0%,#3A2605 54%,#120A01 100%)', fg: '#fff',
+  // um story para CADA categoria em que o aluno foi Nº 1, cada um com a própria mensagem (pedido do César, 05/12/2026)
+  const campeao = top1.filter(x => RSM_CAT[x]);
+  campeao.forEach((m, n) => {
+    const C = RSM_CAT[m], v = (d.top1Valores && d.top1Valores[m]) || { n: 0 };
+    add({ id: n ? 'top1-' + (n + 1) : 'top1', base: 'top1', nome: campeao.length > 1 ? 'Top 1 · ' + C.tit : 'Top 1', dur: 14000, bg: 'radial-gradient(112% 62% at 50% 30%,#8A6212 0%,#3A2605 54%,#120A01 100%)', fg: '#fff',
       deco: () => <><div className="rsm-t1rays" /><div className="rsm-t1glow" /><div className="rsm-t1flash" />
         {[['8%', '12%', .4], ['86%', '10%', 1.1], ['14%', '46%', 1.8], ['82%', '50%', .7], ['50%', '4%', 1.5], ['26%', '72%', 2.2], ['72%', '76%', .2]].map((s, i) => <span key={i} className="rsm-t1sp" style={{ left: s[0], top: s[1], '--d': s[2] + 's' }}>✨</span>)}</>,
       fx: { cols: ['#FFD23F', '#FFF6C8', '#C58A0B', '#ffffff', '#FDE047'], n: 70, start: 1.55 },
-      body: c => <div className="rsm-x-t1w">
-        <div className="rsm-t1k">Entre TODOS os alunos<br />da Science English</div>
-        <div className="rsm-x-gel rsm-pop" style={{ '--d': '300ms' }}><div className="crown">👑</div><i className="n">01</i><i className="m">Nº 1</i><b>{RSM_SYM_CAT[m]}</b><span>{C.tit}</span><small><RsmCount n={v.n} pre={v.pre || ''} suf={v.suf || ''} delay={1300} dur={1500} still={c.still} /></small></div>
-        <span className="rsm-x-rib">Elemento nº 1 · descoberto por {nome}</span>
-        {extra ? <div className="rsm-t1more" style={{ color: '#FFE08A', fontWeight: 800 }}>{extra}</div> : null}
-        <div className="rsm-t1more">{m === 'evolucao' ? 'A maior evolução de toda a escola.' : 'Mais que qualquer outro aluno da escola.'}</div>
-        {outros.length ? <div className="rsm-t1chips"><em>Também Nº 1 em</em>{outros.map((o, k) => <span key={o} style={{ '--d': (1800 + k * 260) + 'ms' }}>{RSM_CAT[o].em} {RSM_CAT[o].tit}</span>)}</div> : null}</div> });
-  }
+      body: c => { const F = rsmFeito(m, d) || {}; return <div className="rsm-x-t1w rsm-t1n">
+        {campeao.length > 1 ? <div className="rsm-t1de rsm-rise">Conquista {n + 1} de {campeao.length}</div> : null}
+        <div className="rsm-x-gel rsm-pop" style={{ '--d': '300ms' }}><div className="crown">👑</div><i className="n">{rsmPad2(n + 1)}</i><i className="m">Nº 1</i><b>{RSM_SYM_CAT[m]}</b><span>{C.tit}</span><small><RsmCount n={v.n} pre={v.pre || ''} suf={v.suf || ''} delay={900} dur={1500} still={c.still} /></small></div>
+        <div className="rsm-t1par rsm-rise" style={rsmDlay(4)}>Parabéns, {nome}! 🎉</div>
+        <p className="rsm-t1msg rsm-rise" style={rsmDlay(5)}>Entre todos os alunos da Science English, {v.empate ? 'você está em 1º lugar entre quem mais' : 'você foi quem mais'} <b>{F.fez}</b>.</p>
+        <p className="rsm-t1dif rsm-rise" style={rsmDlay(7)}>{F.dificil}</p>
+        <div className="rsm-t1como rsm-rise" style={rsmDlay(9)}>📏 <b>Como contamos:</b> {F.como}</div></div>; } });
+  });
 
   if (d.recado) add({ id: 'recado', nome: 'Recado do César', dur: null, bg: 'linear-gradient(160deg,#052E22,#14532D 70%,#166534)', fg: '#fff',
     deco: () => <>{rsmBlob('#BEF264', 200, '60%', '-60px', .22)}{rsmBlob('#22C55E', 160, '-60px', '78%', .25, 1)}</>,
@@ -712,8 +850,8 @@ function resumoSlides(d, cfg) {
     deco: () => <>{rsmBlob('#FDE047', 200, '-60px', '-30px', .3)}{rsmBlob('#fff', 150, '66%', '80%', .25, 1)}</>,
     body: c => {
       const quiz = d.quiz || [], acertos = quiz.filter((q, i) => c.ans[i] === q.certa).length, respondeu = c.ans.some(a => a != null);
-      const t = !quiz.length || !respondeu ? ['Seu 2026 em inglês 🎉', 'Obrigado por esse ano.'] : [['Bom começo! 🌱', 'Que tal rever o resumo e tentar de novo?'], ['Bom começo! 🌱', 'Que tal rever o resumo e tentar de novo?'], ['Muito bem! 👏', 'Falta pouco pra gabaritar.'], ['Perfeito! 🏆', 'Você aprendeu mesmo.']][Math.min(3, acertos)];
-      const ind = d.principal && top1.length ? `🥇 Nº 1 · ${RSM_CAT[top1[0]].tit}` : d.principal ? `${RSM_CAT[d.principal.id].em} Top ${d.principal.bucket}% · ${RSM_CAT[d.principal.id].tit}` : '🌱 Clube dos Começos';
+      const t = !quiz.length || !respondeu ? ['Seu 2026 em inglês 🎉', d.recente ? 'Faz pouco tempo, e já deu tudo isso. 2027 promete! 🚀' : 'Obrigado por esse ano.'] : [['Bom começo! 🌱', 'Que tal rever o resumo e tentar de novo?'], ['Bom começo! 🌱', 'Que tal rever o resumo e tentar de novo?'], ['Muito bem! 👏', 'Falta pouco pra gabaritar.'], ['Perfeito! 🏆', 'Você aprendeu mesmo.']][Math.min(3, acertos)];
+      const ind = d.principal && top1.length ? (top1.length > 1 ? `🥇 Nº 1 em ${top1.length} categorias` : `🥇 Nº 1 · ${RSM_CAT[top1[0]].tit}`) : d.principal ? `${RSM_CAT[d.principal.id].em} Top ${d.principal.bucket}% · ${RSM_CAT[d.principal.id].tit}` : '🌱 Clube dos Começos';
       return <>
         <div className="rsm-k rsm-rise">Resultado</div>
         <h2 className="rsm-h rsm-rise" style={{ ...rsmDlay(1), fontSize: 34 }}>{quiz.length && respondeu ? `${acertos}/${quiz.length} · ` : ''}{t[0]}</h2>
@@ -723,40 +861,28 @@ function resumoSlides(d, cfg) {
             <div><b>{d.aulas ? d.aulas.total : 0}</b><span>aulas ao vivo</span></div>
             {d.palavras ? <div><b>{d.palavras.total}</b><span>palavras novas</span></div> : null}
             {d.atividades && d.atividades.acertoPct != null ? <div><b>{d.atividades.acertoPct}%</b><span>de acerto</span></div> : null}
-            {d.estudo ? <div><b>{d.estudo.maiorSequencia}</b><span>dias seguidos</span></div> : null}</div>
+            {d.presenca ? <div className="rsm-g-pr"><b>{d.presenca.sequencia}</b><span>aulas sem faltar</span></div> : d.estudo ? <div><b>{d.estudo.maiorSequencia}</b><span>dias seguidos no app</span></div> : null}</div>
           <div className="rsm-f">{ind}<span>#SciEnglish2026</span></div></div>
         {!c.still ? <div className="rsm-acts" style={{ marginTop: 14 }}><button className="rsm-cta rsm-rise" style={{ ...rsmDlay(4), marginTop: 0 }} onClick={c.share}>📤 Compartilhar</button><button className="rsm-cta rsm-ghost rsm-rise" style={{ ...rsmDlay(5), marginTop: 0 }} onClick={c.replay}>↺ Ver de novo</button></div> : null}</>;
     } });
 
   return L;
 }
-const rsmCompartilhavel = (s, d, cfg, lista) => lista.indexOf(s.id) >= 0 && s.id !== 'intro' && !s.quiz && s.id !== 'quizintro' && s.id !== 'recado';
+const rsmCompartilhavel = (s, d, cfg, lista) => lista.indexOf(s.base || s.id) >= 0 && s.id !== 'intro' && !s.quiz && s.id !== 'quizintro' && s.id !== 'recado';
 
 /* ───────── o player em stories ───────── */
 function RsmStory({ d, cfg, slides, startId, shareIds, mirror, student, ano, onClose, onShare }) {
   const [i, setI] = React.useState(() => Math.max(0, slides.findIndex(s => s.id === startId)));
-  const [paused, setPaused] = React.useState(false);
   const [ans, setAns] = React.useState([null, null, null]);
   const [tick, setTick] = React.useState(0);       // muda ao rever: refaz as animações
-  const host = React.useRef(null), bars = React.useRef([]), el = React.useRef(0), last = React.useRef(0), holdT = React.useRef(null), held = React.useRef(false), down = React.useRef(false);
-  const pausedRef = React.useRef(false); pausedRef.current = paused;
+  const host = React.useRef(null), bars = React.useRef([]), toque = React.useRef(null);
   const s = slides[i];
-  const go = React.useCallback(j => { el.current = 0; setI(Math.max(0, Math.min(slides.length - 1, j))); }, [slides.length]);
+  const go = React.useCallback(j => { setI(Math.max(0, Math.min(slides.length - 1, j))); }, [slides.length]);
   const next = React.useCallback(() => { if (i < slides.length - 1) go(i + 1); }, [i, slides.length, go]);
   const prev = React.useCallback(() => go(i - 1), [i, go]);
 
-  // barras de progresso e avanço automático
-  React.useEffect(() => {
-    bars.current.forEach((b, k) => { if (b) b.style.width = k < i ? '100%' : '0%'; });
-    let raf; last.current = performance.now(); el.current = 0;
-    const loop = t => {
-      const dt = Math.min(64, t - last.current); last.current = t;
-      if (!pausedRef.current && s.dur) { el.current += dt; const b = bars.current[i]; if (b) b.style.width = Math.min(100, el.current / s.dur * 100) + '%'; if (el.current >= s.dur) { next(); return; } }
-      raf = requestAnimationFrame(loop);
-    };
-    raf = requestAnimationFrame(loop);
-    return () => cancelAnimationFrame(raf);
-  }, [i, tick, s.dur, next]);
+  // barras de progresso: o aluno passa os slides no ritmo dele (sem avanço automático, pedido do César em 05/12/2026)
+  React.useEffect(() => { bars.current.forEach((b, k) => { if (b) b.style.width = k <= i ? '100%' : '0%'; }); }, [i, tick]);
 
   // confete ao entrar no slide
   React.useEffect(() => { const fx = s.fx || (s.confetti ? {} : null); if (fx) rsmConfetti(host.current, fx); }, [i, tick]);
@@ -769,12 +895,12 @@ function RsmStory({ d, cfg, slides, startId, shareIds, mirror, student, ano, onC
   }, [s.id]);
 
   const isUI = t => !!(t.closest && t.closest('button,a,audio,[data-nonav]'));
-  const onDown = e => { down.current = !isUI(e.target); held.current = false; if (!down.current) return; holdT.current = setTimeout(() => { held.current = true; setPaused(true); }, 230); };
+  const onDown = e => { toque.current = isUI(e.target) ? null : { x: e.clientX, y: e.clientY }; };
   const onUp = e => {
-    clearTimeout(holdT.current);
-    if (held.current) { held.current = false; setPaused(false); down.current = false; return; }
-    if (e.type === 'pointerup' && down.current && !isUI(e.target)) { const r = host.current.getBoundingClientRect(); ((e.clientX - r.left) / r.width < .3) ? prev() : next(); }
-    down.current = false;
+    const t = toque.current; toque.current = null; if (!t) return;
+    const dx = e.clientX - t.x, dy = e.clientY - t.y;
+    if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy)) { dx < 0 ? next() : prev(); return; }   // deslizar
+    if (Math.abs(dx) < 12 && Math.abs(dy) < 12) { const b = host.current.getBoundingClientRect(); ((e.clientX - b.left) / b.width < .3) ? prev() : next(); }   // tocar
   };
   React.useEffect(() => {
     const k = e => { if (e.key === 'ArrowRight' || e.key === ' ') { e.preventDefault(); next(); } else if (e.key === 'ArrowLeft') prev(); else if (e.key === 'Escape') onClose(); };
@@ -790,16 +916,28 @@ function RsmStory({ d, cfg, slides, startId, shareIds, mirror, student, ano, onC
   };
   const compartilha = shareIds.indexOf(s.id) >= 0 && s.id !== 'fim';
   const answered = s.quiz != null && ans[s.quiz] != null;
+  // divide a tela a cada slide; de novo quando a fonte carrega, quando a tela muda de tamanho e depois que os números terminam de contar
+  const miolo = React.useRef(null);
+  const dividir = () => rsmDividirTela(host.current, miolo.current, s.quiz != null ? 1.2 : 1.34);
+  React.useLayoutEffect(() => {
+    let vivo = true; const de = () => { if (vivo) dividir(); };
+    de();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(de);
+    const t = setTimeout(de, 2400), ro = window.ResizeObserver ? new ResizeObserver(de) : null;
+    if (ro) ro.observe(host.current); else window.addEventListener('resize', de);
+    return () => { vivo = false; clearTimeout(t); if (ro) ro.disconnect(); else window.removeEventListener('resize', de); };
+  }, [i, tick, answered, slides]);
 
   return (
-    <div className={'rsm-phone rsm-ac s-' + s.id + (paused ? ' paused' : '')} ref={host} onPointerDown={onDown} onPointerUp={onUp} onPointerCancel={onUp} onContextMenu={e => e.preventDefault()} style={{ color: s.fg }}>
+    <div className={'rsm-phone rsm-ac s-' + (s.base || s.id)} ref={host} onPointerDown={onDown} onPointerUp={onUp} onPointerCancel={() => { toque.current = null; }} onContextMenu={e => e.preventDefault()} style={{ color: s.fg }}>
       <div className="rsm-sbg" key={'bg' + s.id + tick} style={{ background: s.bg }} />
       <div className="rsm-deco" key={'dc' + s.id + tick}>{s.deco()}</div>
       <RsmCamada s={s} d={d} i={i} />
       <div className="rsm-pbars">{slides.map((x, k) => <i key={x.id}><b ref={n => { bars.current[k] = n; }} style={{ width: k < i ? '100%' : '0%' }} /></i>)}</div>
       <div className="rsm-shead"><span>✨ Science Highlights · 2026</span><button className="rsm-x" aria-label="Fechar" onClick={onClose}>✕</button></div>
-      <div className={'rsm-slide' + (compartilha ? ' hasShare' : '') + (answered ? ' rsm-noanim' : '')} key={s.id + tick}>{s.body(ctx)}</div>
-      <div className="rsm-hint">⏸ pausado — solte para continuar</div>
+      <div className={'rsm-slide' + (compartilha ? ' hasShare' : '') + (answered ? ' rsm-noanim' : '')} key={s.id + tick}><div className="rsm-fit"><div className="rsm-fit-in" ref={miolo}>{s.body(ctx)}</div></div></div>
+      {i > 0 && s.id !== 'fim' ? <button className="rsm-nav rsm-ant" aria-label="Anterior" onClick={prev}>‹</button> : null}
+      {i < slides.length - 1 && s.quiz == null && s.id !== 'quizintro' ? <button className="rsm-nav rsm-prox" aria-label="Próximo" onClick={next}>›</button> : null}
       {compartilha ? <button className="rsm-shbtn" onClick={() => onShare(s.id)}>📤 Compartilhar</button> : null}
     </div>
   );

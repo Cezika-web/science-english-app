@@ -154,6 +154,24 @@ const RSM_CSS_CARDS = `
 .rsm-sp-go.off,.rsm-sp-save.off{opacity:.4;pointer-events:none}
 .rsm-sp-save{background:rgba(255,255,255,.1);border-radius:14px;padding:11px 6px;font-size:13.5px;font-weight:800;color:#fff;border:0;cursor:pointer;font-family:inherit}
 .rsm-sp-fine{text-align:center;font-size:11px;font-weight:700;opacity:.5;margin-top:1px}
+.rsm-sc.rsm-t1 .rsm-crown{font-size:50px;margin-top:12px}
+.rsm-sc.rsm-t1 .rsm-one{font-size:136px;letter-spacing:-6px}
+.rsm-sc.rsm-t1 .rsm-one i{font-size:54px;margin-top:14px}
+.rsm-sc.rsm-t1 .rsm-lbl{margin-top:8px}
+.rsm-sc.rsm-t1 .rsm-val{font-size:54px}
+.rsm-t1txt{position:relative;z-index:3;font-size:18.5px;font-weight:800;line-height:1.36;margin-top:14px}
+.rsm-t1txt b{color:#FFE08A}
+.rsm-t1hard{position:relative;z-index:3;font-size:14.5px;font-weight:700;line-height:1.42;margin-top:12px;color:#FDE68A}
+.rsm-t1how{position:relative;z-index:3;font-size:12.5px;font-weight:600;line-height:1.42;margin-top:14px;background:rgba(0,0,0,.34);border-radius:14px;padding:11px 13px;text-align:left;width:100%}
+.rsm-sc.rsm-b .rsm-em{font-size:80px;margin-top:12px}
+.rsm-sc.rsm-b h2{font-size:31px}
+.rsm-sc.rsm-b .rsm-d{font-size:13px}
+.rsm-bq{position:relative;z-index:3;margin-top:12px;background:rgba(0,0,0,.27);border-radius:16px;padding:11px 13px;font-size:13.5px;font-weight:800;line-height:1.38;text-align:left}
+.rsm-bq b{color:#BEF264}
+.rsm-bq small{display:block;margin-top:6px;font-size:11px;font-weight:600;opacity:.88;line-height:1.4}
+.rsm-ecomo{position:relative;z-index:3;margin-top:12px;font-size:11.5px;font-weight:600;line-height:1.4;background:rgba(255,255,255,.1);border-radius:12px;padding:8px 11px}
+.rsm-sc.rsm-e .rsm-k{margin-top:36px}
+.rsm-sc.rsm-e .rsm-num{font-size:138px}
 .rsm-export{position:fixed;left:-10000px;top:0;pointer-events:none}
 `;
 
@@ -233,10 +251,11 @@ function RsmCard({ id, d, metrica }) {
   if (id === 'a') {
     const tiles = [];
     if (d.aulas) tiles.push([d.aulas.total, 'aulas ao vivo']);
-    if (est) tiles.push([Math.max(1, Math.round(est.minutos / 60)) + 'h', 'estudando no app']);
+    if (rsmMostraTempo(d)) tiles.push([Math.max(1, Math.round(est.minutos / 60)) + 'h', 'no app desde outubro']);
+    if (d.presenca) tiles.splice(1, 0, [d.presenca.sequencia, 'aulas sem faltar']);
     if (pal) tiles.push([pal.total, 'palavras novas']);
     if (at && at.respondidas) tiles.push([rsmFmt(at.respondidas), 'exercícios respondidos']);
-    const mini = [at && at.acertoPct != null ? `🎯 ${at.acertoPct}% de acerto` : '', est ? `🔥 ${est.maiorSequencia} dias seguidos` : '', at && at.certas ? `✅ ${rsmFmt(at.certas)} exercícios certos` : ''].filter(Boolean).join(' · ');
+    const mini = [at && at.acertoPct != null ? `🎯 ${at.acertoPct}% de acerto` : '', d.presenca ? `📅 ${d.presenca.sequencia} aulas sem faltar` : '', est ? `🔥 ${est.maiorSequencia} dias seguidos no app` : '', at && at.certas ? `✅ ${rsmFmt(at.certas)} exercícios certos` : ''].filter(Boolean).join(' · ');
     return <div className="rsm-sc rsm-a"><div className="rsm-gl" style={{ background: '#BEF264', opacity: .28, width: 230, height: 230, right: -80, top: -60 }} />
       <div className="rsm-brand"><span>{nome} · 2026</span><span>Meu ano em inglês</span></div>
       <h1>Meu ano em<br />inglês ✨</h1>
@@ -249,17 +268,16 @@ function RsmCard({ id, d, metrica }) {
   if (id === 'b') {
     const g4 = [];
     if (est && est.diaFavorito) g4.push([est.diaFavorito, 'dia favorito']);
-    if (est) g4.push([est.maiorSequencia + ' dias', 'maior sequência']);
+    if (d.presenca) g4.unshift([d.presenca.sequencia + ' aulas', 'seguidas sem faltar']);
+    if (est) g4.push([est.maiorSequencia + ' dias', 'seguidos no app']);
     if (pal && pal.top[0]) g4.push([pal.top[0].en, 'palavra do ano']);
     if (d.desafio && d.desafio.melhor) g4.push([rsmFmt(d.desafio.melhor.pontos) + ' pts', 'melhor semana']);
-    const t1 = m && (d.top1 || []).indexOf(m.id) >= 0;
     return <div className="rsm-sc rsm-b"><div className="rsm-gl" style={{ background: '#F9A8D4', opacity: .35, width: 250, height: 250, left: -90, top: -80 }} />
       <div className="rsm-brand"><span>{nome} · 2026</span><span>Meu clube</span></div>
       <div className="rsm-em">{P[0]}</div><div className="rsm-k">Meu clube em 2026</div><h2>{P[1][0]}<br />{P[1][1]}</h2>
       <div className="rsm-d">{P[2]}</div><div className="rsm-tr">{P[3].map(t => <span key={t}>{t}</span>)}</div>
-      {m ? (t1 ? <div className="rsm-rk"><b>Nº 1</b> em {RSM_CAT[m.id].tit} de toda a escola</div> : <div className="rsm-rk"><b>Top {m.bucket}%</b> que mais {RSM_CAT[m.id].frase}</div>) : null}
-      <div style={{ textAlign: 'left' }}><RsmTalkBar d={d} /></div>
-      {g4.length >= 2 ? <div className="rsm-g4">{g4.slice(0, 4).map((x, i) => <div key={i}><b>{x[0]}</b><span>{x[1]}</span></div>)}</div> : null}{rsmFoot()}</div>;
+      {(() => { const q = rsmPorqueClube(d); return <div className="rsm-bq">{q.texto}{q.como ? <small>📏 {q.como}</small> : null}</div>; })()}
+      {g4.length >= 2 ? <div className="rsm-g4">{g4.slice(0, 2).map((x, i) => <div key={i}><b>{x[0]}</b><span>{x[1]}</span></div>)}</div> : null}{rsmFoot()}</div>;
   }
   if (id === 'c') {
     const ev = d.evolucao, pts = ev ? ev.meses.map((x, i, a) => [26 + i * ((320 - 52) / Math.max(1, a.length - 1)), 112 - (x.v - 50) * 2.2]) : [];
@@ -286,37 +304,37 @@ function RsmCard({ id, d, metrica }) {
       <div className="rsm-cloud">{palavras.map((w, i) => <span key={w + i} className={i % 3 === 1 ? 'rsm-p' : ''} style={{ fontSize: Math.round(tam[i % tam.length] * .9), transform: `rotate(${[-3, 2, -1, 3, -2][i % 5]}deg)` }}>{w}</span>)}</div>
       {pal && pal.top[0] ? <div className="rsm-woy"><small>Palavra do ano</small><b>{pal.top[0].en}</b><span>{pal.top[0].n}× nas aulas</span></div> : null}
       {d.erro ? <div className="rsm-fix">Adeus <s>{d.erro.de}</s> → olá <b>{d.erro.para}</b> ✓</div> : null}
-      <div className="rsm-chips3">{d.fala ? <span>💬 {d.fala.pct}% talk time</span> : (d.aulas ? <span>🎓 {d.aulas.total} aulas</span> : null)}{est ? <span>🔥 {est.maiorSequencia} dias</span> : null}{at && at.acertoPct != null ? <span>🎯 {at.acertoPct}%</span> : null}</div>{rsmFoot()}</div>;
+      <div className="rsm-chips3">{d.fala ? <span>💬 {d.fala.pct}% talk time</span> : (d.aulas ? <span>🎓 {d.aulas.total} aulas</span> : null)}{d.presenca ? <span>📅 {d.presenca.sequencia} sem faltar</span> : est ? <span>🔥 {est.maiorSequencia} dias no app</span> : null}{at && at.acertoPct != null ? <span>🎯 {at.acertoPct}%</span> : null}</div>{rsmFoot()}</div>;
   }
   if (id === 'e') {
     const C = m ? RSM_CAT[m.id] : null, t1 = m && (d.top1 || []).indexOf(m.id) >= 0;
     return <div className="rsm-sc rsm-e"><div className="rsm-gl" />
       <div className="rsm-brand"><span>{nome} · 2026</span><span>Science English</span></div>
       {m ? <><div className="rsm-k">Entre TODOS os alunos<br />da Science English</div><div className="rsm-pre">{t1 ? 'Eu fui o' : 'Eu fiquei entre os'}</div>
-        <div className="rsm-num">{t1 ? <>Nº&nbsp;1</> : <>{m.bucket}<i>%</i></>}</div><div className="rsm-em">{C.em}</div><div className="rsm-l">{t1 ? 'em ' + C.tit : 'que mais ' + C.frase}</div></>
+        <div className="rsm-num">{t1 ? <>Nº&nbsp;1</> : <>{m.bucket}<i>%</i></>}</div><div className="rsm-em">{C.em}</div><div className="rsm-l">{t1 ? 'em ' + C.tit : 'que mais ' + C.frase}</div>
+        <div className="rsm-ecomo">📏 {t1 ? 'Como contamos: ' + ((rsmFeito(m.id, d) || {}).como || '') : rsmComparacao(m.id, d)}</div></>
         : <><div className="rsm-k">Meu 2026 em inglês</div><div className="rsm-em" style={{ fontSize: 96, marginTop: 70 }}>🌱</div><div className="rsm-l" style={{ fontSize: 30, marginTop: 14 }}>Foi só o começo.</div>
-          {est ? <div className="rsm-pre" style={{ fontWeight: 800, opacity: .9, lineHeight: 1.35, marginTop: 12 }}>Maior sequência: {est.maiorSequencia} dias.<br />Meta de 2027: mais!</div> : null}</>}
+          {d.presenca ? <div className="rsm-pre" style={{ fontWeight: 800, opacity: .9, lineHeight: 1.35, marginTop: 12 }}>{d.presenca.sequencia} aulas seguidas sem faltar.<br />Meta de 2027: mais!</div> : null}</>}
       <div className="rsm-who">{nome} · 2026 em inglês</div>
       {d.fala ? <div className="rsm-who" style={{ marginTop: 8, background: 'rgba(190,242,100,.2)' }}>💬 Talk time: {d.fala.pct}% da fala nas aulas</div> : null}{rsmFoot()}</div>;
   }
   if (id === 't1') {
     const C = RSM_CAT[metrica], v = (d.top1Valores && d.top1Valores[metrica]) || { n: 0 }, outros = (d.top1 || []).filter(x => x !== metrica && RSM_CAT[x]);
-    const extra = metrica === 'evolucao' && d.evolucao ? `De ${d.evolucao.de}% em ${d.evolucao.deMes} para ${d.evolucao.para}% em ${d.evolucao.paraMes}` : '';
     return <div className="rsm-sc rsm-t1"><div className="rsm-rays" />
       <span className="rsm-spk" style={{ left: 34, top: 150 }}>✨</span><span className="rsm-spk" style={{ right: 38, top: 120, fontSize: 26 }}>✨</span><span className="rsm-spk" style={{ left: 62, top: 300, fontSize: 16 }}>✨</span><span className="rsm-spk" style={{ right: 54, top: 310, fontSize: 18 }}>✨</span>
       <div className="rsm-brand"><span>{nome} · 2026</span><span>Campeão</span></div>
       <div className="rsm-crown">👑</div><div className="rsm-one">1<i>º</i></div>
       <div className="rsm-lbl">Entre TODOS os alunos<br />da Science English</div>
       <div className="rsm-cat">{C.em} Nº 1 em {C.tit}</div>
-      <div className="rsm-val">{(v.pre || '') + rsmFmt(v.n) + (v.suf || '')}</div><div className="rsm-subv">{C.sub}</div>
-      {extra ? <div className="rsm-more" style={{ opacity: 1, fontWeight: 800, fontSize: 14.5, color: '#FFE08A' }}>{extra}</div> : null}
-      <div className="rsm-more">{metrica === 'evolucao' ? 'A maior evolução de toda a escola.' : 'Mais que qualquer outro aluno da escola.'}</div>
-      {outros.length ? <div className="rsm-oth"><em>Também Nº 1 em</em>{outros.map(o => <span key={o}>{RSM_CAT[o].em} {RSM_CAT[o].tit}</span>)}</div> : <div className="rsm-medal">🥇</div>}{rsmFoot()}</div>;
+      <div className="rsm-val">{(v.pre || '') + rsmFmt(v.n) + (v.suf || '')}</div>
+      {(() => { const F = rsmFeito(metrica, d) || {}; return <><div className="rsm-t1txt">Parabéns, {nome}! Entre todos os alunos da Science English, {v.empate ? 'você está em 1º lugar entre quem mais' : 'você foi quem mais'} <b>{F.fez}</b>.</div>
+        <div className="rsm-t1hard">{F.dificil}</div><div className="rsm-t1how">📏 <b>Como contamos:</b> {F.como}</div></>; })()}
+      {outros.length ? <div className="rsm-oth"><em>Também Nº 1 em</em>{outros.map(o => <span key={o}>{RSM_CAT[o].em} {RSM_CAT[o].tit}</span>)}</div> : null}{rsmFoot()}</div>;
   }
   return null;
 }
 function RsmSlideItem({ slide, d, cfg, i }) {
-  return <div className={'rsm-img rsm-noanim rsm-ac s-' + slide.id} style={{ background: slide.bg, color: slide.fg }}>
+  return <div className={'rsm-img rsm-noanim rsm-ac s-' + (slide.base || slide.id)} style={{ background: slide.bg, color: slide.fg }}>
     <div className="rsm-deco">{slide.deco()}</div>
     <RsmCamada s={slide} d={d} i={i || 0} />
     <div className="rsm-slide">{slide.body({ d, still: true, ans: [null, null, null], onAnswer() {}, next() {}, share() {}, replay() {}, skipQuiz() {} })}</div></div>;

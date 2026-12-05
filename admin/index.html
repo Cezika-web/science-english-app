@@ -2677,7 +2677,7 @@
   </div>
 
   <script src="../adesao.js"></script>
-  <script src="../resumo-calc.js?v=97"></script>
+  <script src="../resumo-calc.js?v=100"></script>
   <script type="module">
     import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js';
     import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged, createUserWithEmailAndPassword }
@@ -10224,11 +10224,12 @@
     // Aba Resumo anual (admin/resumo-admin.js): calcula o "Wrapped" de cada aluno (../resumo-calc.js) e grava em students/{uid}/resumo/{ano}.
     // Também por import(): se falhar, só esta aba some.
     let resumoAdmin = null;
-    import('./resumo-admin.js?v=98').then(modulo => {
+    import('./resumo-admin.js?v=100').then(modulo => {
       resumoAdmin = modulo.initResumoAdmin({
         db, collection, getDocs, getDoc, doc, setDoc, updateDoc, serverTimestamp, deleteField,
         getEscola: () => escolaAtual,
         getRows: () => pendLinhasAtuais,
+        getExAlunos: () => allStudents.filter(s => s.archived),
         recarregarAlunos: () => loadStudents(),
         // &resumo=1: o app abre direto na história do resumo (sem precisar tocar no banner da tela inicial). Modo espelho: nada é gravado.
         abrirEspelho: uid => window.open('../?mirror=' + encodeURIComponent(uid) + '&resumo=1', '_blank'),
