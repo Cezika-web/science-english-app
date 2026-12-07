@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Resumo Pós-Aula — Rebeca — CZK English</title>
+  <style>
+:root{
+  --page-bg: #f4f7fa;
+  --card-bg: #fff;
+  --accent: #16A34A;
+  --accent-dark: #15803D;
+  --green: #36b37e;
+  --muted: #6b7280;
+  --border: #DCF0E3;
+  --card-width: 720px;
+}
+html,body{ height:100%; margin:0; padding:0; background:var(--page-bg); font-family:Inter,"Segoe UI",Roboto,Arial,sans-serif; }
+.wrap{ min-height:100%; display:flex; align-items:flex-start; justify-content:center; padding:48px 20px; }
+.card{ width:100%; max-width:var(--card-width); background:var(--card-bg); border-radius:18px; padding:28px; box-shadow:0 6px 22px rgba(33,47,60,0.06); border:1px solid rgba(15,33,64,0.03); }
+header{ display:flex; justify-content:space-between; align-items:flex-start; gap:12px; margin-bottom:8px; }
+.badge{ background:linear-gradient(180deg,#fff,#F0FDF4); border:1px solid var(--border); padding:8px 12px; border-radius:999px; color:var(--accent); font-weight:700; font-size:0.85rem; }
+h1{ margin:0; font-size:1.3rem; color:#0f1724; }
+.meta{ color:var(--muted); font-size:0.92rem; margin-top:6px; }
+.actions{ display:flex; gap:10px; }
+.btn{ display:inline-flex; align-items:center; gap:8px; padding:10px 14px; border-radius:10px; border:none; background:var(--accent); color:#fff; text-decoration:none; font-weight:600; cursor:pointer; box-shadow:0 6px 14px rgba(22,163,74,0.12); }
+main{ margin-top:18px; }
+section{ margin-top:18px; }
+.panel{ background:#F7FDF9; border-radius:12px; padding:16px; border:1px solid var(--border); }
+.outline-card{ border-radius:10px; border:1px solid var(--border); padding:16px; background:#fff; }
+.vocab-grid{ display:flex; gap:14px; flex-wrap:wrap; margin-top:10px; }
+.vocab{ flex:1; min-width:220px; border-radius:10px; padding:14px; border:2px solid #C9E9D5; background:#fff; }
+.vocab.green{ border-color:#c9f3dc; background:#f5fff6; }
+.vocab.yellow{ border-color:#fde68a; background:#fffdf0; }
+.vocab h3{ margin:0; font-size:1rem; color:#14532D; min-width:0; overflow-wrap:anywhere; }
+.vocab p{ margin:8px 0 0 0; color:var(--muted); font-size:0.95rem; }
+.vocab-head{ display:flex; align-items:center; justify-content:space-between; gap:10px; }
+.vocab-say{ flex:0 0 auto; width:40px; height:40px; padding:0; border-radius:50%; cursor:pointer;
+  border:1px solid #C9E9D5; background:#F0FDF4; color:#15803D; font-size:1rem; line-height:1;
+  display:inline-flex; align-items:center; justify-content:center; font-family:inherit; }
+.vocab-say:hover{ background:#DCFCE7; }
+.vocab-say[data-czk-speaking="true"]{ background:var(--accent); border-color:var(--accent-dark); color:#fff;
+  animation:czk-pulse 0.9s ease-in-out infinite; }
+@keyframes czk-pulse{ 0%,100%{ transform:scale(1); } 50%{ transform:scale(1.08); } }
+@media (prefers-reduced-motion:reduce){ .vocab-say[data-czk-speaking="true"]{ animation:none; } }
+.media-row{ display:flex; gap:14px; margin-top:12px; flex-wrap:wrap; }
+.media-btn{ background:#fff; border:1px solid var(--border); padding:12px 16px; border-radius:10px; font-weight:700; color:var(--accent); text-decoration:none; display:inline-flex; align-items:center; gap:10px; min-width:200px; justify-content:center; }
+.homework{ background:#f3fff6; border:1px solid #d7f5df; border-radius:10px; padding:14px; margin-top:10px; }
+.speaking{ margin-top:18px; padding:16px; border-radius:12px; background:linear-gradient(180deg,#fff,#F7FDF9); border:1px solid var(--border); max-width:640px; }
+.speaking h2{ margin:0 0 10px 0; font-size:1.05rem; color:#0f1724; }
+.talk-table{ width:100%; border-collapse:collapse; overflow:hidden; background:#fff; border:1px solid #DCF0E3; font-size:0.9rem; }
+.talk-table th,.talk-table td{ padding:8px 10px; text-align:left; }
+.talk-table th{ background:#E7F6EC; color:#14532D; font-weight:700; border-bottom:1px solid #C9E9D5; }
+.row-teacher{ background:#E7F6EC; }
+.row-student{ background:#F3F4F6; }
+.talk-label{ font-weight:700; }
+.talk-percent{ font-weight:700; color:#0f1724; }
+.talk-time{ color:var(--muted); }
+footer{ margin-top:20px; color:var(--muted); font-size:0.9rem; text-align:center; }
+.ie-badge{ display:flex; align-items:center; gap:10px; margin-bottom:8px; }
+.ie-flag{ width:34px; height:22px; border-radius:4px; overflow:hidden; display:flex; box-shadow:0 0 0 1px rgba(0,0,0,0.08); flex-shrink:0; }
+.ie-flag span{ flex:1; height:100%; }
+.ie-shamrock{ font-size:1.4rem; line-height:1; }
+.ie-title{ font-weight:800; color:#0f1724; font-size:1.1rem; }
+.expr-tag{ display:inline-block; background:#14532D; color:#fff; font-weight:800; font-size:0.85rem; padding:3px 10px; border-radius:6px; margin-bottom:8px; }
+@media (max-width:720px){ .card{padding:18px;border-radius:14px;} .vocab-grid,.media-row{flex-direction:column;} }
+@media (max-width:480px){
+  .wrap{ padding:20px 12px; }
+  .card{ min-width:0; }
+  header{ flex-wrap:wrap; }
+  .vocab{ min-width:0; }
+}
+@media print{
+  .wrap{ padding:0; }
+  .card{ max-width:none; box-shadow:none; border:0; }
+  .actions,.vocab-say{ display:none; }
+  .vocab,.speaking{ break-inside:avoid; }
+  h2,h3{ break-after:avoid; }
+}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <article class="card">
+      <header>
+        <div>
+          <div style="display:flex;gap:10px;align-items:center;">
+            <span class="badge">PÓS-AULA</span>
+            <h1>Perguntas no passado e uma leitura sobre gêmeos</h1>
+          </div>
+          <div class="meta" style="margin-top:8px;">
+            <strong>Professor:</strong> César &nbsp;•&nbsp;
+            <strong>Aluna:</strong> Rebeca &nbsp;•&nbsp;
+            <strong>Data:</strong> 12/04/2026
+          </div>
+        </div>
+        <div class="actions">
+          <button class="btn" type="button" data-czk-action="print">Imprimir / Salvar PDF</button>
+        </div>
+      </header>
+      <main>
+        <section class="panel">
+          <p style="margin:0;font-weight:600;color:#14532D;"><em>Rebeca, você revisou perguntas e negativas com <span lang="en">to be</span> e <span lang="en">did</span> e usou uma leitura sobre gêmeos para descrever semelhanças e diferenças em inglês.</em></p>
+        </section>
+<section>
+  <h2 style="margin-bottom:8px;">📘 Resumo da Aula</h2>
+  <div class="outline-card">
+    <p style="margin:0 0 8px;">Na conversa inicial, praticamos como falar de folga e de planos para a noite, com <em lang="en">We will drink wine</em>. No desafio do app, você usou <em lang="en">I have experience in healthcare and I work at a hotel</em> para falar da sua experiência e do trabalho atual. Retomamos também como dizer que você gostaria de voltar a trabalhar na área da saúde.</p>
+    <p style="margin:0 0 8px;">A correção do desafio serviu para distinguir <em lang="en">Where were you last night?</em>, sobre onde você estava, de <em lang="en">Where did you go last night?</em>, sobre aonde foi. Na pergunta com <em lang="en">to be</em>, o verbo vem antes do sujeito. Com um verbo como <em lang="en">go</em>, usamos <em lang="en">did + sujeito + verbo na forma base</em>. Na negativa com <em lang="en">to be</em>, acrescentamos <em lang="en">not</em> ao próprio verbo, como em <em lang="en">he isn’t with me</em>.</p>
+    <p style="margin:0 0 8px;">Revisamos comparativos como <em lang="en">taller</em>, <em lang="en">bigger</em>, <em lang="en">funnier</em> e <em lang="en">more athletic</em>. Na leitura, usamos <em lang="en">look alike</em> para falar de aparência, <em lang="en">both</em> para falar dos dois e <em lang="en">neither</em> para falar de nenhum dos dois. Também vimos que <em lang="en">about</em> indica aproximação antes de números e que <em lang="en">nevertheless</em> introduz uma ressalva.</p>
+    <p style="margin:0;">No fim da leitura, vimos duas funções do <em lang="en">do</em>. Em <em lang="en">some fraternal twins actually do look alike</em>, ele dá ênfase à semelhança. No trecho <em lang="en">in the same way that non-twin brothers and sisters do</em>, o <em lang="en">do</em> final retoma <em lang="en">look alike</em>. Na pronúncia, praticamos <em lang="en">develop</em> e os sons de <em lang="en">read</em> e <em lang="en">lead</em>.</p>
+  </div>
+</section>
+<section>
+  <h2 style="margin-bottom:8px;">💬 Frases usadas em aula</h2>
+  <div class="outline-card">
+    <ul>
+      <li><strong lang="en">We will drink wine.</strong> — Vamos beber vinho.</li>
+      <li><strong lang="en">Where were you?</strong> — Onde você estava?</li>
+      <li><strong lang="en">Where did you go?</strong> — Aonde você foi?</li>
+      <li><strong lang="en">What did you like?</strong> — Do que você gostou?</li>
+      <li><strong lang="en">I have experience in healthcare and I work at a hotel.</strong> — Tenho experiência na área da saúde e trabalho em um hotel.</li>
+      <li><strong lang="en">They dress alike.</strong> — Eles se vestem de um jeito parecido.</li>
+      <li><strong lang="en">Their tastes are similar.</strong> — Eles têm gostos parecidos.</li>
+      <li><strong lang="en">Both men have a mustache.</strong> — Os dois homens têm bigode.</li>
+      <li><strong lang="en">Neither woman likes fish.</strong> — Nenhuma das duas mulheres gosta de peixe.</li>
+      <li><strong lang="en">Are twins always alike?</strong> — Gêmeos são sempre parecidos?</li>
+    </ul>
+  </div>
+</section>
+<section>
+  <h2 style="margin-bottom:8px;">⭐ Vocabulário-chave</h2>
+  <div class="vocab-grid">
+    <div class="vocab">
+      <div class="vocab-head">
+        <h3 lang="en">look alike</h3>
+        <button type="button" class="vocab-say" data-czk-say="look alike"
+                aria-label="Ouvir a pronúncia de look alike" aria-pressed="false"
+                title="Ouvir look alike">&#128266;</button>
+      </div>
+      <p><em>se parecer</em><br><small>Descreve semelhança na aparência. <em lang="en">Some fraternal twins do look alike.</em> — Alguns gêmeos fraternos realmente se parecem.</small></p>
+    </div>
+    <div class="vocab green">
+      <div class="vocab-head">
+        <h3 lang="en">neither</h3>
+        <button type="button" class="vocab-say" data-czk-say="neither"
+                aria-label="Ouvir a pronúncia de neither" aria-pressed="false"
+                title="Ouvir neither">&#128266;</button>
+      </div>
+      <p><em>nenhum dos dois / nenhuma das duas</em><br><small>Com substantivo singular, como em <em lang="en">Neither woman likes fish.</em> — Nenhuma das duas mulheres gosta de peixe.</small></p>
+    </div>
+    <div class="vocab yellow">
+      <div class="vocab-head">
+        <h3 lang="en">point out</h3>
+        <button type="button" class="vocab-say" data-czk-say="point out"
+                aria-label="Ouvir a pronúncia de point out" aria-pressed="false"
+                title="Ouvir point out">&#128266;</button>
+      </div>
+      <p><em>apontar / chamar a atenção para</em><br><small>Destaca um fato ou detalhe. <em lang="en">The scientists point out that other factors matter.</em> — Os cientistas ressaltam que outros fatores importam.</small></p>
+    </div>
+  </div>
+</section>
+<section>
+  <h2 style="margin-bottom:8px;">📚 Vocabulário completo da aula</h2>
+  <div class="outline-card">
+    <h3 style="margin-top:0;">Planos e trabalho</h3>
+    <ul>
+      <li><strong lang="en">day off</strong> — dia de folga</li>
+      <li><strong lang="en">pajama party</strong> — festa do pijama</li>
+      <li><strong lang="en">sunscreen / sunblock</strong> — protetor solar</li>
+      <li><strong lang="en">the edge of the bed</strong> — a beirada da cama</li>
+      <li><strong lang="en">healthcare</strong> — área da saúde</li>
+      <li><strong lang="en">go back to working in healthcare</strong> — voltar a trabalhar na área da saúde</li>
+    </ul>
+    <h3>Semelhanças e diferenças</h3>
+    <ul>
+      <li><strong lang="en">dress alike</strong> — vestir-se de modo parecido</li>
+      <li><strong lang="en">similar tastes</strong> — gostos parecidos</li>
+      <li><strong lang="en">both</strong> — os dois / as duas</li>
+      <li><strong lang="en">neither</strong> — nenhum dos dois / nenhuma das duas</li>
+      <li><strong lang="en">either</strong> — qualquer um dos dois, quando há duas opções</li>
+      <li><strong lang="en">taller / bigger / funnier</strong> — mais alto / maior / mais engraçado</li>
+      <li><strong lang="en">more athletic / less hardworking</strong> — mais atlético / menos trabalhador ou dedicado</li>
+      <li><strong lang="en">man → men / woman → women</strong> — homem → homens / mulher → mulheres</li>
+      <li><strong lang="en">mustache</strong> — bigode</li>
+    </ul>
+    <h3>Leitura sobre gêmeos</h3>
+    <ul>
+      <li><strong lang="en">twins / siblings</strong> — gêmeos / irmãos ou irmãs</li>
+      <li><strong lang="en">identical twins / fraternal twins</strong> — gêmeos idênticos / gêmeos fraternos</li>
+      <li><strong lang="en">develop from</strong> — desenvolver-se a partir de</li>
+      <li><strong lang="en">around the world</strong> — ao redor do mundo</li>
+      <li><strong lang="en">out of / only about</strong> — em um total de / só cerca de</li>
+      <li><strong lang="en">usually / nevertheless</strong> — geralmente / mesmo assim ou no entanto</li>
+      <li><strong lang="en">in the same way</strong> — da mesma forma</li>
+      <li><strong lang="en">more likely to</strong> — com maior probabilidade de</li>
+      <li><strong lang="en">point out / other factors</strong> — ressaltar / outros fatores</li>
+      <li><strong lang="en">those of our siblings</strong> — as dos nossos irmãos ou das nossas irmãs, retomando <em lang="en">personalities</em></li>
+    </ul>
+    <h3>Verbos da conversa</h3>
+    <ul>
+      <li><strong lang="en">argue / discuss</strong> — discutir em tom de desacordo / conversar sobre ou debater um assunto</li>
+      <li><strong lang="en">wake up → woke up</strong> — acordar → acordou</li>
+      <li><strong lang="en">be awake / be asleep</strong> — estar acordado / estar dormindo</li>
+      <li><strong lang="en">sleep → slept</strong> — dormir → dormiu</li>
+    </ul>
+  </div>
+</section>
+<section>
+  <h2 style="margin-bottom:8px;">🚨 Correções importantes</h2>
+  <div class="outline-card">
+    <p style="margin:0 0 14px;">As primeiras linhas de cada item mostram a tentativa ou a forma que ajuda a visualizar o erro.</p>
+    <p style="margin:0 0 6px;"><strong>1. Palavras parecidas</strong></p>
+    <p style="margin:0 0 4px;color:#c53030;">❌ <span lang="en">some things (para dizer “a mesma coisa”)</span></p>
+    <p style="margin:0 0 4px;color:#276749;">✅ <strong><span lang="en">the same thing</span></strong></p>
+    <p style="margin:0;">Use <em lang="en">some things</em> para “algumas coisas” e <em lang="en">the same thing</em> para “a mesma coisa”.</p>
+    <p style="margin:14px 0 6px;"><strong>2. Negação com <em lang="en">to be</em></strong></p>
+    <p style="margin:0 0 4px;color:#c53030;">❌ <span lang="en">when he don’t … with me</span></p>
+    <p style="margin:0 0 4px;color:#276749;">✅ <strong><span lang="en">when he isn’t with me</span></strong></p>
+    <p style="margin:0;">Em <em lang="en">He’s a little sad when he isn’t with me</em>, o próprio <em lang="en">is</em> recebe <em lang="en">not</em>. <em lang="en">Isn’t</em> é a contração de <em lang="en">is not</em>.</p>
+    <p style="margin:14px 0 6px;"><strong>3. Perguntas no passado</strong></p>
+    <p style="margin:0 0 4px;color:#c53030;">❌ <span lang="en">Where did you last night?</span></p>
+    <p style="margin:0 0 4px;color:#276749;">✅ <strong><span lang="en">Where were you last night?</span></strong></p>
+    <p style="margin:0;">Para perguntar onde alguém estava, use <em lang="en">were</em> antes de <em lang="en">you</em>. Para perguntar aonde a pessoa foi, use <em lang="en">Where did you go last night?</em> Depois de <em lang="en">did</em>, vem <em lang="en">go</em>, a forma base.</p>
+    <p style="margin:14px 0 6px;"><strong>4. Estrutura de <em lang="en">would like</em></strong></p>
+    <p style="margin:0 0 4px;color:#c53030;">❌ <span lang="en">I’d like work in the healthcare area.</span></p>
+    <p style="margin:0 0 4px;color:#276749;">✅ <strong><span lang="en">I’d like to go back to working in healthcare.</span></strong></p>
+    <p style="margin:0;">Use <em lang="en">would like + to + verbo</em>. Na expressão <em lang="en">go back to working</em>, o segundo <em lang="en">to</em> é preposição e vem seguido de <em lang="en">working</em>. <em lang="en">Healthcare</em> já indica a área da saúde.</p>
+    <p style="margin:14px 0 6px;"><strong>5. Concordância com <em lang="en">neither</em></strong></p>
+    <p style="margin:0 0 4px;color:#c53030;">❌ <span lang="en">Neither woman like fish.</span></p>
+    <p style="margin:0 0 4px;color:#276749;">✅ <strong><span lang="en">Neither woman likes fish.</span></strong></p>
+    <p style="margin:0;">Na estrutura praticada, <em lang="en">neither + substantivo singular</em> leva o verbo no singular. Com <em lang="en">both</em>, use o plural, como em <em lang="en">Both women like fish</em>.</p>
+    <p style="margin:14px 0 6px;"><strong>6. <em lang="en">About</em> antes de números</strong></p>
+    <p style="margin:0 0 4px;color:#c53030;">❌ only about three → “somente sobre três”</p>
+    <p style="margin:0 0 4px;color:#276749;">✅ <strong>only about three → “só cerca de três”</strong></p>
+    <p style="margin:0;"><em lang="en">Only</em> indica uma quantidade pequena no contexto. <em lang="en">About</em>, diante de um número, indica aproximação.</p>
+    <p style="margin:14px 0 6px;"><strong>7. Leitura em voz alta</strong></p>
+    <p style="margin:0 0 4px;color:#c53030;">❌ <span lang="en">read /red/ na instrução “Read about …”</span></p>
+    <p style="margin:0 0 4px;color:#276749;">✅ <strong><span lang="en">read /riːd/ na instrução “Read about …”</span></strong></p>
+    <p style="margin:0;">Na ordem para ler, <em lang="en">read</em> rima com <em lang="en">lead</em> no sentido de “liderar”. No passado, <em lang="en">read</em> /red/ rima com <em lang="en">lead</em> /led/ no sentido de “chumbo”. Em <em lang="en">develop</em>, a sílaba forte é <strong>VEL</strong>.</p>
+  </div>
+</section>
+<section aria-labelledby="irlanda-title">
+  <h2 class="ie-badge" id="irlanda-title">
+    <span class="ie-flag" aria-label="Bandeira da Irlanda" role="img"><span style="background:#169b62;"></span><span style="background:#ffffff;"></span><span style="background:#ff883e;"></span></span>
+    <span class="ie-shamrock" aria-hidden="true">☘️</span>
+    <span class="ie-title">Como se diz na Irlanda</span>
+  </h2>
+  <div class="outline-card">
+    <div style="border-radius:10px;border:2px solid #c9f3dc;background:#f5fff6;padding:14px;margin-bottom:12px;">
+      <span class="expr-tag" lang="en" style="background:#14532D;">sound</span>
+      <p style="margin:0 0 4px;color:var(--muted);font-size:0.85rem;">Na aula</p>
+      <p style="margin:0 0 10px;">Fechou!</p>
+      <p style="margin:0 0 4px;color:var(--muted);font-size:0.85rem;">Na Irlanda</p>
+      <p style="margin:0 0 10px;"><strong style="color:#14532D;" lang="en">Sound!</strong> — Fechou!</p>
+      <p style="margin:0 0 10px;">Rebeca usou “Fechou!” ao combinar a revisão no app. Em conversas informais na Irlanda, <em lang="en">Sound!</em> pode confirmar um combinado, com o sentido de “beleza” ou “fechado”.</p>
+      <p style="margin:0 0 3px;color:var(--muted);font-size:0.85rem;">Outro exemplo</p>
+      <p style="margin:0;"><span lang="en">Sound, I’ll see you at six.</span> — Fechou, te vejo às seis.</p>
+    </div>
+    <div style="border-radius:10px;border:2px solid #fde68a;background:#fffdf0;padding:14px;">
+      <span class="expr-tag" lang="en" style="background:#92400e;">a wee bit</span>
+      <p style="margin:0 0 4px;color:var(--muted);font-size:0.85rem;">Na aula</p>
+      <p style="margin:0 0 10px;"><span lang="en">A little sad.</span></p>
+      <p style="margin:0 0 4px;color:var(--muted);font-size:0.85rem;">Na Irlanda</p>
+      <p style="margin:0 0 10px;"><strong style="color:#14532D;" lang="en">A wee bit sad.</strong> — Um pouquinho triste.</p>
+      <p style="margin:0 0 10px;"><em lang="en">A wee bit</em> quer dizer “um pouquinho”. É informal e especialmente comum na Irlanda do Norte. A expressão funciona com adjetivos como <em lang="en">sad</em>, <em lang="en">tired</em> e <em lang="en">cold</em>.</p>
+      <p style="margin:0 0 3px;color:var(--muted);font-size:0.85rem;">Outro exemplo</p>
+      <p style="margin:0;"><span lang="en">I’m a wee bit tired after work.</span> — Estou um pouquinho cansada depois do trabalho.</p>
+    </div>
+    <p style="margin:12px 0 0;font-size:0.85rem;"><a href="https://images.ireland.com/media/Project/Website/BrochuresPDFFiles/English/ee7cc96a8ca94ee6a2c6d6b2c38f4b4e.pdf#page=2" target="_blank" rel="noopener noreferrer">Guia de expressões da Tourism Ireland</a></p>
+  </div>
+</section>
+<section>
+  <h2 style="margin-bottom:8px;">Gravação da aula</h2>
+  <div class="media-row">
+    <a class="media-btn"
+       href="https://youtu.be/7U2ZZFRDbbs"
+       target="_blank"
+       rel="noopener noreferrer"
+       role="button"
+       style="background:linear-gradient(180deg,var(--accent-dark),var(--accent));color:#fff;border:none;width:100%;flex:1 1 100%;min-width:0;box-sizing:border-box;padding:14px 16px;">🎥 Assistir gravação</a>
+  </div>
+</section>
+<section class="speaking">
+  <h2>🗣️ Tempo de Fala</h2>
+  <table class="talk-table">
+    <thead>
+      <tr><th scope="col">Participante</th><th scope="col">Proporção</th><th scope="col">Tempo estimado</th></tr>
+    </thead>
+    <tbody>
+      <tr class="row-teacher"><td class="talk-label">César</td><td class="talk-percent">61%</td><td class="talk-time">~31 min</td></tr>
+      <tr class="row-student"><td class="talk-label">Rebeca</td><td class="talk-percent">39%</td><td class="talk-time">~19 min</td></tr>
+    </tbody>
+  </table>
+  <p style="margin:8px 0 0;color:var(--muted);font-size:0.88rem;">Estimativa baseada nos trechos de fala identificados nas legendas.</p>
+</section>
+<section>
+  <h2 style="margin-bottom:8px;">📝 Homework</h2>
+  <div class="homework">
+    <ul style="margin:0;padding-left:18px;">
+      <li>Priorize as atividades de entrevista que já estão no app. Separe 5 a 10 minutos por dia e tente concluí-las até a aula de terça.</li>
+      <li>Retome a primeira página do seu livro em inglês. Leia um trecho curto em voz alta, marque as palavras que travarem a leitura e releia o trecho. Na próxima aula, vocês vão continuar a leitura guiada.</li>
+      <li>Leia este pós-aula de 2 a 3 vezes durante a semana e pratique em voz alta <em lang="en">Where were you last night?</em> e <em lang="en">Where did you go last night?</em></li>
+    </ul>
+  </div>
+</section>
+      </main>
+      <footer>
+        <p>© 2025 CZK English • <a href="mailto:czkenglish@gmail.com">czkenglish@gmail.com</a></p>
+      </footer>
+    </article>
+  </div>
+  <script>
+  (function(){
+    var host = window.parent === window ? null : window.parent;
+    var active = null, pendingId = 0, acked = false, fallbackTimer = null, audioEl = null;
+
+    function mark(btn, on){
+      if(!btn) return;
+      btn.setAttribute('data-czk-speaking', on ? 'true' : 'false');
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    }
+    function clearActive(){ mark(active, false); active = null; }
+
+    function warn(msg){
+      var box = document.getElementById('czk-audio-msg');
+      if(!box){
+        box = document.createElement('div');
+        box.id = 'czk-audio-msg';
+        box.setAttribute('role', 'status');
+        box.style.cssText = 'position:fixed;left:50%;bottom:16px;transform:translateX(-50%);max-width:92vw;'
+          + 'background:#FBF7F1;color:#5C4530;border:1px solid #E3D5C3;border-radius:10px;padding:10px 14px;'
+          + 'font:600 0.85rem Inter,"Segoe UI",Roboto,Arial,sans-serif;box-shadow:0 6px 18px rgba(0,0,0,.12);z-index:99;';
+        document.body.appendChild(box);
+      }
+      box.textContent = msg;
+      box.style.display = 'block';
+      clearTimeout(warn._t);
+      warn._t = setTimeout(function(){ box.style.display = 'none'; }, 4000);
+    }
+
+    function stopAll(){
+      if(fallbackTimer){ clearTimeout(fallbackTimer); fallbackTimer = null; }
+      if(audioEl){ try{ audioEl.pause(); }catch(e){} audioEl = null; }
+      try{ if(window.speechSynthesis) window.speechSynthesis.cancel(); }catch(e){}
+      if(host){ try{ host.postMessage({ source:'czk-posaula', type:'stop' }, '*'); }catch(e){} }
+      clearActive();
+    }
+
+    function localSpeak(text, btn){
+      var synth = window.speechSynthesis;
+      if(!synth || typeof window.SpeechSynthesisUtterance !== 'function'){
+        warn('Este aparelho ainda não tem voz em inglês.');
+        clearActive();
+        return;
+      }
+      synth.cancel();
+      var u = new SpeechSynthesisUtterance(text);
+      var isPhrase = text.trim().split(/\s+/).length > 1;
+      u.lang = 'en-US'; u.rate = isPhrase ? 0.95 : 0.88; u.pitch = 1;
+      function score(v){
+        var n = /^en[-_]US/i.test(v.lang) ? 100 : 0;
+        if(/natural|neural|premium|enhanced/i.test(v.name)) n += 80;
+        if(/samantha|ava/i.test(v.name)) n += 65;
+        if(/google.*(us|english)|aria/i.test(v.name)) n += 55;
+        if(/zira/i.test(v.name)) n += 35;
+        if(v.localService) n += 5;
+        return n;
+      }
+      var en = synth.getVoices().filter(function(v){ return /^en[-_]/i.test(v.lang); });
+      var pick = en.sort(function(a,b){ return score(b) - score(a); })[0];
+      if(pick) u.voice = pick;
+      u.onstart = function(){ mark(btn, true); };
+      u.onend = function(){ if(active === btn) clearActive(); };
+      u.onerror = function(ev){
+        if(ev.error !== 'canceled' && ev.error !== 'interrupted') warn('Não consegui reproduzir o áudio agora.');
+        if(active === btn) clearActive();
+      };
+      synth.speak(u);
+    }
+
+    function requestSpeech(text, btn){
+      if(!host){ localSpeak(text, btn); return; }
+      acked = false;
+      var id = ++pendingId;
+      try{ host.postMessage({ source:'czk-posaula', type:'speak', id:id, text:text }, '*'); }
+      catch(e){ localSpeak(text, btn); return; }
+      fallbackTimer = setTimeout(function(){
+        if(!acked && active === btn) localSpeak(text, btn);
+      }, 700);
+    }
+
+    function play(btn){
+      var text = (btn.getAttribute('data-czk-say') || '').trim();
+      if(!text) return;
+      var wasActive = (active === btn);
+      stopAll();
+      if(wasActive) return;
+      active = btn; mark(btn, true);
+      // data-czk-audio já aceita um MP3 pronto (voz clonada do professor).
+      var url = btn.getAttribute('data-czk-audio');
+      if(url && /^https:\/\//i.test(url)){
+        audioEl = new Audio(url);
+        audioEl.onended = function(){ if(active === btn) clearActive(); };
+        audioEl.onerror = function(){ if(active === btn) requestSpeech(text, btn); };
+        var p = audioEl.play();
+        if(p && p.catch) p.catch(function(){ if(active === btn) requestSpeech(text, btn); });
+        return;
+      }
+      requestSpeech(text, btn);
+    }
+
+    window.addEventListener('message', function(ev){
+      var d = ev.data;
+      if(!d || d.source !== 'czk-app' || d.id !== pendingId) return;
+      if(d.type === 'speak-ack'){ acked = true; if(fallbackTimer){ clearTimeout(fallbackTimer); fallbackTimer = null; } return; }
+      if(d.type === 'speak-start'){ mark(active, true); return; }
+      if(d.type === 'speak-end'){ clearActive(); return; }
+      if(d.type === 'speak-error'){ warn('Este aparelho ainda não tem voz em inglês.'); clearActive(); }
+    });
+
+    document.addEventListener('click', function(ev){
+      var t = ev.target;
+      if(!t || !t.closest) return;
+      var btn = t.closest('[data-czk-say]');
+      if(btn){ ev.preventDefault(); play(btn); return; }
+      var pr = t.closest('[data-czk-action="print"]');
+      if(pr){ ev.preventDefault(); try{ window.print(); }catch(e){} }
+    });
+  })();
+  </script>
+</body>
+</html>

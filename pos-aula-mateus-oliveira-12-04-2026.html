@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Resumo Pós-Aula — Mateus Oliveira — CZK English</title>
+  <style>
+:root{
+  --page-bg: #f4f7fa;
+  --card-bg: #fff;
+  --accent: #16A34A;
+  --accent-dark: #15803D;
+  --green: #36b37e;
+  --muted: #6b7280;
+  --border: #DCF0E3;
+  --card-width: 720px;
+}
+html,body{ height:100%; margin:0; padding:0; background:var(--page-bg); font-family:Inter,"Segoe UI",Roboto,Arial,sans-serif; }
+.wrap{ min-height:100%; display:flex; align-items:flex-start; justify-content:center; padding:48px 20px; }
+.card{ width:100%; max-width:var(--card-width); background:var(--card-bg); border-radius:18px; padding:28px; box-shadow:0 6px 22px rgba(33,47,60,0.06); border:1px solid rgba(15,33,64,0.03); }
+header{ display:flex; justify-content:space-between; align-items:flex-start; gap:12px; margin-bottom:8px; }
+.badge{ background:linear-gradient(180deg,#fff,#F0FDF4); border:1px solid var(--border); padding:8px 12px; border-radius:999px; color:var(--accent); font-weight:700; font-size:0.85rem; }
+h1{ margin:0; font-size:1.3rem; color:#0f1724; }
+.meta{ color:var(--muted); font-size:0.92rem; margin-top:6px; }
+.actions{ display:flex; gap:10px; }
+.btn{ display:inline-flex; align-items:center; gap:8px; padding:10px 14px; border-radius:10px; border:none; background:var(--accent); color:#fff; text-decoration:none; font-weight:600; cursor:pointer; box-shadow:0 6px 14px rgba(22,163,74,0.12); }
+main{ margin-top:18px; }
+section{ margin-top:18px; }
+.panel{ background:#F7FDF9; border-radius:12px; padding:16px; border:1px solid var(--border); }
+.outline-card{ border-radius:10px; border:1px solid var(--border); padding:16px; background:#fff; }
+.vocab-grid{ display:flex; gap:14px; flex-wrap:wrap; margin-top:10px; }
+.vocab{ flex:1; min-width:220px; border-radius:10px; padding:14px; border:2px solid #C9E9D5; background:#fff; }
+.vocab.green{ border-color:#c9f3dc; background:#f5fff6; }
+.vocab.yellow{ border-color:#fde68a; background:#fffdf0; }
+.vocab h3{ margin:0; font-size:1rem; color:#14532D; min-width:0; overflow-wrap:anywhere; }
+.vocab p{ margin:8px 0 0 0; color:var(--muted); font-size:0.95rem; }
+.vocab-head{ display:flex; align-items:center; justify-content:space-between; gap:10px; }
+.vocab-say{ flex:0 0 auto; width:40px; height:40px; padding:0; border-radius:50%; cursor:pointer;
+  border:1px solid #C9E9D5; background:#F0FDF4; color:#15803D; font-size:1rem; line-height:1;
+  display:inline-flex; align-items:center; justify-content:center; font-family:inherit; }
+.vocab-say:hover{ background:#DCFCE7; }
+.vocab-say[data-czk-speaking="true"]{ background:var(--accent); border-color:var(--accent-dark); color:#fff;
+  animation:czk-pulse 0.9s ease-in-out infinite; }
+@keyframes czk-pulse{ 0%,100%{ transform:scale(1); } 50%{ transform:scale(1.08); } }
+@media (prefers-reduced-motion:reduce){ .vocab-say[data-czk-speaking="true"]{ animation:none; } }
+.media-row{ display:flex; gap:14px; margin-top:12px; flex-wrap:wrap; }
+.media-btn{ background:#fff; border:1px solid var(--border); padding:12px 16px; border-radius:10px; font-weight:700; color:var(--accent); text-decoration:none; display:inline-flex; align-items:center; gap:10px; min-width:200px; justify-content:center; }
+.homework{ background:#f3fff6; border:1px solid #d7f5df; border-radius:10px; padding:14px; margin-top:10px; }
+.speaking{ margin-top:18px; padding:16px; border-radius:12px; background:linear-gradient(180deg,#fff,#F7FDF9); border:1px solid var(--border); max-width:640px; }
+.speaking h2{ margin:0 0 10px 0; font-size:1.05rem; color:#0f1724; }
+.talk-table{ width:100%; border-collapse:collapse; overflow:hidden; background:#fff; border:1px solid #DCF0E3; font-size:0.9rem; }
+.talk-table th,.talk-table td{ padding:8px 10px; text-align:left; }
+.talk-table th{ background:#E7F6EC; color:#14532D; font-weight:700; border-bottom:1px solid #C9E9D5; }
+.row-teacher{ background:#E7F6EC; }
+.row-student{ background:#F3F4F6; }
+.talk-label{ font-weight:700; }
+.talk-percent{ font-weight:700; color:#0f1724; }
+.talk-time{ color:var(--muted); }
+footer{ margin-top:20px; color:var(--muted); font-size:0.9rem; text-align:center; }
+.ie-badge{ display:flex; align-items:center; gap:10px; margin-bottom:8px; }
+.ie-flag{ width:34px; height:22px; border-radius:4px; overflow:hidden; display:flex; box-shadow:0 0 0 1px rgba(0,0,0,0.08); flex-shrink:0; }
+.ie-flag span{ flex:1; height:100%; }
+.ie-shamrock{ font-size:1.4rem; line-height:1; }
+.ie-title{ font-weight:800; color:#0f1724; font-size:1.1rem; }
+.expr-tag{ display:inline-block; background:#14532D; color:#fff; font-weight:800; font-size:0.85rem; padding:3px 10px; border-radius:6px; margin-bottom:8px; }
+@media (max-width:720px){ .card{padding:18px;border-radius:14px;} .vocab-grid,.media-row{flex-direction:column;} }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <article class="card" role="main">
+
+      <header>
+        <div>
+          <div style="display:flex;gap:10px;align-items:center;">
+            <span class="badge">PÓS-AULA</span>
+            <h1>Inglês para falar de saúde e revisar wish</h1>
+          </div>
+          <div class="meta" style="margin-top:8px;">
+            <strong>Professor:</strong> César &nbsp;•&nbsp;
+            <strong>Aluno:</strong> Mateus Oliveira &nbsp;•&nbsp;
+            <strong>Data:</strong> 12/04/2026
+          </div>
+        </div>
+        <div class="actions">
+          <a class="btn" href="#" data-czk-action="print" role="button">Imprimir / Salvar PDF</a>
+        </div>
+      </header>
+
+      <main>
+
+        <section class="panel">
+          <p style="margin:0;font-weight:600;color:#14532D;"><em>Mateus, nesta aula você revisou como falar de desejos e arrependimentos e praticou o inglês usado para descrever sintomas. A leitura trouxe quatro maneiras de falar sobre abordagens de cuidado, e o vídeo final colocou esse vocabulário em situações de conversa.</em></p>
+        </section>
+
+        <section>
+          <h2 style="margin-bottom:8px;">Resumo da Aula</h2>
+          <div class="outline-card">
+            <p style="margin:0 0 8px;">A aula começou com uma conversa sobre trabalho, planos e o curso em Itu. Você usou <strong lang="en">it’s worth it</strong> para dizer que o esforço vale a pena. Em seguida, o quiz de 15 questões retomou perguntas indiretas, <strong lang="en">wish</strong>, <strong lang="en">past perfect</strong> e padrões como <strong lang="en">enjoy playing</strong>, <strong lang="en">want to practice</strong> e <strong lang="en">look forward to seeing</strong>. No jogo de estimativas, você praticou números grandes, distâncias e medidas ao discutir trânsito, um veículo em Marte e quantas bolas caberiam em um contêiner.</p>
+            <p style="margin:0 0 8px;">Na leitura, você associou quatro expressões a suas definições. <strong lang="en">Conventional approach</strong> se refere à abordagem médica convencional. Uma <strong lang="en">alternative approach</strong> é usada no lugar do tratamento convencional. Uma <strong lang="en">complementary approach</strong> é usada junto ao tratamento convencional. Na <strong lang="en">integrative approach</strong>, diferentes formas de cuidado são coordenadas para atender às necessidades da pessoa. Usamos o exemplo de uma aula que combina vídeo, vocabulário e conversa para ilustrar a ideia de integração. O texto também trouxe <strong lang="en">however</strong> para marcar contraste.</p>
+            <p style="margin:0;">Nos exercícios de saúde, você retomou palavras como <strong lang="en">filling</strong>, <strong lang="en">blood test</strong>, <strong lang="en">bruise</strong> e <strong lang="en">rash</strong>. A revisão de <strong lang="en">hope</strong> e <strong lang="en">wish</strong> mostrou como expressar esperança, um desejo sobre o presente e arrependimento sobre o passado. No vídeo, você identificou sintomas e recuperou expressões como <strong lang="en">lower back pain</strong>, <strong lang="en">stomachache</strong> e <strong lang="en">something that’s going around</strong>. No fim, revisamos <strong lang="en">ointment</strong> e o verbo <strong lang="en">last</strong>, cujo passado é <strong lang="en">lasted</strong>.</p>
+          </div>
+        </section>
+
+        <section>
+          <h2 style="margin-bottom:8px;">Frases usadas em aula</h2>
+          <div class="outline-card">
+            <ul>
+              <li><strong lang="en">It’s worth it.</strong> → Vale a pena.</li>
+              <li><strong lang="en">Do you know where he works?</strong> → Você sabe onde ele trabalha?</li>
+              <li><strong lang="en">I wish I could go.</strong> → Queria poder ir.</li>
+              <li><strong lang="en">I wish my neighbors would stop making noise.</strong> → Queria que meus vizinhos parassem de fazer barulho.</li>
+              <li><strong lang="en">My eyes have been itchy.</strong> → Meus olhos têm coçado.</li>
+              <li><strong lang="en">I wish I had been more careful.</strong> → Queria ter tomado mais cuidado.</li>
+              <li><strong lang="en">I wish I didn’t have to go.</strong> → Queria não ter que ir.</li>
+              <li><strong lang="en">I didn’t sleep a wink.</strong> → Não preguei o olho.</li>
+              <li><strong lang="en">I think I’ve come down with something.</strong> → Acho que peguei alguma coisa.</li>
+              <li><strong lang="en">It’s probably just something that’s going around.</strong> → Provavelmente é só alguma coisa que está circulando.</li>
+              <li><strong lang="en">If it lasts another day or two…</strong> → Se durar mais um ou dois dias…</li>
+              <li><strong lang="en">Is there any ointment or something I can use to stop the itching?</strong> → Tem alguma pomada ou algo que eu possa usar para aliviar a coceira?</li>
+            </ul>
+          </div>
+        </section>
+
+        <section>
+          <h2 style="margin-bottom:8px;">Vocabulário-chave</h2>
+          <div class="vocab-grid">
+            <div class="vocab">
+              <div class="vocab-head">
+                <h3 lang="en">approach</h3>
+                <button type="button" class="vocab-say" data-czk-say="approach"
+                        aria-label="Ouvir a pronúncia de approach" aria-pressed="false"
+                        title="Ouvir approach">&#128266;</button>
+              </div>
+              <p><em>abordagem</em><br><small>A forma de lidar com uma situação.<br><em lang="en">This clinic takes an integrative approach to healthcare.</em></small></p>
+            </div>
+            <div class="vocab green">
+              <div class="vocab-head">
+                <h3 lang="en">come down with</h3>
+                <button type="button" class="vocab-say" data-czk-say="come down with"
+                        aria-label="Ouvir a pronúncia de come down with" aria-pressed="false"
+                        title="Ouvir come down with">&#128266;</button>
+              </div>
+              <p><em>pegar uma doença, começar a adoecer</em><br><small>Expressão usada quando surgem os primeiros sintomas.<br><em lang="en">I think I’m coming down with a cold.</em></small></p>
+            </div>
+            <div class="vocab yellow">
+              <div class="vocab-head">
+                <h3 lang="en">last</h3>
+                <button type="button" class="vocab-say" data-czk-say="last"
+                        aria-label="Ouvir a pronúncia de last" aria-pressed="false"
+                        title="Ouvir last">&#128266;</button>
+              </div>
+              <p><em>durar</em><br><small>Verbo regular que indica por quanto tempo algo continua.<br><em lang="en">The headache lasted two days.</em></small></p>
+            </div>
+          </div>
+        </section>
+
+        <section>
+          <h2 style="margin-bottom:8px;">Vocabulário completo da aula</h2>
+          <div class="outline-card">
+            <h3 style="margin-top:0;">Sintomas e lesões</h3>
+            <ul>
+              <li><strong lang="en">get sick / catch a cold</strong> — ficar doente / pegar um resfriado</li>
+              <li><strong lang="en">a headache / a fever / a sore throat / a bad cough</strong> — dor de cabeça / febre / dor de garganta / tosse forte</li>
+              <li><strong lang="en">run a fever / sneeze</strong> — estar com febre / espirrar</li>
+              <li><strong lang="en">lower back pain / knee pain / stomachache</strong> — dor lombar / dor no joelho / dor de barriga</li>
+              <li><strong lang="en">feel dizzy / feel nauseous / throw up</strong> — sentir tontura / sentir enjoo / vomitar</li>
+              <li><strong lang="en">itchy / itching / a rash</strong> — com coceira / coceira / irritação ou erupção na pele</li>
+              <li><strong lang="en">a bruise / a swollen wrist / twist your ankle</strong> — um hematoma / um pulso inchado / torcer o tornozelo</li>
+              <li><strong lang="en">go away / go around</strong> — passar, desaparecer / circular, como uma virose</li>
+            </ul>
+            <h3>Exames, medicamentos e tratamentos</h3>
+            <ul>
+              <li><strong lang="en">a medical checkup / a blood test / an X-ray</strong> — um exame de rotina / um exame de sangue / uma radiografia</li>
+              <li><strong lang="en">a cavity / a filling</strong> — uma cárie / uma obturação</li>
+              <li><strong lang="en">an over-the-counter painkiller / an ointment</strong> — um analgésico vendido sem receita / uma pomada</li>
+              <li><strong lang="en">pain relief / side effects</strong> — alívio da dor / efeitos colaterais</li>
+              <li><strong lang="en">acupuncture / a needle / guided meditation</strong> — acupuntura / uma agulha / meditação guiada</li>
+              <li><strong lang="en">herbs / remedies / supplements</strong> — ervas / remédios ou recursos terapêuticos / suplementos</li>
+              <li><strong lang="en">keep someone informed / stop working</strong> — manter alguém informado / parar de funcionar ou de fazer efeito</li>
+            </ul>
+            <h3>Leitura e conversa</h3>
+            <ul>
+              <li><strong lang="en">healthcare / treatment / disease</strong> — cuidados de saúde / tratamento / doença</li>
+              <li><strong lang="en">conventional / alternative / complementary / integrative</strong> — convencional / alternativo / complementar / integrativo</li>
+              <li><strong lang="en">claim / survey</strong> — afirmar ou alegar / pesquisa ou levantamento</li>
+              <li><strong lang="en">however / therefore</strong> — porém, entretanto / portanto</li>
+              <li><strong lang="en">worth it / can’t complain</strong> — valer a pena / não posso reclamar</li>
+              <li><strong lang="en">sleep schedule / not sleep a wink</strong> — horários de sono / não pregar o olho</li>
+              <li><strong lang="en">by the end of / how far / fit in</strong> — até o fim de / qual a distância / caber em</li>
+            </ul>
+          </div>
+        </section>
+
+        <section>
+          <h2 style="margin-bottom:8px;">Correções importantes</h2>
+          <div class="outline-card">
+            <p style="margin:0 0 4px;"><strong>1. Obrigação indesejada no presente</strong></p>
+            <p style="margin:0 0 4px;color:#c53030;">❌ <em lang="en">I wish I don’t had to go.</em></p>
+            <p style="margin:0 0 12px;color:#276749;">✅ <strong lang="en">I wish I didn’t have to go.</strong> Use <strong lang="en">wish + simple past</strong> para imaginar uma situação diferente agora. Depois de <strong lang="en">didn’t</strong>, use <strong lang="en">have</strong> na forma base.</p>
+            <p style="margin:0 0 4px;"><strong>2. Arrependimento sobre a pizza</strong></p>
+            <p style="margin:0 0 4px;color:#c53030;">❌ <em lang="en">I bet you wish you didn’t eat the whole pizza.</em></p>
+            <p style="margin:0 0 12px;color:#276749;">✅ <strong lang="en">I bet you wish you hadn’t eaten the whole pizza.</strong> Para lamentar algo que já aconteceu, use <strong lang="en">wish + past perfect</strong>. O particípio é <strong lang="en">eaten</strong>. A sequência é <em lang="en">eat → ate → eaten</em>.</p>
+            <p style="margin:0 0 4px;"><strong>3. Sintoma no presente</strong></p>
+            <p style="margin:0 0 4px;color:#c53030;">❌ <em lang="en">I wish I wouldn’t be so sore.</em></p>
+            <p style="margin:0 0 12px;color:#276749;">✅ <strong lang="en">I wish my throat weren’t so sore.</strong> Para um estado atual, use <strong lang="en">wish + simple past</strong>. <em lang="en">I wish I could stop sneezing</em> expressa a vontade de conseguir parar. <em lang="en">I wish this would go away</em> expressa a vontade de que o sintoma passe.</p>
+            <p style="margin:0 0 4px;"><strong>4. Esperança de melhora</strong></p>
+            <p style="margin:0 0 4px;color:#c53030;">❌ <em lang="en">I hope he feel better soon.</em></p>
+            <p style="margin:0 0 12px;color:#276749;">✅ <strong lang="en">I hope he feels better soon.</strong> Use <strong lang="en">hope</strong> para desejar uma melhora possível. No presente simples, <strong lang="en">he</strong> pede <strong lang="en">feels</strong>. <em lang="en">I hope he’ll feel better soon</em> também funciona.</p>
+            <p style="margin:0 0 4px;"><strong>5. Verbo depois de look forward to</strong></p>
+            <p style="margin:0 0 4px;color:#c53030;">❌ <em lang="en">I’m looking forward to see you.</em></p>
+            <p style="margin:0 0 12px;color:#276749;">✅ <strong lang="en">I’m looking forward to seeing you.</strong> Na expressão <strong lang="en">look forward to</strong>, <em lang="en">to</em> é uma preposição. Se vier um verbo depois dela, use <strong lang="en">-ing</strong>. Em <em lang="en">I want to practice</em>, <em lang="en">to</em> introduz o infinitivo.</p>
+            <p style="margin:0 0 4px;"><strong>6. Condição com it</strong></p>
+            <p style="margin:0 0 4px;color:#c53030;">❌ <em lang="en">If it don’t work…</em></p>
+            <p style="margin:0 0 12px;color:#276749;">✅ <strong lang="en">If it doesn’t work…</strong> Use <strong lang="en">doesn’t</strong> com <strong lang="en">it</strong> e mantenha <strong lang="en">work</strong> na forma base. O mesmo padrão de terceira pessoa aparece em <em lang="en">if it lasts another day or two</em>.</p>
+            <p style="margin:0 0 4px;"><strong>7. Pomada e existência</strong></p>
+            <p style="margin:0 0 4px;color:#c53030;">❌ <em lang="en">He wants to know if it has a little…</em></p>
+            <p style="margin:0 0 0px;color:#276749;">✅ <strong lang="en">He wants to know if there’s any ointment.</strong> Para perguntar se há pomada, use o substantivo <strong lang="en">ointment</strong> com <strong lang="en">there is</strong>. A pergunta direta fica <em lang="en">Is there any ointment?</em>.</p>
+          </div>
+        </section>
+
+        <section>
+          <h2 style="margin-bottom:8px;">Gravação da aula</h2>
+          <div class="media-row">
+            <a class="media-btn" href="https://youtu.be/Nv_sAo4u5fU" target="_blank" rel="noopener noreferrer" role="button"
+               style="background:linear-gradient(180deg,var(--accent-dark),var(--accent));color:#fff;border:none;width:100%;flex:1 1 100%;min-width:0;box-sizing:border-box;padding:14px 16px;">
+              🎥 Assistir gravação
+            </a>
+          </div>
+        </section>
+
+        <section class="speaking" aria-label="Distribuição de fala">
+          <h2>Tempo de Fala (Talk Time)</h2>
+          <table class="talk-table">
+            <thead>
+              <tr><th>Quem falou</th><th>Porcentagem</th><th>Duração aproximada</th></tr>
+            </thead>
+            <tbody>
+              <tr class="row-teacher">
+                <td><span class="talk-label">César (Professor)</span></td>
+                <td><span class="talk-percent">55%</span></td>
+                <td class="talk-time">~30 minutos</td>
+              </tr>
+              <tr class="row-student">
+                <td><span class="talk-label">Mateus Oliveira</span></td>
+                <td><span class="talk-percent">45%</span></td>
+                <td class="talk-time">~25 minutos</td>
+              </tr>
+            </tbody>
+          </table>
+          <p style="margin:8px 0 0;color:var(--muted);font-size:0.88rem;">Estimativa do tempo de fala dos dois participantes pelas legendas, excluindo o áudio do vídeo.</p>
+        </section>
+
+        <section>
+          <h2 style="margin-bottom:8px;">Homework</h2>
+          <div class="homework">
+            <ul>
+              <li>Grave um áudio de 45 a 60 segundos simulando que você está descrevendo dois sintomas. Diga quando começaram e há quanto tempo duram. Use <em lang="en">I think I’ve come down with…</em>, <em lang="en">last</em> e <em lang="en">I wish I could…</em>.</li>
+              <li>Escreva duas frases sobre a mesma situação. Na primeira, use <em lang="en">I wish I didn’t have to…</em> para falar do presente. Na segunda, use <em lang="en">I wish I had / hadn’t + past participle</em> para mudar algo no passado.</li>
+              <li>Explique em inglês, com suas palavras, a diferença entre <strong lang="en">alternative</strong>, <strong lang="en">complementary</strong> e <strong lang="en">integrative</strong>.</li>
+              <li>Leia este pós-aula de <strong>2 a 3 vezes</strong> durante a semana.</li>
+            </ul>
+          </div>
+        </section>
+
+      </main>
+
+      <footer>
+        <p style="margin:18px 0 0 0;color:var(--muted);font-size:0.9rem;">
+          © 2025 CZK English • Este conteúdo é exclusivo para fins educacionais. • Suporte: czkenglish@gmail.com
+        </p>
+      </footer>
+
+    </article>
+  </div>
+
+  <!-- ÁUDIO DAS PALAVRAS-CHAVE — uma única função para o pós-aula inteiro.
+       Aberto direto: fala aqui mesmo. Dentro do app: pede ao app e quem fala é ele
+       (o app remove este script e injeta o próprio, então nada daqui roda por lá). -->
+  <script>
+  (function(){
+    var host = window.parent === window ? null : window.parent;
+    var active = null, pendingId = 0, acked = false, fallbackTimer = null, audioEl = null;
+
+    function mark(btn, on){
+      if(!btn) return;
+      btn.setAttribute('data-czk-speaking', on ? 'true' : 'false');
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    }
+    function clearActive(){ mark(active, false); active = null; }
+
+    function warn(msg){
+      var box = document.getElementById('czk-audio-msg');
+      if(!box){
+        box = document.createElement('div');
+        box.id = 'czk-audio-msg';
+        box.setAttribute('role', 'status');
+        box.style.cssText = 'position:fixed;left:50%;bottom:16px;transform:translateX(-50%);max-width:92vw;'
+          + 'background:#FBF7F1;color:#5C4530;border:1px solid #E3D5C3;border-radius:10px;padding:10px 14px;'
+          + 'font:600 0.85rem Inter,"Segoe UI",Roboto,Arial,sans-serif;box-shadow:0 6px 18px rgba(0,0,0,.12);z-index:99;';
+        document.body.appendChild(box);
+      }
+      box.textContent = msg;
+      box.style.display = 'block';
+      clearTimeout(warn._t);
+      warn._t = setTimeout(function(){ box.style.display = 'none'; }, 4000);
+    }
+
+    function stopAll(){
+      if(fallbackTimer){ clearTimeout(fallbackTimer); fallbackTimer = null; }
+      if(audioEl){ try{ audioEl.pause(); }catch(e){} audioEl = null; }
+      try{ if(window.speechSynthesis) window.speechSynthesis.cancel(); }catch(e){}
+      if(host){ try{ host.postMessage({ source:'czk-posaula', type:'stop' }, '*'); }catch(e){} }
+      clearActive();
+    }
+
+    function localSpeak(text, btn){
+      var synth = window.speechSynthesis;
+      if(!synth || typeof window.SpeechSynthesisUtterance !== 'function'){
+        warn('Este aparelho ainda não tem voz em inglês.');
+        clearActive();
+        return;
+      }
+      synth.cancel();
+      var u = new SpeechSynthesisUtterance(text);
+      var isPhrase = text.trim().split(/\s+/).length > 1;
+      u.lang = 'en-US'; u.rate = isPhrase ? 0.95 : 0.88; u.pitch = 1;
+      function score(v){
+        var n = /^en[-_]US/i.test(v.lang) ? 100 : 0;
+        if(/natural|neural|premium|enhanced/i.test(v.name)) n += 80;
+        if(/samantha|ava/i.test(v.name)) n += 65;
+        if(/google.*(us|english)|aria/i.test(v.name)) n += 55;
+        if(/zira/i.test(v.name)) n += 35;
+        if(v.localService) n += 5;
+        return n;
+      }
+      var en = synth.getVoices().filter(function(v){ return /^en[-_]/i.test(v.lang); });
+      var pick = en.sort(function(a,b){ return score(b) - score(a); })[0];
+      if(pick) u.voice = pick;
+      u.onstart = function(){ mark(btn, true); };
+      u.onend = function(){ if(active === btn) clearActive(); };
+      u.onerror = function(ev){
+        if(ev.error !== 'canceled' && ev.error !== 'interrupted') warn('Não consegui reproduzir o áudio agora.');
+        if(active === btn) clearActive();
+      };
+      synth.speak(u);
+    }
+
+    function requestSpeech(text, btn){
+      if(!host){ localSpeak(text, btn); return; }
+      acked = false;
+      var id = ++pendingId;
+      try{ host.postMessage({ source:'czk-posaula', type:'speak', id:id, text:text }, '*'); }
+      catch(e){ localSpeak(text, btn); return; }
+      fallbackTimer = setTimeout(function(){
+        if(!acked && active === btn) localSpeak(text, btn);
+      }, 700);
+    }
+
+    function play(btn){
+      var text = (btn.getAttribute('data-czk-say') || '').trim();
+      if(!text) return;
+      var wasActive = (active === btn);
+      stopAll();
+      if(wasActive) return;
+      active = btn; mark(btn, true);
+      // data-czk-audio já aceita um MP3 pronto (voz clonada do professor).
+      var url = btn.getAttribute('data-czk-audio');
+      if(url && /^https:\/\//i.test(url)){
+        audioEl = new Audio(url);
+        audioEl.onended = function(){ if(active === btn) clearActive(); };
+        audioEl.onerror = function(){ if(active === btn) requestSpeech(text, btn); };
+        var p = audioEl.play();
+        if(p && p.catch) p.catch(function(){ if(active === btn) requestSpeech(text, btn); });
+        return;
+      }
+      requestSpeech(text, btn);
+    }
+
+    window.addEventListener('message', function(ev){
+      var d = ev.data;
+      if(!d || d.source !== 'czk-app' || d.id !== pendingId) return;
+      if(d.type === 'speak-ack'){ acked = true; if(fallbackTimer){ clearTimeout(fallbackTimer); fallbackTimer = null; } return; }
+      if(d.type === 'speak-start'){ mark(active, true); return; }
+      if(d.type === 'speak-end'){ clearActive(); return; }
+      if(d.type === 'speak-error'){ warn('Este aparelho ainda não tem voz em inglês.'); clearActive(); }
+    });
+
+    document.addEventListener('click', function(ev){
+      var t = ev.target;
+      if(!t || !t.closest) return;
+      var btn = t.closest('[data-czk-say]');
+      if(btn){ ev.preventDefault(); play(btn); return; }
+      var pr = t.closest('[data-czk-action="print"]');
+      if(pr){ ev.preventDefault(); try{ window.print(); }catch(e){} }
+    });
+  })();
+  </script>
+</body>
+</html>
