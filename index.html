@@ -2564,6 +2564,27 @@ function calculateAttendance(student, posaulas) {
   return { held, misses, scheduled:scheduledCount, attendedScheduled, rate, points, currentStreak, maxStreak, missedDates, excusedDates, makeups, untracked, trackingStartKey, inferredOnly:false };
 }
 
+// Cada atividade entra no gráfico na SEMANA EM QUE FOI GERADA (createdAt), não na semana em
+// que foi corrigida: quando o aluno acumula atividades e o professor corrige várias de uma vez,
+// cada semana continua com o seu ponto. O rótulo é a data real da atividade (ex.: 19/11).
+// Sem createdAt (registro antigo), cai para a data da correção.
+function activityProgressWeek(activity) {
+  const when = dateFrom(activity?.createdAt) || dateFrom(activity?.correctedAt);
+  if (!when) return null;
+  const key = dateKey(weekStart(when));
+  return key ? { key, when } : null;
+}
+
+// Cria/atualiza o ponto da semana da atividade; o rótulo fica na data mais antiga do grupo.
+function activityWeekBucket(weeks, activity, blank) {
+  const slot = activityProgressWeek(activity);
+  if (!slot) return null;
+  const label = slot.when.toLocaleDateString('pt-BR', { day:'2-digit', month:'2-digit' });
+  const bucket = weeks[slot.key] ||= { key:slot.key, label, firstAt:slot.when.getTime(), ...blank };
+  if (slot.when.getTime() < bucket.firstAt) { bucket.firstAt = slot.when.getTime(); bucket.label = label; }
+  return bucket;
+}
+
 function calculateExerciseProgress(activities) {
   const corrected = (activities || []).filter(a => a.status === 'corrected' && a.summary);
   let correct = 0, wrong = 0;
@@ -2573,11 +2594,9 @@ function calculateExerciseProgress(activities) {
     const errs = a.summary?.errors || {};
     const e = Number(errs.bobo||0)+Number(errs.mediano||0)+Number(errs.grave||0);
     correct += c; wrong += e;
-    const when = dateFrom(a.correctedAt || a.createdAt);
-    const key = dateKey(weekStart(when));
-    if (!key) return;
-    weeks[key] ||= { key, label:shortWeekLabel(when), correct:0, wrong:0 };
-    weeks[key].correct += c; weeks[key].wrong += e;
+    const bucket = activityWeekBucket(weeks, a, { correct:0, wrong:0 });
+    if (!bucket) return;
+    bucket.correct += c; bucket.wrong += e;
   });
   const answered = correct + wrong;
   const accuracy = answered ? Math.round(correct/answered*100) : null;
@@ -2606,11 +2625,9 @@ function calculateErrorProgress(activities) {
       grave:Number(errors.grave || 0),
     };
     Object.keys(totals).forEach(type => { totals[type] += values[type]; });
-    const when = dateFrom(activity.correctedAt || activity.createdAt);
-    const key = dateKey(weekStart(when));
-    if (!key) return;
-    weeks[key] ||= { key, label:shortWeekLabel(when), bobo:0, mediano:0, grave:0 };
-    Object.keys(totals).forEach(type => { weeks[key][type] += values[type]; });
+    const bucket = activityWeekBucket(weeks, activity, { bobo:0, mediano:0, grave:0 });
+    if (!bucket) return;
+    Object.keys(totals).forEach(type => { bucket[type] += values[type]; });
   });
   const divisor = corrected.length || 1;
   const averages = Object.fromEntries(Object.keys(totals).map(type => [type, Math.round(totals[type] / divisor * 10) / 10]));
