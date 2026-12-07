@@ -77,6 +77,19 @@ def parse_topic(post_html):
     )
 
 
+def strip_download_suffix(basename):
+    """
+    Tira o sufixo " (1)", " (2)"... que o Chrome/Windows acrescenta quando o
+    arquivo já existe em Downloads (`pos-aula-x-12-03-2026 (1).html`).
+
+    Ele não faz parte da data: sem tirar, o ano vira "2026 (1)", a data fica
+    ilegível e o pós-aula é datado pelo dia do ENVIO — o painel então acha que
+    a aula seguinte já tem pós-aula e a tira das Pendências. Só serve para ler
+    slug e data; o id do documento continua sendo o nome do arquivo como subiu.
+    """
+    return re.sub(r"\s*\(\d+\)\s*$", "", basename)
+
+
 def parse_class_date(parts):
     """
     Converte os 3 últimos pedaços do nome do arquivo na data da aula.
@@ -125,6 +138,7 @@ def main():
         basename = basename[9:]
     if basename.endswith(".html"):
         basename = basename[:-5]
+    basename = strip_download_suffix(basename)   # "… 2026 (1)" → "… 2026"
 
     # Last 3 dash-segments are DD, MM, YYYY — everything before is the slug
     parts = basename.split("-")
