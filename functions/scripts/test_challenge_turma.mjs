@@ -32,6 +32,7 @@ const part = () => [q('1','weak'), q('2','weak'), q('3','weak'),
   { ...q('5','strong'), format:'multipleChoice', context:'He ___ at home.', options:[{ id:'a', text:'work' }, { id:'b', text:'works' }, { id:'c', text:'working' }, { id:'d', text:'worked' }], correctOption:'b', acceptedAnswers:[], expected:'works' }];
 
 let calls = 0, gate = null, breakAi = false, truncateNext = 0, lastRequest = null;
+const nextParts = [];   // troca partes da próxima resposta, para simular parte defeituosa
 class FakeAnthropic {
   constructor() { this.messages = { create:async params => {
     calls++; lastRequest = params;
@@ -42,7 +43,7 @@ class FakeAnthropic {
       return { stop_reason:'max_tokens', usage:{ input_tokens:100, output_tokens:12000 }, content:[{ type:'text', text:'{"analysis":{"weakPoints":["Pres' }] };
     }
     return { stop_reason:'end_turn', usage:{ input_tokens:100, output_tokens:200 },
-      content:[{ type:'text', text:JSON.stringify({ analysis:{ weakPoints:['Present'], strongPoints:[] }, part1:part(), part2:part() }) }] };
+      content:[{ type:'text', text:JSON.stringify({ analysis:{ weakPoints:['Present'], strongPoints:[] }, part1:part(), part2:part(), ...(nextParts.shift() || {}) }) }] };
   } }; }
 }
 
@@ -257,5 +258,88 @@ try {
   const antigas = (await fns.obterRespostasDuplaAdmin.run(prof({ groupId:'g1' }))).rodadas;
   assert.deepEqual(antigas.map(item => [item.weekKey, item.part]), [['2026-11-09', 2], ['2026-11-09', 1]]);
   assert.deepEqual(antigas[1].membros.slice(0, 2), [{ name:'Karlla', done:true, score:500 }, { name:'Vitor', done:false, score:null }]);
+
+  const dupla = async groupId => {
+    await db.doc(`schools/school-1/classGroups/${groupId}`).set({ name:groupId, active:true, automaticChallenge:true,
+      memberUids:['u-a', 'u-b'], memberNames:['A', 'B'] });
+    await db.doc(`students/u-a/classGroups/${groupId}`).set({ schoolId:'school-1', id:groupId, active:true });
+    return as('u-a', { groupId });
+  };
+
+  // 13. Parte 1 já fechada: só a Parte 2 é pedida, e defeito na 1 não derruba nada
+  // (27/11/2026, Karlla e Vitor ficaram sem jogar por isso).
+  clock = new NativeDate('2026-11-13T18:00:00-03:00');
+  const sexta = await dupla('g5');
+  nextParts.push({ part1:[] });
+  const antesSexta = calls;
+  assert.deepEqual((await fns.prepararDesafioDaTurma.run(sexta)).written, [2]);
+  assert.equal(calls, antesSexta + 1, 'parte fechada defeituosa não gasta nova tentativa');
+  const schema = lastRequest.output_config.format.schema;
+  assert.deepEqual(schema.required, ['analysis', 'part2']);
+  assert.equal(schema.properties.part1, undefined);
+  assert.match(lastRequest.messages[0].content, /Gere somente part2,/);
+  assert.equal(db.docs.get('students/u-b/challengeRounds/2026-11-09-g-g5-part-2').questions[0].id, 'g2q1');
+  assert.equal(db.docs.get('_challengeAnswerKeys/2026-11-09-g-g5-part-2_u-b').answers.length, 5);
+  assert.equal(db.docs.has('students/u-b/challengeRounds/2026-11-09-g-g5-part-1'), false);
+
+  // 14. Parte pedida veio incompleta: só ela é pedida de novo, com o motivo, e a outra parte não é refeita.
+  clock = new NativeDate('2026-11-10T10:00:00-03:00');
+  const terca = await dupla('g6');
+  // 1ª resposta: Parte 1 com 4 perguntas (recusada) e Parte 2 boa. A 2ª pede SÓ a Parte 1 — o part2 vazio que vem junto é ignorado.
+  nextParts.push({ part1:part().slice(0, 4) }, { part2:[] });
+  const antesTerca = calls;
+  assert.deepEqual((await fns.prepararDesafioDaTurma.run(terca)).written, [1, 2]);
+  assert.equal(calls, antesTerca + 2);
+  assert.deepEqual(lastRequest.output_config.format.schema.required, ['analysis', 'part1'], 'a nova tentativa pede só a parte recusada');
+  assert.match(lastRequest.messages[0].content, /Gere somente part1,/);
+  assert.match(lastRequest.messages[0].content, /RECUSADA: Parte 1 da turma incompleta \(4 de 5 perguntas\)\./);
+  assert.equal(db.docs.get('students/u-b/challengeRounds/2026-11-09-g-g6-part-1').questions.length, 5);
+  assert.equal(db.docs.get('students/u-b/challengeRounds/2026-11-09-g-g6-part-2').questions.length, 5, 'a Parte 2 boa da 1ª resposta foi mantida');
+
+  // 15. Incompleta nas três tentativas: nada é gravado e o aluno recebe a mensagem neutra.
+  clock = new NativeDate('2026-11-13T18:00:00-03:00');
+  const semSorte = await dupla('g7');
+  nextParts.push({ part2:[] }, { part2:[] }, { part2:[] });
+  const antesSemSorte = calls;
+  await assert.rejects(fns.prepararDesafioDaTurma.run(semSorte),
+    e => e.code === 'failed-precondition' && !/incompleta/.test(e.message));
+  assert.equal(db.docs.has('students/u-a/challengeRounds/2026-11-09-g-g7-part-2'), false);
+  assert.equal(calls, antesSemSorte + 3, 'três tentativas antes de desistir');
+
+  // 16. Divisão 3 fracas/2 fortes errada (era a 2ª recusa de 08/12/2026): só enfeita o rótulo, não derruba a geração.
+  clock = new NativeDate('2026-11-10T10:00:00-03:00');
+  const rotulos = await dupla('g8');
+  nextParts.push({ part1:part().map(item => ({ ...item, focus:'weak' })) });
+  const antesRotulos = calls;
+  assert.deepEqual((await fns.prepararDesafioDaTurma.run(rotulos)).written, [1, 2]);
+  assert.equal(calls, antesRotulos + 1, 'rótulo fraco/forte fora da conta não gasta nova tentativa');
+
+  // 17. Parte 1 boa e Parte 2 recusada: a nova tentativa pede só a Parte 2 e a Parte 1 da 1ª resposta é a que vale.
+  const so2 = await dupla('g9');
+  const parte1Boa = part().map(item => ({ ...item, context:item.format === 'text' ? 'Eu estudo inglês aos sábados.' : item.context }));
+  nextParts.push({ part1:parte1Boa, part2:part().slice(0, 3) }, { part1:[] });
+  const antesSo2 = calls;
+  assert.deepEqual((await fns.prepararDesafioDaTurma.run(so2)).written, [1, 2]);
+  assert.equal(calls, antesSo2 + 2);
+  assert.deepEqual(lastRequest.output_config.format.schema.required, ['analysis', 'part2']);
+  assert.equal(db.docs.get('students/u-b/challengeRounds/2026-11-09-g-g9-part-1').questions[0].context, 'Eu estudo inglês aos sábados.');
+  assert.equal(db.docs.get('students/u-b/challengeRounds/2026-11-09-g-g9-part-2').questions.length, 5);
+
+  // 18. Botão do painel: falha vira mensagem com o motivo (antes chegava só como "internal"), e nada é gravado.
+  const painel = data => as('prof', { schoolId:'school-1', ...data }, 'prof@example.test');
+  await dupla('g10');
+  nextParts.push({ part1:part().slice(0, 4), part2:part().slice(0, 4) }, { part1:part().slice(0, 4) }, { part1:part().slice(0, 4) });
+  const recusado = await fns.gerarDesafioDaTurma.run(painel({ groupId:'g10' })).catch(e => e);
+  assert.equal(recusado.code, 'failed-precondition', 'não pode virar "internal"');
+  assert.match(recusado.message, /Parte 1 da turma incompleta \(4 de 5 perguntas\)/);
+  assert.match(recusado.message, /Nada foi gravado/);
+  assert.equal(db.docs.has('students/u-a/challengeRounds/2026-11-09-g-g10-part-1'), false);
+  breakAi = true;
+  const caiu = await fns.gerarDesafioDaTurma.run(painel({ groupId:'g10' })).catch(e => e);
+  breakAi = false;
+  assert.equal(caiu.code, 'failed-precondition');
+  assert.match(caiu.message, /boom/, 'o professor vê o motivo real da API');
+  assert.deepEqual((await fns.gerarDesafioDaTurma.run(painel({ groupId:'g10' }))).written, [1, 2]);
+
 } finally { globalThis.Date = NativeDate; }
-console.log('OK — turma: estado sem gabarito, geração única sob demanda, jogo pelo caminho de sempre, placar só depois de fechar, espelho do professor, entrada tardia, falha da IA, resposta cortada refeita, aulas em comum sem duplicar, semana encerrada e respostas no painel.');
+console.log('OK — turma: estado sem gabarito, geração única sob demanda, jogo pelo caminho de sempre, placar só depois de fechar, espelho do professor, entrada tardia, falha da IA, resposta cortada refeita, aulas em comum sem duplicar, semana encerrada, respostas no painel, Parte 1 fechada fora do pedido, só a parte recusada pedida de novo, rótulo fraco/forte sem derrubar e erro do painel com o motivo.');

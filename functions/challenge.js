@@ -56,6 +56,21 @@ const DEMAND_CHALLENGE_SCHEMA = {
     questions:{ type:'array', description:'Exactly five questions.', items:{ $ref:'#/$defs/question' } } },
 };
 
+// A turma pede à IA só as partes que ainda vão ser publicadas: depois que a
+// Parte 1 fecha, um defeito nela não pode derrubar a Parte 2 — e paga-se a metade.
+function groupChallengeSchema(partes) {
+  const nomes = partes.map(parte => `part${parte}`);
+  return {
+    ...PERSONALIZED_CHALLENGE_SCHEMA,
+    required:['analysis', ...nomes],
+    properties:{
+      analysis:PERSONALIZED_CHALLENGE_SCHEMA.properties.analysis,
+      ...Object.fromEntries(nomes.map(nome => [nome,
+        { ...PERSONALIZED_CHALLENGE_SCHEMA.properties[nome], description:'Exactly five questions.' }])),
+    },
+  };
+}
+
 function prepareDemandQuestions(questions, part, format) {
   if (!Array.isArray(questions) || questions.length !== 5) throw new Error('Parte incompleta.');
   const normalized = questions.map((question, index) => ({ ...question,
@@ -983,7 +998,7 @@ export function createChallengeFunctions({
   // Uma rodada por turma, igual para os dois: a graça da dupla é comparar quem
   // acertou o quê na MESMA pergunta. Sai do material somado dos integrantes e
   // fica no formato assistido — o desafio da turma é o leve, o duro é o geral.
-  async function generateForGroup(client, grupo, membros, weekKey) {
+  async function generateForGroup(client, grupo, membros, weekKey, partes = [1, 2]) {
     // Aula em dupla gera uma cópia do pós-aula para CADA aluno, com o mesmo texto.
     // Junta por dia e prefere os dias em que mais de um integrante tem pós-aula (a
     // aula em comum); só as 6 mais recentes, para a espera na tela ser curta.
@@ -1015,51 +1030,79 @@ export function createChallengeFunctions({
         FORMAT_RULES.multipleChoice + ' ' + FORMAT_RULES.trueFalse + ' ' + FORMAT_RULES.text + ' ' +
         'hint deve ser SEMPRE uma string vazia. O prompt deve conter apenas a ação neutra e o texto exato da tarefa deve ficar em context. Em tradução, context precisa conter a frase literal completa que o aluno traduzirá, nunca uma descrição vaga. Antes da resposta, não cite tempo verbal, estrutura gramatical, voz ativa/passiva, causative, infinitive, base form, past participle, fórmula ou regra. ' +
         'Em todos os formatos: uma única resposta inequívoca e explicação pedagógica curta em português. Não copie exercícios literalmente.' }],
-      // Esforço baixo, como no desafio individual sob demanda (challenge-demand.js):
-      // o raciocínio escondido era a maior parte da saída (7 mil tokens por turma
-      // contra ~1 mil no individual) e é o que mais custa.
-      output_config:{ format:{ type:'json_schema', schema:PERSONALIZED_CHALLENGE_SCHEMA }, effort:'low' },
-      messages:[{ role:'user', content:
-        `Turma: ${grupo.name || nomes.join(' e ')}
+    };
+    const pedido = pendentes => `Turma: ${grupo.name || nomes.join(' e ')}
 Integrantes: ${nomes.join(', ')}
 Semana: ${weekKey}
+Gere somente ${pendentes.map(parte => `part${parte}`).join(' e ')}, com exatamente 5 perguntas em cada parte pedida.
 
-` +
-        `PÓS-AULAS DAS AULAS EM COMUM:
+PÓS-AULAS DAS AULAS EM COMUM:
 ${materiais.map((item, i) => `[${i + 1}] ${item.title} (${item.date || 'sem data'})
-${item.text}`).join('\n\n')}`
-      }],
-    };
-    // Como no desafio individual: resposta cortada ou parte inválida repete com
-    // mais espaço antes de desistir. O aluno está olhando a tela esperando.
-    let generated, prepared, lastError;
+${item.text}`).join('\n\n')}`;
+
+    // Cada parte é conferida sozinha. A que passou fica guardada e só a recusada é
+    // pedida de novo (com o motivo): um defeito numa parte não joga fora a outra,
+    // a nova tentativa é menor e mais barata, e são três chances em vez de duas.
+    // Em 08/12/2026 as duas primeiras tentativas da dupla foram recusadas (uma
+    // parte com 10 perguntas, depois a divisão 3 fracas/2 fortes) e o painel só
+    // mostrou "internal".
+    const prepared = [];                 // posição = parte - 1
+    const recusas = new Map();           // parte → motivo da última recusa
+    let pendentes = [...partes], analysis = null;
     const usage = {};
-    for (const maxTokens of [8000, 16000]) {
-      const response = await client.messages.create({ ...requestPayload, max_tokens:maxTokens });
+    const preparePart = (parte, questions) => {
+      if (!Array.isArray(questions) || questions.length !== 5) {
+        throw new Error(`Parte ${parte} da turma incompleta (${Array.isArray(questions) ? questions.length : 0} de 5 perguntas).`);
+      }
+      const normalized = questions.map((question, index) => ({
+        ...question, id:`g${parte}q${index + 1}`,
+        type:question.format === 'text' ? 'text' : 'multipleChoice',
+      }));
+      // 3 fracas/2 fortes só enfeita o rótulo (a pergunta é igual para os dois, não há "ponto fraco" de um
+      // só) e o modelo erra essa conta com frequência: não derruba a geração, só avisa no log.
+      try { assertFocusMix(normalized, parte); } catch (aviso) { console.warn(`Desafio da turma ${grupo.name || ''} ${weekKey}: ${aviso.message} (aceito)`); }
+      assertFormatMix(normalized, parte, 'assistido');
+      const checked = normalized.map(validateQuestion);
+      return { questions:checked.map(item => item.publicQuestion), keys:checked.map(item => item.answerKey) };
+    };
+    for (const maxTokens of [8000, 16000, 16000]) {
+      if (!pendentes.length) break;
+      const motivos = [...recusas.values()].join(' ');
+      // Esforço baixo, como no desafio individual sob demanda (challenge-demand.js): o raciocínio
+      // escondido era a maior parte da saída (7 mil tokens por turma contra ~1 mil no individual).
+      const response = await client.messages.create({ ...requestPayload, max_tokens:maxTokens,
+        output_config:{ format:{ type:'json_schema', schema:groupChallengeSchema(pendentes) }, effort:'low' },
+        messages:[{ role:'user', content:pedido(pendentes) + (motivos
+          ? `\n\nA TENTATIVA ANTERIOR FOI RECUSADA: ${motivos} Gere de novo respeitando todas as regras.` : '') }] });
       Object.entries(response.usage || {}).forEach(([key, value]) => {
         if (Number.isFinite(Number(value))) usage[key] = Number(usage[key] || 0) + Number(value);
       });
       const text = response.content.find(block => block.type === 'text')?.text;
+      let generated = null;
       try {
         if (!text) throw new Error('A IA não devolveu as perguntas da turma.');
         generated = JSON.parse(text);
-        prepared = [generated.part1, generated.part2].map((questions, partIndex) => {
-          if (!Array.isArray(questions) || questions.length !== 5) throw new Error(`Parte ${partIndex + 1} da turma incompleta.`);
-          const normalized = questions.map((question, index) => ({
-            ...question, id:`g${partIndex + 1}q${index + 1}`,
-            type:question.format === 'text' ? 'text' : 'multipleChoice',
-          }));
-          assertFocusMix(normalized, partIndex + 1);
-          assertFormatMix(normalized, partIndex + 1, 'assistido');
-          const checked = normalized.map(validateQuestion);
-          return { questions:checked.map(item => item.publicQuestion), keys:checked.map(item => item.answerKey) };
-        });
-        lastError = null;
-        break;
-      } catch (error) { lastError = error; }
+      } catch (error) {
+        // Resposta cortada no limite de tokens ou sem JSON: todas as partes pedidas voltam para a fila.
+        const motivo = response.stop_reason === 'max_tokens' ? 'A resposta da IA foi cortada no limite de tokens.' : error.message;
+        pendentes.forEach(parte => recusas.set(parte, motivo));
+        console.warn(`Desafio da turma ${grupo.name || ''} ${weekKey}: resposta recusada (stop ${response.stop_reason}) ${motivo}`);
+        continue;
+      }
+      for (const parte of pendentes) {
+        try {
+          prepared[parte - 1] = preparePart(parte, generated[`part${parte}`]);
+          recusas.delete(parte);
+          analysis = analysis || generated.analysis;
+        } catch (error) {
+          recusas.set(parte, error.message);
+          console.warn(`Desafio da turma ${grupo.name || ''} ${weekKey}: resposta recusada (stop ${response.stop_reason}) ${error.message}`);
+        }
+      }
+      pendentes = pendentes.filter(parte => !prepared[parte - 1]);
     }
-    if (lastError || !prepared) throw lastError || new Error('Não foi possível montar as duas partes da turma.');
-    return { prepared, analysis:generated.analysis, usage,
+    if (pendentes.length) throw new Error([...recusas.values()].join(' ') || 'Não foi possível montar o desafio da turma.');
+    return { prepared, analysis, usage,
       sources:materiais.map(item => ({ id:item.id, title:item.title, date:item.date })) };
   }
 
@@ -1081,7 +1124,7 @@ ${item.text}`).join('\n\n')}`
       if (existentes.every(snap => snap.exists)) return { skipped:'ja-publicado' };
     }
 
-    const output = await generateForGroup(client, grupo, membros, weekKey);
+    const output = await generateForGroup(client, grupo, membros, weekKey, rounds.map(item => item.part));
     const batch = db.batch();
     rounds.forEach(item => {
       const index = item.part - 1;
@@ -1603,9 +1646,18 @@ ${item.text}`).join('\n\n')}`
       const grupoSnap = await db.doc(`schools/${schoolId}/classGroups/${groupId}`).get();
       if (!grupoSnap.exists) throw new HttpsError('not-found', 'Turma não encontrada.');
       const client = new Anthropic({ apiKey:anthropicApiKey.value() });
-      const saida = await publishGroupRounds(client, schoolId, groupId, grupoSnap.data(),
-        { force:request.data?.force === true });
-      return { ok:true, ...saida };
+      // Sem este try, qualquer falha (IA recusada, API fora do ar) chegava ao painel só como "internal".
+      // O professor é quem lê, então a mensagem leva o motivo de verdade.
+      try {
+        const saida = await publishGroupRounds(client, schoolId, groupId, grupoSnap.data(),
+          { force:request.data?.force === true });
+        return { ok:true, ...saida };
+      } catch (error) {
+        if (error instanceof HttpsError) throw error;
+        console.error(`Desafio da turma ${groupId} (painel) falhou:`, error.message);
+        throw new HttpsError('failed-precondition',
+          `A IA não entregou perguntas válidas desta vez (${String(error.message).replace(/\.\s*$/, '')}). Nada foi gravado: toque em gerar de novo.`);
+      }
     }
   );
 
