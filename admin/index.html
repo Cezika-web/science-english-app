@@ -10832,7 +10832,7 @@
     function adminAdesaoInput(student, posts, activities, progress) {
       const corte = adminAddDays(new Date(), -40);   // a aba só olha as últimas semanas: não conta exercícios de atividade antiga
       return {
-        posts: posts.map(p => ({ id:p.id, title:adminPostTitle(p), createdAt:p.createdAt, classDate:p.classDate, filename:p.filename, url:p.url })),
+        posts: posts.map(p => ({ id:p.id, title:adminPostTitle(p), createdAt:p.createdAt, classDate:p.classDate, filename:p.filename, url:p.url, gravacao:window.CzkAdesao.util.temGravacao(p.html) })),
         activities: activities.filter(a => { const d = adminDate(a.createdAt); return d && d >= corte; }).map(a => {
           const ex = adminActivityEx(a);
           const errs = a.summary?.errors || {};

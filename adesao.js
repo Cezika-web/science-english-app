@@ -103,6 +103,12 @@
     return null;
   }
   function postRef(post) { return postFilenameDate(post) || toDate(post && (post.classDate || post.createdAt)); }
+  // A seção "Gravação da aula" (botão com o link do YouTube) só entra no pós-aula quando o professor informou o link
+  // (functions/posaula.js). Pós-aula com ela = aula online gravada; sem ela = aula presencial (não tem o que gravar).
+  function temGravacao(html) {
+    var h = String(html || '');
+    return /Grava[çc][ãa]o da aula/i.test(h) && /href=["']https?:\/\/(?:www\.)?(?:youtu\.be|youtube\.com)\//i.test(h);
+  }
 
   function cfgOf(raw) {
     var c = raw || {}, w = c.w || {};
@@ -158,7 +164,7 @@
    *   now: Date,
    *   student: { createdAt, challengeEnabled },
    *   usage:   [{ date:'AAAA-MM-DD', secs:{total,posaula,atividade,desafio,outros}, items:{}, itemOpens:{}, opens }],
-   *   posts:   [{ id, title, createdAt, classDate, filename, url }],
+   *   posts:   [{ id, title, createdAt, classDate, filename, url, gravacao }],   (gravacao = util.temGravacao(html): aula online)
    *   activities: [{ id, createdAt, finalizada, exTotal, exFeitos, correct, wrong, correctedAt }],
    *   attendance: [{ key:'AAAA-MM-DD', present:bool, excused?:bool }],
    *   challenge: { enabled, weeks:['AAAA-MM-DD'], completed:['AAAA-MM-DD-part-1'] }
@@ -382,23 +388,32 @@
     // Horas de estudo: o tempo de aula entra a cada pós-aula publicado (sem estimar pela agenda: sem pós-aula, não soma),
     // com a duração do cadastro (60 min se vazio), contando só desde o início da medição, como o tempo no app.
     var dur = Number(input.student && input.student.aulaDuracao) > 0 ? Number(input.student.aulaDuracao) : 60;
+    // Aluno com aula presencial e online (ex.: Karlla e Vitor): `aulaDuracao` é a aula presencial (2 h) e
+    // `aulaDuracaoOnline` a online (1 h). Pós-aula com o link da gravação do YouTube (`gravacao`, ver `temGravacao`) é aula online;
+    // sem o link, presencial. Sem `aulaDuracaoOnline` no cadastro, toda pós-aula conta `aulaDuracao`, como sempre foi.
+    var durOn = Number(input.student && input.student.aulaDuracaoOnline) > 0 ? Number(input.student.aulaDuracaoOnline) : dur;
+    var durDe = function (p) { return p && p.gravacao ? durOn : dur; };
     var nowKey = dayKey(now), monKey = dayKey(mondayOf(now)), sunKey = dayKey(addDays(mondayOf(now), 6)), monthKey = nowKey.slice(0, 7);
-    var aN = 0, aSem = 0, aMes = 0, pTot = 0, pSem = 0, pMes = 0;
+    var aN = 0, aSem = 0, aMes = 0, aMin = 0, aMinSem = 0, aMinMes = 0, aOn = 0, pTot = 0, pSem = 0, pMes = 0;
     posts.forEach(function (x) {
       var k = dayKey(x.ref);
       if (k < measureFrom || k > nowKey) return;
-      aN++; if (k >= monKey && k <= sunKey) aSem++; if (k.slice(0, 7) === monthKey) aMes++;
+      var d = durDe(x.p);
+      aN++; aMin += d; if (x.p && x.p.gravacao && durOn !== dur) aOn++;
+      if (k >= monKey && k <= sunKey) { aSem++; aMinSem += d; }
+      if (k.slice(0, 7) === monthKey) { aMes++; aMinMes += d; }
     });
     Object.keys(daily).forEach(function (k) {
       var m = daily[k].min;
       pTot += m; if (k >= monKey && k <= sunKey) pSem += m; if (k.slice(0, 7) === monthKey) pMes += m;
     });
     res.hours = {
-      dur: dur, aulas: { n: aN, nSem: aSem, nMes: aMes, min: aN * dur, minSem: aSem * dur, minMes: aMes * dur },
+      dur: dur, durOn: durOn,
+      aulas: { n: aN, nSem: aSem, nMes: aMes, min: aMin, minSem: aMinSem, minMes: aMinMes, nOn: aOn, nPres: aN - aOn, mixed: durOn !== dur && aOn > 0 && aOn < aN },
       app: { total: pTot, sem: pSem, mes: pMes },
-      total: aN * dur + pTot, sem: aSem * dur + pSem, mes: aMes * dur + pMes
+      total: aMin + pTot, sem: aMinSem + pSem, mes: aMinMes + pMes
     };
-    res.evo = evoSeries(res, posts, dur);
+    res.evo = evoSeries(res, posts, durDe);
     res.metas = metas;
     res.desEnabled = ch.enabled !== false;
     // A nota aparece quando houver `minDiasNota` dias medidos (a partir do 1º sinal do aluno); depois disso ela
@@ -538,7 +553,7 @@
         metaDiaMin: cur.goal.metaDiaMin, metaDias: cur.goal.metaDias, bateram: cur.goal.hits
       } : null,
       horas: h ? {
-        durAula: h.dur, aulaMin: h.aulas.min, aulaSemMin: h.aulas.minSem, aulaMesMin: h.aulas.minMes,
+        durAula: h.dur, durAulaOnline: h.durOn, aulaMin: h.aulas.min, aulaSemMin: h.aulas.minSem, aulaMesMin: h.aulas.minMes,
         appMin: r1(h.app.total), appSemMin: r1(h.app.sem), appMesMin: r1(h.app.mes)
       } : null,
       mediaDiasAtivos: r1(c.avgDays), mediaMinPos: r1(c.avgPos),
@@ -1126,7 +1141,9 @@
     return ((o && o.noTitle) ? '' : '<div class="cza-sect">Horas de estudo</div>')
       + '<div class="cza-hrbig"><b>' + fhm(H.total) + '</b><span>no total</span></div>'
       + '<div class="cza-hbar2">' + (H.total > 0 ? '<i style="width:' + (A.min / H.total * 100).toFixed(1) + '%;background:#0EA5E9"></i><i style="width:' + (H.app.total / H.total * 100).toFixed(1) + '%;background:#16A34A"></i>' : '') + '</div>'
-      + '<div class="cza-hsplit"><div><span><i style="background:#0EA5E9"></i>🎓 Aulas</span><b>' + fhm(A.min) + '</b><small>' + (A.n ? A.n + (A.n === 1 ? ' aula' : ' aulas') + ' × ' + fhm(H.dur) : 'entra com cada pós-aula') + '</small></div>'
+      + '<div class="cza-hsplit"><div><span><i style="background:#0EA5E9"></i>🎓 Aulas</span><b>' + fhm(A.min) + '</b><small>' + (!A.n ? 'entra com cada pós-aula'
+        : A.mixed ? A.nPres + (A.nPres === 1 ? ' presencial × ' : ' presenciais × ') + fhm(H.dur) + ' + ' + A.nOn + ' online × ' + fhm(H.durOn)
+        : A.n + (A.n === 1 ? ' aula' : ' aulas') + ' × ' + fhm(A.nOn === A.n ? H.durOn : H.dur)) + '</small></div>'
       + '<div><span><i style="background:#16A34A"></i>📱 No app</span><b>' + fhm(H.app.total) + '</b><small>desde ' + ddmm(parseKey(c.measureFrom)) + '</small></div></div>'
       + goalRowHtml('Esta semana', H.sem, M.semH) + goalRowHtml(cap1(MESES[c.now.getMonth()]), H.mes, M.mesH)
       + '<p class="cza-hnote">As metas da semana e do mês somam as aulas e o estudo no app. Cada pós-aula publicado soma o tempo da aula.</p>';
@@ -1156,9 +1173,9 @@
   // porque é isso que a meta mede. As aulas (pós-aulas publicados × duração, como em Horas de estudo) ficam à parte, em "aul".
   // Período "partial" = o que ainda corre; "pre" = o primeiro, em que a medição começou no meio (não entra na conta da meta).
   // Meta, em minutos: por dia = a meta do dia; por semana = meta do dia × dias de estudo da semana; por mês = semana × 52 ÷ 12 (12 meses fecham o ano).
-  function evoSeries(c, posts, dur) {
+  function evoSeries(c, posts, durDe) {
     var mf = c.measureFrom, today = dayKey(c.now), aulDay = {}, i;
-    posts.forEach(function (x) { var k = dayKey(x.ref); if (k >= mf && k <= today) aulDay[k] = (aulDay[k] || 0) + dur; });
+    posts.forEach(function (x) { var k = dayKey(x.ref); if (k >= mf && k <= today) aulDay[k] = (aulDay[k] || 0) + durDe(x.p); });
     function cell(k) {
       var d = c.daily[k] || { pos: 0, act: 0, des: 0, voc: 0 };
       var v = { pos: d.pos, act: d.act, voc: d.voc, des: d.des, aul: aulDay[k] || 0 };
@@ -1744,7 +1761,7 @@
     statsOk: statsOk, bandStats: bandStats,
     studentHtml: studentHtml, lineChartHtml: lineChartHtml, toggleDetails: toggleDetails, studentCss: function () { return STUDENT_CSS; },
     ring: ring, scol: scol,
-    util: { esc: esc, fm: fm, num1: num1, pct: pct, mean: mean, sum: sum, toDate: toDate, dayKey: dayKey, addDays: addDays, mondayOf: mondayOf, ddmm: ddmm, postRef: postRef, listPt: listPt, cap1: cap1 }
+    util: { esc: esc, fm: fm, num1: num1, pct: pct, mean: mean, sum: sum, toDate: toDate, dayKey: dayKey, addDays: addDays, mondayOf: mondayOf, ddmm: ddmm, postRef: postRef, temGravacao: temGravacao, listPt: listPt, cap1: cap1 }
   };
   root.CzkAdesao = api;
   if (typeof module !== 'undefined' && module.exports) module.exports = api;

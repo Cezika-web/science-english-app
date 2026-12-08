@@ -557,7 +557,7 @@ ok('evolução: linha de meta só na ficha Geral, com acima/abaixo e "meta batid
   const st = (o) => ({ mode: 'w', area: 'tot', sel: '', ...o });
   const g = Adesao.evoBodyHtml(c, st());
   assert.match(g, /stroke-dasharray="7 4"/);                                           // a linha tracejada da meta
-  assert.match(g, /<rect x="0" y="[\d.]+" width="38" height="16" rx="8" fill="#FEF3C7"\/><text x="19" y="[\d.]+" text-anchor="middle"[^>]*>50 min<\/text>/);   // etiqueta fixa no eixo
+  assert.match(g, /<rect x="0" y="[\d.]+" width="38" height="16" rx="8" fill="(?:#FEF3C7|var\(--cza-s-FEF3C7,#FEF3C7\))"\/><text x="19" y="[\d.]+" text-anchor="middle"[^>]*>50 min<\/text>/);   // etiqueta fixa no eixo
   assert.match(g, /Meta \(por semana: 10 min × 5 dias\)/);
   assert.match(g, /Estudo no app por semana/);
   assert.match(g, /faltam 38 min para a meta de 50 min/);                              // semana atual, ainda correndo: 12 min de 50
@@ -1022,6 +1022,51 @@ ok('pesos escorregam: virar a semana quase não muda a nota (sem salto na segund
   const segunda = compute(base(new Date(2026, 9, 26, 0, 30)), CFG);          // semanas deslizam; fr = 1/7: [6, 13, 20] / 7
   assert.equal(segunda.index, Math.round((40 * 6 + 80 * 13 + 100 * 20) / 39));   // 84
   assert.ok(Math.abs(segunda.index - domingo.index) <= 2);
+});
+
+// Horas de estudo: aluno com aula presencial (aulaDuracao) e online (aulaDuracaoOnline). A aula online é a que o
+// pós-aula marca com o link da gravação (`gravacao`); sem o campo novo no cadastro, toda pós-aula conta aulaDuracao.
+const aulasMistas = student => {
+  const posts = [
+    { ...post('presencial', 0, 1), gravacao: false },   // 29/09
+    { ...post('online-1', 1, 1), gravacao: true },      // 06/10
+    { ...post('online-2', 2, 1), gravacao: true },      // 13/10
+  ];
+  return { now: NOW, student, usage: [uso(0, 1, 10)], posts, activities: [], attendance: [], challenge: { enabled: false } };
+};
+ok('horas: com aulaDuracaoOnline, a aula com gravação conta 1 h e a sem gravação (presencial) conta 2 h', () => {
+  const h = compute(aulasMistas({ aulaDuracao: 120, aulaDuracaoOnline: 60 }), CFG).hours;
+  assert.equal(h.aulas.n, 3);
+  assert.equal(h.aulas.min, 120 + 60 + 60);
+  assert.equal(h.aulas.nOn, 2);
+  assert.equal(h.aulas.nPres, 1);
+  assert.equal(h.aulas.mixed, true);
+  assert.equal(h.total, 240 + h.app.total);
+});
+ok('horas: sem aulaDuracaoOnline toda pós-aula conta a duração do cadastro, com ou sem gravação (como sempre foi)', () => {
+  const h = compute(aulasMistas({ aulaDuracao: 120 }), CFG).hours;
+  assert.equal(h.aulas.min, 3 * 120);
+  assert.equal(h.aulas.mixed, false);
+  assert.equal(compute(aulasMistas({}), CFG).hours.aulas.min, 3 * 60);   // cadastro vazio: 60 min
+});
+ok('horas: o gráfico de Evolução usa a mesma duração de cada aula (1 h online, 2 h presencial)', () => {
+  const c = compute(aulasMistas({ aulaDuracao: 120, aulaDuracaoOnline: 60 }), CFG);
+  const soma = c.evo.weeks.reduce((t, w) => t + w.v.aul, 0);
+  assert.equal(soma, c.hours.aulas.min);
+});
+ok('horas: o cartão mostra "1 presencial × 2 h + 2 online × 1 h" quando as aulas são mistas', () => {
+  const c = compute(aulasMistas({ aulaDuracao: 120, aulaDuracaoOnline: 60 }), CFG);
+  assert.ok(Adesao.hoursHtml(c, {}).includes('1 presencial × 2 h + 2 online × 1 h'));
+  const todas = compute({ ...aulasMistas({ aulaDuracao: 120 }) }, CFG);
+  assert.ok(Adesao.hoursHtml(todas, {}).includes('3 aulas × 2 h'));
+});
+ok('temGravacao: só a seção "Gravação da aula" com link do YouTube vale; link solto no conteúdo não', () => {
+  const t = Adesao.util.temGravacao;
+  assert.equal(t('<h2>Gravação da aula</h2><a class="media-btn" href="https://youtu.be/XKOfOPm4V20">🎥 Assistir gravação</a>'), true);
+  assert.equal(t('<h2>Gravacao da aula</h2><a href="https://www.youtube.com/watch?v=abc">x</a>'), true);
+  assert.equal(t('<p>Veja esse vídeo: <a href="https://youtu.be/abc">clipe</a></p>'), false);
+  assert.equal(t('<h2>Vocabulary</h2>'), false);
+  assert.equal(t(undefined), false);
 });
 
 console.log(`\n${n} testes passaram`);

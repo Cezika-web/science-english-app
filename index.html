@@ -355,7 +355,7 @@
 <div id="root"></div>
 <div class="toast-el" id="global-toast"></div>
 
-<script src="adesao.js?v=94"></script>
+<script src="adesao.js?v=102"></script>
 <script type="text/babel" data-presets="react" src="challenge.jsx?v=95"></script>
 <script type="text/babel" data-presets="react" src="plano.jsx?v=94"></script>
 <script type="text/babel" data-presets="react" src="trilha.jsx?v=94"></script>
@@ -2941,7 +2941,7 @@ function useAdesaoData(student, posaulas, activities, tab, extras) {
         names,
         metas: student?.metaEstudo || null,
         usage,
-        posts: posaulas.map(p => ({ id: p.id, title: postTitle(p), createdAt: p.createdAt, classDate: p.classDate, filename: p.filename, url: p.url })),
+        posts: posaulas.map(p => ({ id: p.id, title: postTitle(p), createdAt: p.createdAt, classDate: p.classDate, filename: p.filename, url: p.url, gravacao: AD.util.temGravacao(p.html) })),
         activities: activities.filter(a => { const d = dateFrom(a.createdAt); return d && d.getTime() >= Date.now() - 40 * 86400000; }).map(a => {
           const ex = activityExercises(a);
           const errs = a.summary?.errors || {};
