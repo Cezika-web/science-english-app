@@ -4555,7 +4555,29 @@
     // "Só para mim" (mensalidade, faltas, quem não abriu o pós-aula...). As correções vêm de
     // classGroups/{grupo}.pautas.d{AAAAMMDD}, gravado pela skill correcao-app (pauta_dupla.py)
     // na hora em que o professor corrige: o navegador só LÊ, não grava nada aqui.
-    const duplaChave = dia => 'd' + String(dia || '').replace(/-/g, '');
+    // Cada aluno mostra SEMPRE o resumo mais recente dele, em qualquer aula da dupla que se abra:
+    // a pauta nunca fica vazia só porque nada novo foi corrigido para aquela data.
+    function duplaUltimo(pautas, uid) {
+      let melhor = null;
+      Object.entries(pautas || {}).forEach(([chave, pauta]) => {
+        const bloco = pauta?.membros?.[uid];
+        if (!bloco) return;
+        const quando = pauta.atualizadoEm ? briefingData(pauta.atualizadoEm) : null;
+        const ordem = [quando ? quando.getTime() : 0, chave];
+        if (!melhor || ordem[0] > melhor.ordem[0] || (ordem[0] === melhor.ordem[0] && ordem[1] > melhor.ordem[1]))
+          melhor = { bloco, quando, ordem };
+      });
+      return melhor;
+    }
+
+    // "Corrigidas em 07/12" (ou "02/12 e 07/12"): mostra de quando é o que está na tela.
+    function duplaDatas(atividades) {
+      const dias = (atividades || []).map(item => item.corrigidaEm ? briefingData(item.corrigidaEm) : null)
+        .filter(Boolean).sort((a, b) => a - b)
+        .map(data => data.toLocaleDateString('pt-BR', { day:'2-digit', month:'2-digit' }));
+      const unicos = [...new Set(dias)];
+      return unicos.length ? `Corrigidas em ${unicos.length > 2 ? `${unicos[0]} a ${unicos[unicos.length - 1]}` : unicos.join(' e ')}` : '';
+    }
     const DUPLA_COR = { grave:'#B91C1C', mediano:'#B45309', bobo:'#64748B' };
 
     // Mostra só a(s) palavra(s) que mudou: a errada riscada e a certa em verde. Maiúscula e
@@ -4599,7 +4621,8 @@
         <div class="dp-topo"><span class="dp-nome">${esc(nome)}</span><span class="dp-pct" style="color:${pct >= 80 ? '#166534' : '#475569'};">${pct}%</span></div>
         <div class="dp-muted">${atividades.length} atividade${atividades.length === 1 ? '' : 's'} · ${Number(total.corretas || 0)} acertos de ${Number(total.respondidas || 0)}</div>
         <div class="dp-chips">${chips}</div>
-        <div class="dp-muted" style="margin-top:8px;">${atividades.map(item => `${esc(String(item.titulo || '').split(' — ')[0])} <b>${esc(item.placar || '')}</b>`).join(' · ')}</div>
+        ${duplaDatas(atividades) ? `<div class="dp-muted" style="margin-top:8px;font-weight:700;">${duplaDatas(atividades)}</div>` : ''}
+        <div class="dp-muted" style="margin-top:${duplaDatas(atividades) ? 3 : 8}px;">${atividades.map(item => `${esc(String(item.titulo || '').split(' — ')[0])} <b>${esc(item.placar || '')}</b>`).join(' · ')}</div>
         ${bloco.padroes ? `<div class="dp-tit">Padrões</div><div class="dp-padroes">${esc(bloco.padroes)}</div>` : ''}
         ${erros.length ? '<div class="dp-tit">Para rever junto</div>' : ''}
         ${importantes.map(item => { const dif = duplaDif(item.escreveu, item.correto); return `<div class="dp-erro">
@@ -4619,7 +4642,7 @@
       return `<div class="dp-aluno"><div class="dp-nome">${esc(nome)}</div>
         <div class="dp-vazio">${aguardando
           ? `${esc(nome)} já terminou ${aguardando} atividade${aguardando > 1 ? 's' : ''} que ainda não ${aguardando > 1 ? 'foram corrigidas' : 'foi corrigida'}.`
-          : `Nenhuma atividade corrigida de ${esc(nome)} para esta aula ainda.`}</div></div>`;
+          : `Nenhuma atividade corrigida de ${esc(nome)} na pauta ainda.`}</div></div>`;
     }
 
     async function openBriefingDupla(entidade, aula, observacoes) {
@@ -4645,15 +4668,14 @@
           })),
         ]);
         const pautas = grupoSnap?.exists?.() ? (grupoSnap.data().pautas || {}) : {};
-        const pauta = pautas[duplaChave(aula.dia)] || null;
         const aguardando = item => item.atividades.filter(ativ => ativ.finalizada === true && ativ.status !== 'corrected').length;
 
         // Aba 1 — para passar com os dois: só o que é de aula, nada de mensalidade ou falta.
-        const algum = membros.some(item => pauta?.membros?.[item.aluno.uid]);
-        const atualizado = pauta?.atualizadoEm ? briefingData(pauta.atualizadoEm) : null;
-        const correcoes = (algum ? '' : '<div class="dp-aviso">Nada foi colocado na pauta desta aula ainda. Corrija as atividades deles e o resumo de cada um aparece aqui.</div>')
-          + `<div class="dp-grid">${membros.map(item => pauta?.membros?.[item.aluno.uid]
-              ? duplaCartao(pauta.membros[item.aluno.uid], item.nome, aguardando(item))
+        const ultimos = membros.map(item => duplaUltimo(pautas, item.aluno.uid));
+        const atualizado = ultimos.map(item => item?.quando).filter(Boolean).sort((a, b) => b - a)[0] || null;
+        const correcoes = (ultimos.some(Boolean) ? '' : '<div class="dp-aviso">Nada foi colocado na pauta desta dupla ainda. Corrija as atividades deles e o resumo de cada um aparece aqui.</div>')
+          + `<div class="dp-grid">${membros.map((item, i) => ultimos[i]
+              ? duplaCartao(ultimos[i].bloco, item.nome, aguardando(item))
               : duplaCartaoVazio(item.nome, aguardando(item))).join('')}</div>`
           + (atualizado ? `<div class="dp-rodape">Resumo atualizado em ${atualizado.toLocaleDateString('pt-BR')}, ${atualizado.toLocaleTimeString('pt-BR', { hour:'2-digit', minute:'2-digit' })}</div>` : '');
 
