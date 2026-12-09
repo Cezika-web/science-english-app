@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Resumo Pós-Aula — Dan — CZK English</title>
+  <style>
+:root{
+  --page-bg: #f4f7fa;
+  --card-bg: #fff;
+  --accent: #16A34A;
+  --accent-dark: #15803D;
+  --green: #36b37e;
+  --muted: #6b7280;
+  --border: #DCF0E3;
+  --card-width: 720px;
+}
+html,body{ height:100%; margin:0; padding:0; background:var(--page-bg); font-family:Inter,"Segoe UI",Roboto,Arial,sans-serif; }
+.wrap{ min-height:100%; display:flex; align-items:flex-start; justify-content:center; padding:48px 20px; }
+.card{ width:100%; max-width:var(--card-width); background:var(--card-bg); border-radius:18px; padding:28px; box-shadow:0 6px 22px rgba(33,47,60,0.06); border:1px solid rgba(15,33,64,0.03); }
+header{ display:flex; justify-content:space-between; align-items:flex-start; gap:12px; margin-bottom:8px; }
+.badge{ background:linear-gradient(180deg,#fff,#F0FDF4); border:1px solid var(--border); padding:8px 12px; border-radius:999px; color:var(--accent); font-weight:700; font-size:0.85rem; }
+h1{ margin:0; font-size:1.3rem; color:#0f1724; }
+.meta{ color:var(--muted); font-size:0.92rem; margin-top:6px; }
+.actions{ display:flex; gap:10px; }
+.btn{ display:inline-flex; align-items:center; gap:8px; padding:10px 14px; border-radius:10px; border:none; background:var(--accent); color:#fff; text-decoration:none; font-weight:600; cursor:pointer; box-shadow:0 6px 14px rgba(22,163,74,0.12); }
+main{ margin-top:18px; }
+section{ margin-top:18px; }
+.panel{ background:#F7FDF9; border-radius:12px; padding:16px; border:1px solid var(--border); }
+.outline-card{ border-radius:10px; border:1px solid var(--border); padding:16px; background:#fff; }
+.vocab-grid{ display:flex; gap:14px; flex-wrap:wrap; margin-top:10px; }
+.vocab{ flex:1; min-width:220px; border-radius:10px; padding:14px; border:2px solid #C9E9D5; background:#fff; }
+.vocab.green{ border-color:#c9f3dc; background:#f5fff6; }
+.vocab.yellow{ border-color:#fde68a; background:#fffdf0; }
+.vocab h3{ margin:0; font-size:1rem; color:#14532D; min-width:0; overflow-wrap:anywhere; }
+.vocab p{ margin:8px 0 0 0; color:var(--muted); font-size:0.95rem; }
+.vocab-head{ display:flex; align-items:center; justify-content:space-between; gap:10px; }
+.vocab-say{ flex:0 0 auto; width:40px; height:40px; padding:0; border-radius:50%; cursor:pointer;
+  border:1px solid #C9E9D5; background:#F0FDF4; color:#15803D; font-size:1rem; line-height:1;
+  display:inline-flex; align-items:center; justify-content:center; font-family:inherit; }
+.vocab-say:hover{ background:#DCFCE7; }
+.vocab-say[data-czk-speaking="true"]{ background:var(--accent); border-color:var(--accent-dark); color:#fff;
+  animation:czk-pulse 0.9s ease-in-out infinite; }
+@keyframes czk-pulse{ 0%,100%{ transform:scale(1); } 50%{ transform:scale(1.08); } }
+@media (prefers-reduced-motion:reduce){ .vocab-say[data-czk-speaking="true"]{ animation:none; } }
+.media-row{ display:flex; gap:14px; margin-top:12px; flex-wrap:wrap; }
+.media-btn{ background:#fff; border:1px solid var(--border); padding:12px 16px; border-radius:10px; font-weight:700; color:var(--accent); text-decoration:none; display:inline-flex; align-items:center; gap:10px; min-width:200px; justify-content:center; }
+.homework{ background:#f3fff6; border:1px solid #d7f5df; border-radius:10px; padding:14px; margin-top:10px; }
+.speaking{ margin-top:18px; padding:16px; border-radius:12px; background:linear-gradient(180deg,#fff,#F7FDF9); border:1px solid var(--border); max-width:640px; }
+.speaking h2{ margin:0 0 10px 0; font-size:1.05rem; color:#0f1724; }
+.talk-table{ width:100%; border-collapse:collapse; overflow:hidden; background:#fff; border:1px solid #DCF0E3; font-size:0.9rem; }
+.talk-table th,.talk-table td{ padding:8px 10px; text-align:left; }
+.talk-table th{ background:#E7F6EC; color:#14532D; font-weight:700; border-bottom:1px solid #C9E9D5; }
+.row-teacher{ background:#E7F6EC; }
+.row-student{ background:#F3F4F6; }
+.talk-label{ font-weight:700; }
+.talk-percent{ font-weight:700; color:#0f1724; }
+.talk-time{ color:var(--muted); }
+footer{ margin-top:20px; color:var(--muted); font-size:0.9rem; text-align:center; }
+.ie-badge{ display:flex; align-items:center; gap:10px; margin-bottom:8px; }
+.ie-flag{ width:34px; height:22px; border-radius:4px; overflow:hidden; display:flex; box-shadow:0 0 0 1px rgba(0,0,0,0.08); flex-shrink:0; }
+.ie-flag span{ flex:1; height:100%; }
+.ie-shamrock{ font-size:1.4rem; line-height:1; }
+.ie-title{ font-weight:800; color:#0f1724; font-size:1.1rem; }
+.expr-tag{ display:inline-block; background:#14532D; color:#fff; font-weight:800; font-size:0.85rem; padding:3px 10px; border-radius:6px; margin-bottom:8px; }
+@media (max-width:720px){ .card{padding:18px;border-radius:14px;} .vocab-grid,.media-row{flex-direction:column;} }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <article class="card" role="main">
+
+      <header>
+        <div>
+          <div style="display:flex;gap:10px;align-items:center;">
+            <span class="badge">PÓS-AULA</span>
+            <h1>Perguntas, telefones e e-mails</h1>
+          </div>
+          <div class="meta" style="margin-top:8px;">
+            <strong>Professor:</strong> César &nbsp;•&nbsp;
+            <strong>Aluno:</strong> Dan &nbsp;•&nbsp;
+            <strong>Data:</strong> 12/07/2026
+          </div>
+        </div>
+        <div class="actions">
+          <a class="btn" href="#" data-czk-action="print" role="button">Imprimir / Salvar PDF</a>
+        </div>
+      </header>
+
+      <main>
+
+        <section class="panel">
+          <p style="margin:0;font-weight:600;color:#14532D;"><em>Dan, você praticou como pedir, entender e confirmar informações de contato em inglês. A aula terminou com o primeiro contato com perguntas sobre de onde alguém é.</em></p>
+        </section>
+
+        <section>
+          <h2 style="margin-bottom:8px;">Resumo da Aula</h2>
+          <div class="outline-card">
+            <p style="margin:0 0 8px;">Começamos pela revisão dos exercícios do app. Retomamos o sujeito com o <em>to be</em>, a ordem das perguntas e os possessivos <em>your</em>, <em>his</em>, <em>her</em> e <em>their</em>. Também relembramos <em>thirteen</em> e <em>fifteen</em>, dois números que mudam mais na forma quando comparados a <em>three</em> e <em>five</em>.</p>
+            <p style="margin:0 0 8px;">Na sequência, usamos <em>what</em> para perguntar nome, sobrenome, profissão, telefone e e-mail. Em quatro miniconversas, você anotou dados de contato e voltou a trechos para conferir o que ouviu. Praticamos reconhecer <em>it’s</em> antes de um número, distinguir <em>twenty</em> de <em>twenty-three</em> e identificar <em>at</em>, <em>dot</em> e o final do e-mail. Na leitura em dupla, você praticou <em>That’s right</em> para confirmar uma informação.</p>
+            <p style="margin:0;">Revisamos as saudações, <em>You’re welcome</em> como resposta a <em>Thank you</em> e a pronúncia de <em>Nice to meet you</em>, em que <em>meet you</em> pode soar como “mítchu” na fala conectada. Fechamos com <em>Where are you from?</em> e <em>We are from Manila</em>. A resposta com <em>we</em> mostra que, naquele diálogo, <em>you</em> se referia a mais de uma pessoa.</p>
+          </div>
+        </section>
+
+        <section>
+          <h2 style="margin-bottom:8px;">Frases usadas em aula</h2>
+          <div class="outline-card">
+            <ul>
+              <li><strong lang="en">Is your surname Brown?</strong> — Seu sobrenome é Brown?</li>
+              <li><strong lang="en">What&#x27;s his phone number?</strong> — Qual é o número de telefone dele?</li>
+              <li><strong lang="en">What is her email address?</strong> — Qual é o endereço de e-mail dela?</li>
+              <li><strong lang="en">My phone number is…</strong> — Meu número de telefone é…</li>
+              <li><strong lang="en">That&#x27;s right.</strong> — Isso mesmo.</li>
+              <li><strong lang="en">Thank you. / You&#x27;re welcome.</strong> — Obrigado. / De nada.</li>
+              <li><strong lang="en">How are you?</strong> — Como você está?</li>
+              <li><strong lang="en">How&#x27;s it going?</strong> — Como vão as coisas? / Tudo bem?</li>
+              <li><strong lang="en">Nice to meet you.</strong> — Prazer em conhecer você.</li>
+              <li><strong lang="en">Where are you from?</strong> — De onde você é? / De onde vocês são?</li>
+              <li><strong lang="en">We are from Manila.</strong> — Nós somos de Manila.</li>
+            </ul>
+          </div>
+        </section>
+
+        <section>
+          <h2 style="margin-bottom:8px;">Vocabulário-chave</h2>
+          <div class="vocab-grid">
+            <div class="vocab">
+              <div class="vocab-head">
+                <h3 lang="en">phone number</h3>
+                <button type="button" class="vocab-say" data-czk-say="phone number"
+                        aria-label="Ouvir a pronúncia de phone number" aria-pressed="false"
+                        title="Ouvir phone number">&#128266;</button>
+              </div>
+              <p><em>número de telefone</em><br><small>Use para pedir ou confirmar um número de contato.<br><span lang="en">What&#x27;s his phone number?</span></small></p>
+            </div>
+            <div class="vocab green">
+              <div class="vocab-head">
+                <h3 lang="en">email address</h3>
+                <button type="button" class="vocab-say" data-czk-say="email address"
+                        aria-label="Ouvir a pronúncia de email address" aria-pressed="false"
+                        title="Ouvir email address">&#128266;</button>
+              </div>
+              <p><em>endereço de e-mail</em><br><small>Ao ditar um e-mail, leia @ como at e o ponto como dot.<br><span lang="en">What is her email address?</span></small></p>
+            </div>
+            <div class="vocab yellow">
+              <div class="vocab-head">
+                <h3 lang="en">That&#x27;s right</h3>
+                <button type="button" class="vocab-say" data-czk-say="That&#x27;s right"
+                        aria-label="Ouvir a pronúncia de That&#x27;s right" aria-pressed="false"
+                        title="Ouvir That&#x27;s right">&#128266;</button>
+              </div>
+              <p><em>isso mesmo</em><br><small>Use para confirmar um nome, um número ou outra informação.<br><span lang="en">“Your first name is Elaine, right?” “That’s right.”</span></small></p>
+            </div>
+          </div>
+        </section>
+
+        <section>
+          <h2 style="margin-bottom:8px;">Vocabulário completo da aula</h2>
+          <div class="outline-card">
+            <h3 style="margin-top:0;">Dados pessoais</h3>
+            <ul>
+              <li><strong lang="en">first name</strong> — primeiro nome</li>
+              <li><strong lang="en">last name / surname</strong> — sobrenome</li>
+              <li><strong lang="en">address</strong> — endereço</li>
+              <li><strong lang="en">phone number</strong> — número de telefone</li>
+              <li><strong lang="en">email address</strong> — endereço de e-mail</li>
+              <li><strong lang="en">occupation</strong> — profissão</li>
+              <li><strong lang="en">engineer</strong> — engenheiro(a)</li>
+            </ul>
+            <h3>Soletração e números</h3>
+            <ul>
+              <li><strong lang="en">at</strong> — arroba (@)</li>
+              <li><strong lang="en">dot</strong> — ponto (.)</li>
+              <li><strong lang="en">dot com / dot net</strong> — .com / .net</li>
+              <li><strong lang="en">zero / oh</strong> — zero (oh é comum ao ditar números de telefone)</li>
+              <li><strong lang="en">thirteen / fifteen</strong> — treze / quinze</li>
+              <li><strong lang="en">twenty / twenty-three</strong> — vinte / vinte e três</li>
+            </ul>
+            <h3>Perguntas e pessoas</h3>
+            <ul>
+              <li><strong lang="en">what</strong> — o quê / qual</li>
+              <li><strong lang="en">where</strong> — onde</li>
+              <li><strong lang="en">who</strong> — quem</li>
+              <li><strong lang="en">from</strong> — de, para indicar origem</li>
+              <li><strong lang="en">you / he / she / they</strong> — você ou vocês / ele / ela / eles ou elas</li>
+              <li><strong lang="en">your / his / her / their</strong> — seu ou de vocês / dele / dela / deles ou delas</li>
+            </ul>
+            <h3>Saudações e respostas</h3>
+            <ul>
+              <li><strong lang="en">good morning</strong> — bom dia</li>
+              <li><strong lang="en">noon / midday</strong> — meio-dia</li>
+              <li><strong lang="en">good afternoon</strong> — boa tarde</li>
+              <li><strong lang="en">good evening</strong> — boa noite ao cumprimentar</li>
+              <li><strong lang="en">good night</strong> — boa noite ao se despedir ou ir dormir</li>
+              <li><strong lang="en">thank you / you’re welcome</strong> — obrigado / de nada</li>
+              <li><strong lang="en">how are you? / how’s it going?</strong> — como você está? / tudo bem?</li>
+              <li><strong lang="en">nice to meet you</strong> — prazer em conhecer você</li>
+              <li><strong lang="en">that’s right</strong> — isso mesmo</li>
+              <li><strong lang="en">left / right</strong> — esquerda / direita</li>
+              <li><strong lang="en">hangover</strong> — ressaca, expressão da conversa inicial</li>
+            </ul>
+          </div>
+        </section>
+
+        <section>
+          <h2 style="margin-bottom:8px;">Correções importantes</h2>
+          <div class="outline-card">
+            <p style="margin:0 0 6px;"><strong>1. Ordem da pergunta com <em>to be</em></strong></p>
+            <p style="margin:0 0 4px;color:#c53030;">Your surname is Brown?</p>
+            <p style="margin:0 0 14px;color:#276749;"><strong>Is your surname Brown?</strong> — Na pergunta praticada, <em>is</em> vem antes de <em>your surname</em>.</p>
+            <p style="margin:0 0 6px;"><strong>2. Ordem das palavras</strong></p>
+            <p style="margin:0 0 4px;color:#c53030;">number phone</p>
+            <p style="margin:0 0 14px;color:#276749;"><strong>phone number</strong> — Em <em>phone number</em>, <em>phone</em> indica o tipo de número.</p>
+            <p style="margin:0 0 6px;"><strong>3. Possessivos</strong></p>
+            <p style="margin:0 0 4px;color:#c53030;">“What is her name?” → “Qual é o nome dele?”</p>
+            <p style="margin:0 0 14px;color:#276749;"><strong>“What is her name?” → “Qual é o nome dela?”</strong> — Use <em>her</em> para “dela”, <em>his</em> para “dele”, <em>your</em> para “seu/sua” e <em>their</em> para “deles/delas”.</p>
+            <p style="margin:0 0 6px;"><strong>4. Escuta de números</strong></p>
+            <p style="margin:0 0 4px;color:#c53030;">Ouvir <em>eight</em> no começo da resposta</p>
+            <p style="margin:0 0 14px;color:#276749;"><strong>Reconhecer It’s… antes dos dígitos</strong> — <em>It’s</em> é a contração de <em>it is</em>. Em respostas com <em>is</em>, <em>it</em> funciona como sujeito.</p>
+            <p style="margin:0 0 6px;"><strong>5. Final do e-mail</strong></p>
+            <p style="margin:0 0 4px;color:#c53030;">Escrever .com ao ouvir dot net</p>
+            <p style="margin:0 0 14px;color:#276749;"><strong>Escrever .net ao ouvir dot net</strong> — O <em>dot</em> indica o ponto. Escute também o que vem depois dele.</p>
+            <p style="margin:0 0 6px;"><strong>6. Cumprimentos</strong></p>
+            <p style="margin:0 0 4px;color:#c53030;">Good morning à tarde</p>
+            <p style="margin:0 0 14px;color:#276749;"><strong>Good afternoon à tarde</strong> — <em>After</em> significa “depois” e <em>noon</em> significa “meio-dia”. À noite, use <em>Good evening</em> ao chegar e <em>Good night</em> ao se despedir.</p>
+            <p style="margin:0 0 6px;"><strong>7. Preposição nas perguntas de origem</strong></p>
+            <p style="margin:0 0 4px;color:#c53030;">We are you from?</p>
+            <p style="margin:0 0 14px;color:#276749;"><strong>Where are you from?</strong> — <em>Where</em> abre a pergunta, <em>are</em> vem antes de <em>you</em> e <em>from</em> fica no final.</p>
+          </div>
+        </section>
+
+        <!-- GRAVAÇÃO — só inclua esta seção se houver link do YouTube.
+             Sem link, remova a seção inteira: nada de botão morto. -->
+        <section>
+          <h2 style="margin-bottom:8px;">Gravação da aula</h2>
+          <div class="media-row">
+            <a class="media-btn" href="https://youtu.be/fz7pABUs5vo" target="_blank" rel="noopener noreferrer" role="button"
+               style="background:linear-gradient(180deg,var(--accent-dark),var(--accent));color:#fff;border:none;width:100%;flex:1 1 100%;min-width:0;box-sizing:border-box;padding:14px 16px;">
+              🎥 Assistir gravação
+            </a>
+          </div>
+        </section>
+
+        <!-- TALK TIME -->
+        <section class="speaking" aria-label="Distribuição de fala">
+          <h2>Tempo de Fala (Talk Time)</h2>
+          <table class="talk-table">
+            <thead>
+              <tr><th>Quem falou</th><th>Porcentagem</th><th>Duração aproximada</th></tr>
+            </thead>
+            <tbody>
+              <tr class="row-teacher">
+                <td><span class="talk-label">César (Professor)</span></td>
+                <td><span class="talk-percent">77%</span></td>
+                <td class="talk-time">29 min 15 s</td>
+              </tr>
+              <tr class="row-student">
+                <td><span class="talk-label">Dan</span></td>
+                <td><span class="talk-percent">23%</span></td>
+                <td class="talk-time">8 min 36 s</td>
+              </tr>
+            </tbody>
+          </table>
+          <p style="margin:10px 0 0;color:var(--muted);font-size:0.86rem;">Estimativa pelos intervalos de fala marcados na transcrição, excluindo áudios dos exercícios e pausas.</p>
+        </section>
+
+        <!-- HOMEWORK -->
+        <section>
+          <h2 style="margin-bottom:8px;">Homework</h2>
+          <div class="homework">
+            <p style="margin:0 0 8px 0;">📌 <strong>Lição de casa:</strong></p>
+            <ul style="margin:0 0 6px 18px;padding:0;font-size:0.94rem;color:var(--muted);">
+              <li>Faça o <strong>Desafio no app até a aula de quarta-feira</strong>. Vamos revisar a primeira parte juntos.</li>
+              <li>Deixe pronto o último item da atividade para finalizarmos na próxima aula.</li>
+              <li>Ao revisar a gravação, anote um telefone e um e-mail fictícios do exercício. Depois, leia os dados em voz alta e confirme com <em>That’s right</em>.</li>
+              <li>Leia este pós-aula de <strong>2 a 3 vezes</strong> durante a semana.</li>
+            </ul>
+          </div>
+        </section>
+
+      </main>
+
+      <footer>
+        <p style="margin:18px 0 0 0;color:var(--muted);font-size:0.9rem;">
+          © 2025 CZK English • Este conteúdo é exclusivo para fins educacionais. • Suporte: czkenglish@gmail.com
+        </p>
+      </footer>
+
+    </article>
+  </div>
+
+  <!-- ÁUDIO DAS PALAVRAS-CHAVE — uma única função para o pós-aula inteiro.
+       Aberto direto: fala aqui mesmo. Dentro do app: pede ao app e quem fala é ele
+       (o app remove este script e injeta o próprio, então nada daqui roda por lá). -->
+  <script>
+  (function(){
+    var host = window.parent === window ? null : window.parent;
+    var active = null, pendingId = 0, acked = false, fallbackTimer = null, audioEl = null;
+
+    function mark(btn, on){
+      if(!btn) return;
+      btn.setAttribute('data-czk-speaking', on ? 'true' : 'false');
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    }
+    function clearActive(){ mark(active, false); active = null; }
+
+    function warn(msg){
+      var box = document.getElementById('czk-audio-msg');
+      if(!box){
+        box = document.createElement('div');
+        box.id = 'czk-audio-msg';
+        box.setAttribute('role', 'status');
+        box.style.cssText = 'position:fixed;left:50%;bottom:16px;transform:translateX(-50%);max-width:92vw;'
+          + 'background:#FBF7F1;color:#5C4530;border:1px solid #E3D5C3;border-radius:10px;padding:10px 14px;'
+          + 'font:600 0.85rem Inter,"Segoe UI",Roboto,Arial,sans-serif;box-shadow:0 6px 18px rgba(0,0,0,.12);z-index:99;';
+        document.body.appendChild(box);
+      }
+      box.textContent = msg;
+      box.style.display = 'block';
+      clearTimeout(warn._t);
+      warn._t = setTimeout(function(){ box.style.display = 'none'; }, 4000);
+    }
+
+    function stopAll(){
+      if(fallbackTimer){ clearTimeout(fallbackTimer); fallbackTimer = null; }
+      if(audioEl){ try{ audioEl.pause(); }catch(e){} audioEl = null; }
+      try{ if(window.speechSynthesis) window.speechSynthesis.cancel(); }catch(e){}
+      if(host){ try{ host.postMessage({ source:'czk-posaula', type:'stop' }, '*'); }catch(e){} }
+      clearActive();
+    }
+
+    function localSpeak(text, btn){
+      var synth = window.speechSynthesis;
+      if(!synth || typeof window.SpeechSynthesisUtterance !== 'function'){
+        warn('Este aparelho ainda não tem voz em inglês.');
+        clearActive();
+        return;
+      }
+      synth.cancel();
+      var u = new SpeechSynthesisUtterance(text);
+      var isPhrase = text.trim().split(/\s+/).length > 1;
+      u.lang = 'en-US'; u.rate = isPhrase ? 0.95 : 0.88; u.pitch = 1;
+      function score(v){
+        var n = /^en[-_]US/i.test(v.lang) ? 100 : 0;
+        if(/natural|neural|premium|enhanced/i.test(v.name)) n += 80;
+        if(/samantha|ava/i.test(v.name)) n += 65;
+        if(/google.*(us|english)|aria/i.test(v.name)) n += 55;
+        if(/zira/i.test(v.name)) n += 35;
+        if(v.localService) n += 5;
+        return n;
+      }
+      var en = synth.getVoices().filter(function(v){ return /^en[-_]/i.test(v.lang); });
+      var pick = en.sort(function(a,b){ return score(b) - score(a); })[0];
+      if(pick) u.voice = pick;
+      u.onstart = function(){ mark(btn, true); };
+      u.onend = function(){ if(active === btn) clearActive(); };
+      u.onerror = function(ev){
+        if(ev.error !== 'canceled' && ev.error !== 'interrupted') warn('Não consegui reproduzir o áudio agora.');
+        if(active === btn) clearActive();
+      };
+      synth.speak(u);
+    }
+
+    function requestSpeech(text, btn){
+      if(!host){ localSpeak(text, btn); return; }
+      acked = false;
+      var id = ++pendingId;
+      try{ host.postMessage({ source:'czk-posaula', type:'speak', id:id, text:text }, '*'); }
+      catch(e){ localSpeak(text, btn); return; }
+      fallbackTimer = setTimeout(function(){
+        if(!acked && active === btn) localSpeak(text, btn);
+      }, 700);
+    }
+
+    function play(btn){
+      var text = (btn.getAttribute('data-czk-say') || '').trim();
+      if(!text) return;
+      var wasActive = (active === btn);
+      stopAll();
+      if(wasActive) return;
+      active = btn; mark(btn, true);
+      // data-czk-audio já aceita um MP3 pronto (voz clonada do professor).
+      var url = btn.getAttribute('data-czk-audio');
+      if(url && /^https:\/\//i.test(url)){
+        audioEl = new Audio(url);
+        audioEl.onended = function(){ if(active === btn) clearActive(); };
+        audioEl.onerror = function(){ if(active === btn) requestSpeech(text, btn); };
+        var p = audioEl.play();
+        if(p && p.catch) p.catch(function(){ if(active === btn) requestSpeech(text, btn); });
+        return;
+      }
+      requestSpeech(text, btn);
+    }
+
+    window.addEventListener('message', function(ev){
+      var d = ev.data;
+      if(!d || d.source !== 'czk-app' || d.id !== pendingId) return;
+      if(d.type === 'speak-ack'){ acked = true; if(fallbackTimer){ clearTimeout(fallbackTimer); fallbackTimer = null; } return; }
+      if(d.type === 'speak-start'){ mark(active, true); return; }
+      if(d.type === 'speak-end'){ clearActive(); return; }
+      if(d.type === 'speak-error'){ warn('Este aparelho ainda não tem voz em inglês.'); clearActive(); }
+    });
+
+    document.addEventListener('click', function(ev){
+      var t = ev.target;
+      if(!t || !t.closest) return;
+      var btn = t.closest('[data-czk-say]');
+      if(btn){ ev.preventDefault(); play(btn); return; }
+      var pr = t.closest('[data-czk-action="print"]');
+      if(pr){ ev.preventDefault(); try{ window.print(); }catch(e){} }
+    });
+  })();
+  </script>
+</body>
+</html>
