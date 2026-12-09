@@ -932,6 +932,38 @@
     @media (max-width:900px) { .finance-split { grid-template-columns:1fr; } .finance-mini-kpis { grid-template-columns:repeat(2,minmax(0,1fr)); } }
     @media (max-width:850px) { .finance-kpis { grid-template-columns:repeat(2,minmax(0,1fr)); } .finance-layout { grid-template-columns:1fr; } }
     @media (max-width:520px) { .finance-kpis, .finance-summary { grid-template-columns:1fr; } .finance-toolbar .btn-add { flex:1; padding:9px; } }
+    /* Pauta da dupla: abas, um cartão por aluno e erro com a palavra que mudou em destaque. */
+    .dp-sub { color:var(--muted); font-size:.82rem; margin-bottom:12px; }
+    .dp-abas { display:flex; gap:6px; margin-bottom:14px; }
+    .dp-aba { flex:1; padding:9px 10px; border:1px solid var(--border); background:#f8fafc; border-radius:10px; font:inherit; font-size:.83rem; font-weight:700; color:#475569; cursor:pointer; }
+    .dp-aba.on { background:#fff; color:#0f172a; border-color:#94a3b8; box-shadow:0 1px 0 #94a3b8; }
+    .dp-grid { display:grid; grid-template-columns:1fr 1fr; gap:14px; align-items:start; }
+    .dp-aluno { border:1px solid var(--border); border-radius:14px; padding:14px; background:var(--card); min-width:0; }
+    .dp-topo { display:flex; justify-content:space-between; align-items:baseline; gap:8px; }
+    .dp-nome { font-size:1.05rem; font-weight:800; }
+    .dp-pct { font-size:1.25rem; font-weight:800; }
+    .dp-muted { color:var(--muted); font-size:.8rem; }
+    .dp-tit { font-size:.7rem; font-weight:800; text-transform:uppercase; letter-spacing:.05em; color:var(--muted); margin:14px 0 6px; }
+    .dp-chips { display:flex; gap:6px; flex-wrap:wrap; margin-top:9px; }
+    .dp-chip { padding:3px 10px; border-radius:999px; font-size:.73rem; font-weight:700; }
+    .dp-padroes { padding:10px 12px; border-radius:10px; background:#FFFBEB; border:1px solid #FDE68A; color:#78350F; font-size:.82rem; line-height:1.55; white-space:pre-wrap; }
+    .dp-erro { padding:9px 0; border-top:1px solid var(--border); font-size:.84rem; }
+    .dp-erro:first-of-type { border-top:none; padding-top:2px; }
+    .dp-q { color:var(--muted); line-height:1.4; margin-bottom:3px; }
+    .dp-r { display:flex; gap:8px; align-items:baseline; flex-wrap:wrap; line-height:1.55; }
+    .dp-tag { margin-left:auto; font-size:.66rem; font-weight:800; text-transform:uppercase; }
+    .dp-exp { color:var(--muted); line-height:1.45; margin-top:3px; }
+    .dp-x { color:#B91C1C; text-decoration:line-through; font-weight:700; }
+    .dp-ok { color:#166534; font-weight:800; }
+    .dp-bobos { font-size:.82rem; line-height:1.7; padding-top:8px; border-top:1px solid var(--border); }
+    .dp-bobos span.par { display:block; }
+    .dp-priorizar { padding:10px 12px; border-radius:10px; background:#EFF6FF; border:1px solid #BFDBFE; color:#1E3A8A; font-size:.82rem; line-height:1.5; }
+    .dp-falta { margin-top:12px; font-size:.78rem; color:#64748B; background:#F1F5F9; border-radius:8px; padding:7px 10px; }
+    .dp-vazio { text-align:center; color:var(--muted); font-size:.85rem; padding:18px 6px; line-height:1.5; }
+    .dp-aviso { margin-bottom:12px; padding:11px 13px; border-radius:10px; background:#F1F5F9; color:#475569; font-size:.84rem; line-height:1.5; }
+    .dp-privado { padding:11px 13px; border-radius:10px; background:#FFFBEB; border:1px solid #FCD34D; font-size:.84rem; color:#78350F; margin-bottom:12px; }
+    .dp-rodape { margin-top:12px; font-size:.74rem; color:var(--muted); text-align:right; }
+    @media (max-width:720px) { .dp-grid { grid-template-columns:1fr; } .dp-aba { font-size:.76rem; padding:8px 6px; } }
   </style>
 </head>
 <body>
@@ -4231,7 +4263,9 @@
 
     function calendarSyncBriefing(context, type, uid, canOpen = true) {
       const entity = calendarEntity(uid);
-      const alunoValido = entity?.kind === 'student';
+      // Aula em dupla (2+ alunos) também tem pauta, mas só pelo cartão da agenda: lá se sabe
+      // em que DIA o professor clicou, que é o que escolhe as correções da dupla.
+      const alunoValido = entity?.kind === 'student' || (context === 'pop' && entity?.kind === 'group' && entity.members.length >= 2);
       const ehAula = type === 'lesson';
       const button = document.getElementById(`calendar-${context}-briefing`);
       const notice = document.getElementById(`calendar-${context}-briefing-notice`);
@@ -4476,6 +4510,7 @@
     async function openBriefing(uid, nome, observacoes) {
       const body = document.getElementById('briefing-body');
       document.getElementById('briefing-title').textContent = `Pauta · ${nome || 'Aluno'}`;
+      document.querySelector('#briefing-modal .modal').style.maxWidth = '660px';   // a da dupla é mais larga
       body.innerHTML = '<div class="loading">Montando a pauta...</div>';
       document.getElementById('briefing-modal').classList.add('open');
       try {
@@ -4515,6 +4550,159 @@
       }
     }
 
+    // ── PAUTA DA DUPLA ──────────────────────────────────────────────────
+    // Duas abas: "Correções" (para passar com os dois juntos na tela — nada privado) e
+    // "Só para mim" (mensalidade, faltas, quem não abriu o pós-aula...). As correções vêm de
+    // classGroups/{grupo}.pautas.d{AAAAMMDD}, gravado pela skill correcao-app (pauta_dupla.py)
+    // na hora em que o professor corrige: o navegador só LÊ, não grava nada aqui.
+    const duplaChave = dia => 'd' + String(dia || '').replace(/-/g, '');
+    const DUPLA_COR = { grave:'#B91C1C', mediano:'#B45309', bobo:'#64748B' };
+
+    // Mostra só a(s) palavra(s) que mudou: a errada riscada e a certa em verde. Maiúscula e
+    // pontuação não contam (regra do professor), exceto o pronome "I".
+    function duplaDif(escreveu, correto) {
+      const dividir = texto => String(texto || '').trim().split(/\s+/).filter(Boolean);
+      const A = dividir(escreveu), B = dividir(correto);
+      const norm = palavra => {
+        const limpa = palavra.replace(/[.,!?;:"“”]/g, '');
+        return /^i(['´’]|$)/i.test(limpa) ? limpa : limpa.toLowerCase();
+      };
+      const n = A.length, m = B.length;
+      const L = Array.from({ length:n + 1 }, () => Array(m + 1).fill(0));
+      for (let i = n - 1; i >= 0; i--) for (let j = m - 1; j >= 0; j--)
+        L[i][j] = norm(A[i]) === norm(B[j]) ? L[i + 1][j + 1] + 1 : Math.max(L[i + 1][j], L[i][j + 1]);
+      const a = [], b = []; let i = 0, j = 0;
+      while (i < n && j < m) {
+        if (norm(A[i]) === norm(B[j])) { a.push(esc(A[i])); b.push(esc(B[j])); i++; j++; }
+        else if (L[i + 1][j] >= L[i][j + 1]) { a.push(`<span class="dp-x">${esc(A[i])}</span>`); i++; }
+        else { b.push(`<span class="dp-ok">${esc(B[j])}</span>`); j++; }
+      }
+      while (i < n) a.push(`<span class="dp-x">${esc(A[i++])}</span>`);
+      while (j < m) b.push(`<span class="dp-ok">${esc(B[j++])}</span>`);
+      return { escreveu:a.join(' ') || '<i style="color:var(--muted)">em branco</i>', correto:b.join(' ') };
+    }
+
+    function duplaCartao(bloco, nome, aguardando) {
+      const total = bloco.totais || {}, contagem = total.erros || {};
+      const atividades = bloco.atividades || [], erros = bloco.erros || [];
+      const plural = (qtd, um, varios) => `${qtd} ${qtd > 1 ? varios : um}`;
+      const chips = [
+        contagem.grave ? `<span class="dp-chip" style="background:#FEE2E2;color:#991B1B;">${plural(contagem.grave, 'grave', 'graves')}</span>` : '',
+        contagem.mediano ? `<span class="dp-chip" style="background:#FEF3C7;color:#92400E;">${plural(contagem.mediano, 'mediano', 'medianos')}</span>` : '',
+        contagem.bobo ? `<span class="dp-chip" style="background:#F1F5F9;color:#475569;">${plural(contagem.bobo, 'detalhe', 'detalhes')}</span>` : '',
+        !contagem.grave && !contagem.mediano && !contagem.bobo ? '<span class="dp-chip" style="background:#DCFCE7;color:#166534;">sem erros</span>' : '',
+      ].join('');
+      const importantes = erros.filter(item => item.tipo !== 'bobo');
+      const bobos = erros.filter(item => item.tipo === 'bobo');
+      const pct = Number(total.pct || 0);
+      return `<div class="dp-aluno">
+        <div class="dp-topo"><span class="dp-nome">${esc(nome)}</span><span class="dp-pct" style="color:${pct >= 80 ? '#166534' : '#475569'};">${pct}%</span></div>
+        <div class="dp-muted">${atividades.length} atividade${atividades.length === 1 ? '' : 's'} · ${Number(total.corretas || 0)} acertos de ${Number(total.respondidas || 0)}</div>
+        <div class="dp-chips">${chips}</div>
+        <div class="dp-muted" style="margin-top:8px;">${atividades.map(item => `${esc(String(item.titulo || '').split(' — ')[0])} <b>${esc(item.placar || '')}</b>`).join(' · ')}</div>
+        ${bloco.padroes ? `<div class="dp-tit">Padrões</div><div class="dp-padroes">${esc(bloco.padroes)}</div>` : ''}
+        ${erros.length ? '<div class="dp-tit">Para rever junto</div>' : ''}
+        ${importantes.map(item => { const dif = duplaDif(item.escreveu, item.correto); return `<div class="dp-erro">
+            ${item.pergunta ? `<div class="dp-q">${esc(item.pergunta)}</div>` : ''}
+            <div class="dp-r"><span>${dif.escreveu}</span> <span style="color:var(--muted);">→</span> <span>${dif.correto}</span>
+              <span class="dp-tag" style="color:${DUPLA_COR[item.tipo] || 'var(--muted)'};">${esc(item.tipo)}</span></div>
+            ${item.explicacao ? `<div class="dp-exp">${esc(item.explicacao)}</div>` : ''}</div>`; }).join('')}
+        ${bobos.length ? `<div class="dp-bobos"><div class="dp-muted" style="margin-bottom:3px;font-weight:700;">Detalhes de digitação</div>${bobos.map(item => {
+            const dif = duplaDif(item.escreveu, item.correto);
+            return `<span class="par">${dif.escreveu} <span style="color:var(--muted);">→</span> ${dif.correto}</span>`; }).join('')}</div>` : ''}
+        ${bloco.priorizar ? `<div class="dp-tit">Para a próxima</div><div class="dp-priorizar">${esc(bloco.priorizar)}</div>` : ''}
+        ${aguardando ? `<div class="dp-falta">⏳ Falta corrigir: ${aguardando} atividade${aguardando > 1 ? 's' : ''} que ${esc(nome)} já terminou.</div>` : ''}
+      </div>`;
+    }
+
+    function duplaCartaoVazio(nome, aguardando) {
+      return `<div class="dp-aluno"><div class="dp-nome">${esc(nome)}</div>
+        <div class="dp-vazio">${aguardando
+          ? `${esc(nome)} já terminou ${aguardando} atividade${aguardando > 1 ? 's' : ''} que ainda não ${aguardando > 1 ? 'foram corrigidas' : 'foi corrigida'}.`
+          : `Nenhuma atividade corrigida de ${esc(nome)} para esta aula ainda.`}</div></div>`;
+    }
+
+    async function openBriefingDupla(entidade, aula, observacoes) {
+      const corpo = document.getElementById('briefing-body');
+      document.querySelector('#briefing-modal .modal').style.maxWidth = '920px';
+      document.getElementById('briefing-title').textContent = `Pauta · ${entidade.label}`;
+      corpo.innerHTML = '<div class="loading">Montando a pauta...</div>';
+      document.getElementById('briefing-modal').classList.add('open');
+      try {
+        const semanaPassada = briefingSegundaAnterior();
+        const [grupoSnap, rankSnap, membros] = await Promise.all([
+          getDoc(doc(db, 'schools', escolaAtual, 'classGroups', entidade.group.id)).catch(() => null),
+          getDoc(doc(db, 'challengeRankings', semanaPassada)).catch(() => null),
+          Promise.all(entidade.members.map(async aluno => {
+            const [posSnap, actSnap] = await Promise.all([
+              getDocs(query(collection(db, 'students', aluno.uid, 'posaulas'), orderBy('createdAt', 'desc'))).catch(() => ({ docs:[] })),
+              getDocs(query(collection(db, 'students', aluno.uid, 'activities'), orderBy('createdAt', 'desc'))).catch(() => ({ docs:[] })),
+            ]);
+            const posaulas = posSnap.docs.map(item => item.data());
+            const faltas = await briefingFaltas(aluno.uid, new Set(posaulas.map(briefingDiaDaAula).filter(Boolean))).catch(() => []);
+            return { aluno, posaula:posaulas[0] || null, atividades:actSnap.docs.map(item => item.data()), faltas,
+              nome:aluno.firstName || (aluno.name || '').split(' ')[0] };
+          })),
+        ]);
+        const pautas = grupoSnap?.exists?.() ? (grupoSnap.data().pautas || {}) : {};
+        const pauta = pautas[duplaChave(aula.dia)] || null;
+        const aguardando = item => item.atividades.filter(ativ => ativ.finalizada === true && ativ.status !== 'corrected').length;
+
+        // Aba 1 — para passar com os dois: só o que é de aula, nada de mensalidade ou falta.
+        const algum = membros.some(item => pauta?.membros?.[item.aluno.uid]);
+        const atualizado = pauta?.atualizadoEm ? briefingData(pauta.atualizadoEm) : null;
+        const correcoes = (algum ? '' : '<div class="dp-aviso">Nada foi colocado na pauta desta aula ainda. Corrija as atividades deles e o resumo de cada um aparece aqui.</div>')
+          + `<div class="dp-grid">${membros.map(item => pauta?.membros?.[item.aluno.uid]
+              ? duplaCartao(pauta.membros[item.aluno.uid], item.nome, aguardando(item))
+              : duplaCartaoVazio(item.nome, aguardando(item))).join('')}</div>`
+          + (atualizado ? `<div class="dp-rodape">Resumo atualizado em ${atualizado.toLocaleDateString('pt-BR')}, ${atualizado.toLocaleTimeString('pt-BR', { hour:'2-digit', minute:'2-digit' })}</div>` : '');
+
+        // Aba 2 — só do professor: o que a pauta de um aluno só já mostrava.
+        const ranking = rankSnap?.exists?.() ? (rankSnap.data().ranking || []) : [];
+        const houveDesafio = Boolean(rankSnap?.exists?.());
+        const posaulas = membros.map(item => item.posaula).filter(Boolean)
+          .sort((a, b) => (briefingDiaDaAula(b) || '').localeCompare(briefingDiaDaAula(a) || ''));
+        const posaula = posaulas[0] || null;
+        const privado = '<div class="dp-privado"><b>Só para você</b> — não aparece na outra aba, então dá para compartilhar a tela sem mostrar isto.</div>'
+          + `<div class="dp-grid">${membros.map(item => {
+              const linhaDesafio = ranking.find(linha => linha.uid === item.aluno.uid);
+              return `<div class="dp-aluno"><div class="dp-nome" style="margin-bottom:9px;">${esc(item.nome)}</div>
+                ${briefingSelos({ uid:item.aluno.uid, aluno:item.aluno, posaula:item.posaula, atividades:item.atividades, linhaDesafio, houveDesafio })}
+                ${briefingBlocoFaltas(item.nome, item.faltas)}
+                ${briefingDesafio(linhaDesafio, semanaPassada)}</div>`;
+            }).join('')}</div>`
+          + '<div style="margin-top:18px;">'
+          + briefingUltimaAula(posaula) + briefingConteudoDaAula(posaula)
+          + (observacoes ? briefingBloco('Seu lembrete para esta aula',
+              `<div style="padding:12px 14px;border-radius:12px;background:#EFF6FF;border:1px solid #BFDBFE;color:#1E3A8A;font-size:.85rem;line-height:1.55;white-space:pre-wrap;">${esc(observacoes)}</div>`) : '')
+          + (posaula?.html ? '<button class="btn-secondary" id="briefing-open-posaula" type="button" style="width:100%;">Ver o pós-aula completo</button>' : '')
+          + '</div>';
+
+        const dia = aula.dia ? new Date(`${aula.dia}T00:00:00`) : null;
+        const quando = [dia && !Number.isNaN(dia.getTime()) ? dia.toLocaleDateString('pt-BR', { weekday:'long', day:'2-digit', month:'2-digit' }) : '',
+          aula.inicio && aula.fim ? `${aula.inicio}–${aula.fim}` : ''].filter(Boolean).join(' · ');
+        corpo.innerHTML = `<div class="dp-sub">${esc(quando)}</div>
+          <div class="dp-abas"><button class="dp-aba on" data-aba="correcoes" type="button">📝 Correções para passar com eles</button>
+            <button class="dp-aba" data-aba="privado" type="button">🔒 Só para mim</button></div>
+          <div id="dp-conteudo"></div>`;
+        const abas = { correcoes, privado };
+        const mostrar = aba => {
+          document.getElementById('dp-conteudo').innerHTML = abas[aba];
+          corpo.querySelectorAll('.dp-aba').forEach(botao => botao.classList.toggle('on', botao.dataset.aba === aba));
+          const abrir = document.getElementById('briefing-open-posaula');
+          if (abrir) abrir.onclick = () => {
+            document.getElementById('posaula-view-title').textContent = adminPostTitle(posaula);
+            document.getElementById('posaula-view-frame').srcdoc = sanitizeReaderHtml(posaula.html);
+            document.getElementById('posaula-view-modal').classList.add('open');
+          };
+        };
+        corpo.querySelectorAll('.dp-aba').forEach(botao => botao.onclick = () => mostrar(botao.dataset.aba));
+        mostrar('correcoes');
+      } catch (error) {
+        corpo.innerHTML = `<div class="form-msg err" style="display:block;">Erro ao montar a pauta: ${esc(error.message)}</div>`;
+      }
+    }
+
     // Fechar o pós-aula devolve para a pauta, que continua aberta atrás.
     const fecharPosaulaView = () => {
       document.getElementById('posaula-view-modal').classList.remove('open');
@@ -4529,6 +4717,15 @@
       const uid = document.getElementById('calendar-pop-student').value;
       if (calendarPopDraft?.type !== 'lesson' || !calendarPopDraft.id || !uid) return;
       const notas = calendarPopDraft.notes || '';
+      const entidade = calendarEntity(uid);
+      if (entidade?.kind === 'group') {                    // aula em dupla: pauta com as correções dos dois
+        if (entidade.members.length < 2) return;
+        const aula = { dia:calendarPopDraft.ocorrencia || calendarPopDraft.date || '',
+          inicio:calendarPopDraft.startTime || '', fim:calendarPopDraft.endTime || '' };
+        closeCalendarPop();
+        openBriefingDupla(entidade, aula, notas);
+        return;
+      }
       const aluno = allStudents.find(item => item.uid === uid);
       if (!aluno || aluno.archived) return;
       closeCalendarPop();                       // sai da frente: a pauta abre limpa sobre a agenda
