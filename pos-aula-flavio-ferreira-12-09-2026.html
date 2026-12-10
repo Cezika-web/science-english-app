@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Resumo Pós-Aula — Flávio Ferreira — Science English</title>
+  <style>
+:root{
+  --page-bg: #f4f7fa;
+  --card-bg: #fff;
+  --accent: #16A34A;
+  --accent-dark: #15803D;
+  --green: #36b37e;
+  --muted: #6b7280;
+  --border: #DCF0E3;
+  --card-width: 720px;
+}
+html,body{ height:100%; margin:0; padding:0; background:var(--page-bg); font-family:Inter,"Segoe UI",Roboto,Arial,sans-serif; }
+.wrap{ min-height:100%; display:flex; align-items:flex-start; justify-content:center; padding:48px 20px; }
+.card{ width:100%; max-width:var(--card-width); background:var(--card-bg); border-radius:18px; padding:28px; box-shadow:0 6px 22px rgba(33,47,60,0.06); border:1px solid rgba(15,33,64,0.03); }
+header{ display:flex; justify-content:space-between; align-items:flex-start; gap:12px; margin-bottom:8px; }
+.badge{ background:linear-gradient(180deg,#fff,#F0FDF4); border:1px solid var(--border); padding:8px 12px; border-radius:999px; color:var(--accent); font-weight:700; font-size:0.85rem; }
+h1{ margin:0; font-size:1.3rem; color:#0f1724; }
+.meta{ color:var(--muted); font-size:0.92rem; margin-top:6px; }
+.actions{ display:flex; gap:10px; }
+.btn{ display:inline-flex; align-items:center; gap:8px; padding:10px 14px; border-radius:10px; border:none; background:var(--accent); color:#fff; text-decoration:none; font-weight:600; cursor:pointer; box-shadow:0 6px 14px rgba(22,163,74,0.12); }
+main{ margin-top:18px; }
+section{ margin-top:18px; }
+.panel{ background:#F7FDF9; border-radius:12px; padding:16px; border:1px solid var(--border); }
+.outline-card{ border-radius:10px; border:1px solid var(--border); padding:16px; background:#fff; }
+.vocab-grid{ display:flex; gap:14px; flex-wrap:wrap; margin-top:10px; }
+.vocab{ flex:1; min-width:220px; border-radius:10px; padding:14px; border:2px solid #C9E9D5; background:#fff; }
+.vocab.green{ border-color:#c9f3dc; background:#f5fff6; }
+.vocab.yellow{ border-color:#fde68a; background:#fffdf0; }
+.vocab h3{ margin:0; font-size:1rem; color:#14532D; min-width:0; overflow-wrap:anywhere; }
+.vocab p{ margin:8px 0 0 0; color:var(--muted); font-size:0.95rem; }
+.vocab-head{ display:flex; align-items:center; justify-content:space-between; gap:10px; }
+.vocab-say{ flex:0 0 auto; width:40px; height:40px; padding:0; border-radius:50%; cursor:pointer;
+  border:1px solid #C9E9D5; background:#F0FDF4; color:#15803D; font-size:1rem; line-height:1;
+  display:inline-flex; align-items:center; justify-content:center; font-family:inherit; }
+.vocab-say:hover{ background:#DCFCE7; }
+.vocab-say[data-czk-speaking="true"]{ background:var(--accent); border-color:var(--accent-dark); color:#fff;
+  animation:czk-pulse 0.9s ease-in-out infinite; }
+@keyframes czk-pulse{ 0%,100%{ transform:scale(1); } 50%{ transform:scale(1.08); } }
+@media (prefers-reduced-motion:reduce){ .vocab-say[data-czk-speaking="true"]{ animation:none; } }
+.media-row{ display:flex; gap:14px; margin-top:12px; flex-wrap:wrap; }
+.media-btn{ background:#fff; border:1px solid var(--border); padding:12px 16px; border-radius:10px; font-weight:700; color:var(--accent); text-decoration:none; display:inline-flex; align-items:center; gap:10px; min-width:200px; justify-content:center; }
+.homework{ background:#f3fff6; border:1px solid #d7f5df; border-radius:10px; padding:14px; margin-top:10px; }
+.speaking{ margin-top:18px; padding:16px; border-radius:12px; background:linear-gradient(180deg,#fff,#F7FDF9); border:1px solid var(--border); max-width:640px; }
+.speaking h2{ margin:0 0 10px 0; font-size:1.05rem; color:#0f1724; }
+.talk-table{ width:100%; border-collapse:collapse; overflow:hidden; background:#fff; border:1px solid #DCF0E3; font-size:0.9rem; }
+.talk-table th,.talk-table td{ padding:8px 10px; text-align:left; }
+.talk-table th{ background:#E7F6EC; color:#14532D; font-weight:700; border-bottom:1px solid #C9E9D5; }
+.row-teacher{ background:#E7F6EC; }
+.row-student{ background:#F3F4F6; }
+.talk-label{ font-weight:700; }
+.talk-percent{ font-weight:700; color:#0f1724; }
+.talk-time{ color:var(--muted); }
+footer{ margin-top:20px; color:var(--muted); font-size:0.9rem; text-align:center; }
+.ie-badge{ display:flex; align-items:center; gap:10px; margin-bottom:8px; }
+.ie-flag{ width:34px; height:22px; border-radius:4px; overflow:hidden; display:flex; box-shadow:0 0 0 1px rgba(0,0,0,0.08); flex-shrink:0; }
+.ie-flag span{ flex:1; height:100%; }
+.ie-shamrock{ font-size:1.4rem; line-height:1; }
+.ie-title{ font-weight:800; color:#0f1724; font-size:1.1rem; }
+.expr-tag{ display:inline-block; background:#14532D; color:#fff; font-weight:800; font-size:0.85rem; padding:3px 10px; border-radius:6px; margin-bottom:8px; }
+@media (max-width:720px){ .card{padding:18px;border-radius:14px;} .vocab-grid,.media-row{flex-direction:column;} }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <article class="card" role="main">
+
+      <header>
+        <div>
+          <div style="display:flex;gap:10px;align-items:center;">
+            <span class="badge">PÓS-AULA</span>
+            <h1>Hábitos, preposições e estimativas em inglês</h1>
+          </div>
+          <div class="meta" style="margin-top:8px;">
+            <strong>Professor:</strong> César &nbsp;•&nbsp;
+            <strong>Aluno:</strong> Flávio Ferreira &nbsp;•&nbsp;
+            <strong>Data:</strong> 12/09/2026
+          </div>
+        </div>
+        <div class="actions">
+          <a class="btn" href="#" data-czk-action="print" role="button">Imprimir / Salvar PDF</a>
+        </div>
+      </header>
+
+      <main>
+
+        <section class="panel">
+          <p style="margin:0;font-weight:600;color:#14532D;"><em>Flávio, nesta aula você revisou frases dos seus áudios e praticou como entender perguntas sobre números antes de dar um palpite.</em></p>
+        </section>
+
+        <section>
+          <h2 style="margin-bottom:8px;">Resumo da Aula</h2>
+          <div class="outline-card">
+            <p style="margin:0 0 8px;">Começamos pelos áudios das atividades. Comparamos <em>used to</em>, <em>be used to</em> e <em>get used to</em> e retomamos a diferença entre <em>it</em> e <em>they</em>. A revisão passou pelas preposições de tempo e lugar e por frases sobre a sua rotina no trabalho.</p>
+            <p style="margin:0 0 8px;">No jogo de estimativas, lemos perguntas sobre padres católicos, equipamentos de estações de esqui e moedas. Trabalhamos o sentido de <em>How many …?</em>, sem precisar saber o número exato, e vimos expressões como <em>napkin math</em>, <em>drag lift</em> e <em>currency</em>.</p>
+            <p style="margin:0;">No final voltamos à concordância. Seu ponto de atenção é encontrar o sujeito antes de decidir se o verbo no presente precisa do <em>-s</em>.</p>
+            <p>Dois trechos para retomar no vídeo: por volta de 12:25, compare as preposições nas frases do turno; por volta de 32:55, ouça a diferença entre math e match e como o contexto ajuda a entender napkin math.</p>
+          </div>
+        </section>
+
+        <section>
+          <h2 style="margin-bottom:8px;">Frases usadas em aula</h2>
+          <div class="outline-card">
+            <ul>
+              <li><strong lang="en">I used to play soccer every weekend.</strong> — Eu costumava jogar futebol todo fim de semana.</li>
+              <li><strong lang="en">I have a work permit.</strong> — Eu tenho uma autorização de trabalho.</li>
+              <li><strong lang="en">I give everyone a task at the start of my shift.</strong> — Eu dou uma tarefa a cada pessoa no começo do meu turno.</li>
+              <li><strong lang="en">How many Catholic priests are there in the world?</strong> — Quantos padres católicos existem no mundo?</li>
+            </ul>
+            <p style="margin:12px 0 4px;"><strong>Exemplos de revisão</strong></p>
+            <ul>
+              <li><strong lang="en">At the start of my shift, I brief my team.</strong> — No começo do meu turno, passo as instruções para a equipe.</li>
+              <li><strong lang="en">I’m getting used to playing.</strong> — Estou me acostumando a jogar.</li>
+              <li><strong lang="en">Can I have a napkin, please?</strong> — Pode me dar um guardanapo, por favor?</li>
+              <li><strong lang="en">How many ski lifts are there in the world?</strong> — Quantos meios de subida para esqui existem no mundo?</li>
+            </ul>
+          </div>
+        </section>
+
+        <section>
+          <h2 style="margin-bottom:8px;">Vocabulário-chave</h2>
+          <div class="vocab-grid">
+            <div class="vocab">
+              <div class="vocab-head">
+                <h3 lang="en">work permit</h3>
+                <button type="button" class="vocab-say" data-czk-say="work permit"
+                        aria-label="Ouvir a pronúncia de work permit" aria-pressed="false"
+                        title="Ouvir work permit">&#128266;</button>
+              </div>
+              <p><em>autorização de trabalho</em><br><small><span lang="en">I have a work permit.</span></small></p>
+            </div>
+            <div class="vocab green">
+              <div class="vocab-head">
+                <h3 lang="en">napkin math</h3>
+                <button type="button" class="vocab-say" data-czk-say="napkin math"
+                        aria-label="Ouvir a pronúncia de napkin math" aria-pressed="false"
+                        title="Ouvir napkin math">&#128266;</button>
+              </div>
+              <p><em>conta rápida e aproximada</em><br><small><span lang="en">That’s just napkin math.</span></small></p>
+            </div>
+            <div class="vocab yellow">
+              <div class="vocab-head">
+                <h3 lang="en">drag lift</h3>
+                <button type="button" class="vocab-say" data-czk-say="drag lift"
+                        aria-label="Ouvir a pronúncia de drag lift" aria-pressed="false"
+                        title="Ouvir drag lift">&#128266;</button>
+              </div>
+              <p><em>equipamento que puxa esquiadores morro acima</em><br><small><span lang="en">We took the drag lift.</span></small></p>
+            </div>
+          </div>
+        </section>
+
+        <section>
+          <h2 style="margin-bottom:8px;">Vocabulário completo da aula</h2>
+          <div class="outline-card">
+            <h3 style="margin-top:0;">Rotina e autorização de trabalho</h3>
+            <ul>
+              <li><strong lang="en">shift</strong> — turno de trabalho</li>
+              <li><strong lang="en">at the start of my shift</strong> — no começo do meu turno; at marca o ponto inicial</li>
+              <li><strong lang="en">team / team member</strong> — equipe / integrante da equipe</li>
+              <li><strong lang="en">brief the team</strong> — passar instruções à equipe; brief funciona como verbo</li>
+              <li><strong lang="en">briefly</strong> — brevemente; é advérbio, não substitui o verbo brief</li>
+              <li><strong lang="en">task</strong> — tarefa</li>
+              <li><strong lang="en">give everyone a task</strong> — dar uma tarefa a cada pessoa da equipe</li>
+              <li><strong lang="en">organized</strong> — organizado; não confundir com organize, “organizar”</li>
+              <li><strong lang="en">work permit</strong> — autorização de trabalho; diga a work permit para uma autorização</li>
+            </ul>
+            <h3>Hábitos, adaptação e preposições</h3>
+            <ul>
+              <li><strong lang="en">used to + verbo</strong> — costumava fazer algo no passado: I used to play</li>
+              <li><strong lang="en">be used to + -ing</strong> — estar acostumado a algo: I’m used to playing</li>
+              <li><strong lang="en">get used to + -ing</strong> — acostumar-se com algo: I’m getting used to playing</li>
+              <li><strong lang="en">at work</strong> — no trabalho</li>
+              <li><strong lang="en">in 2026 / on Saturday / at eight</strong> — em 2026 / no sábado / às oito</li>
+              <li><strong lang="en">in Ireland / on a street / at a specific address</strong> — na Irlanda / numa rua / em um endereço específico</li>
+            </ul>
+            <h3>Jogo de estimativas</h3>
+            <ul>
+              <li><strong lang="en">how many … are there?</strong> — quantos/quanta(s) existem? Use com substantivo plural contável</li>
+              <li><strong lang="en">guess / prediction</strong> — palpite / previsão</li>
+              <li><strong lang="en">napkin</strong> — guardanapo; Can I have a napkin, please?</li>
+              <li><strong lang="en">math / match</strong> — matemática / partida ou combinação; math termina com som de th</li>
+              <li><strong lang="en">napkin math</strong> — conta rápida e aproximada, feita sem cálculo detalhado</li>
+              <li><strong lang="en">half a million</strong> — meio milhão</li>
+              <li><strong lang="en">one in six</strong> — um em cada seis</li>
+              <li><strong lang="en">currency / coin</strong> — moeda de um país ou sistema / moeda física</li>
+              <li><strong lang="en">parish / priest</strong> — paróquia / padre ou sacerdote</li>
+              <li><strong lang="en">ski lift</strong> — termo geral para equipamento que leva pessoas morro acima</li>
+              <li><strong lang="en">chairlift / gondola</strong> — teleférico de cadeiras / teleférico de cabine</li>
+              <li><strong lang="en">drag lift</strong> — equipamento que puxa o esquiador pela pista</li>
+              <li><strong lang="en">may / be able to</strong> — indicar possibilidade / conseguir, ser capaz de</li>
+            </ul>
+          </div>
+        </section>
+
+        <section>
+          <h2 style="margin-bottom:8px;">Correções importantes</h2>
+          <div class="outline-card">
+            <p style="margin:0 0 6px;"><strong>1. Hábito antigo, costume e adaptação</strong></p>
+            <p style="margin:0 0 4px;color:#c53030;">Usar a mesma estrutura para os três sentidos.</p>
+            <p style="margin:0 0 14px;color:#276749;"><strong>I used to play. / I’m used to playing. / I’m getting used to playing.</strong> — Hábito antigo pede verbo-base. Depois de be/get used to, a ação vem em -ing.</p>
+            <p style="margin:0 0 6px;"><strong>2. Início do turno</strong></p>
+            <p style="margin:0 0 4px;color:#c53030;">on the start of my shift / at start my shift</p>
+            <p style="margin:0 0 14px;color:#276749;"><strong>at the start of my shift</strong> — Use o bloco at the start of, incluindo the e of.</p>
+            <p style="margin:0 0 6px;"><strong>3. Horários, dias e anos</strong></p>
+            <p style="margin:0 0 4px;color:#c53030;">Usar in, on e at como se fossem equivalentes.</p>
+            <p style="margin:0 0 14px;color:#276749;"><strong>in 2026 / on Saturday / at eight</strong> — No recorte praticado, in acompanha o ano, on o dia e at a hora marcada.</p>
+            <p style="margin:0 0 6px;"><strong>4. Função do adjetivo</strong></p>
+            <p style="margin:0 0 4px;color:#c53030;">I am organize.</p>
+            <p style="margin:0 0 14px;color:#276749;"><strong>I am organized.</strong> — Depois de am, use o adjetivo para se descrever. Organize é o verbo em I organize the tasks.</p>
+            <p style="margin:0 0 6px;"><strong>5. Artigo antes da autorização</strong></p>
+            <p style="margin:0 0 4px;color:#c53030;">I have work permit.</p>
+            <p style="margin:0 0 14px;color:#276749;"><strong>I have a work permit.</strong> — Como falamos de uma autorização contável e singular, use a.</p>
+            <p style="margin:0 0 6px;"><strong>6. Concordância com I e com my work</strong></p>
+            <p style="margin:0 0 4px;color:#c53030;">I gives everyone a task. / My work allow me to …</p>
+            <p style="margin:0 0 14px;color:#276749;"><strong>I give everyone a task. / My work allows me to …</strong> — No presente simples, compare I give com it gives. My work pede a mesma concordância de it.</p>
+            <p style="margin:0 0 6px;"><strong>7. Pergunta com How many</strong></p>
+            <p style="margin:0 0 4px;color:#c53030;">How many Catholic priests there are?</p>
+            <p style="margin:0 0 14px;color:#276749;"><strong>How many Catholic priests are there?</strong> — Na pergunta direta, inverta there are para are there. How many vem antes do substantivo no plural.</p>
+            <p style="margin:0 0 6px;"><strong>8. Guardanapo e conta aproximada</strong></p>
+            <p style="margin:0 0 4px;color:#c53030;">Ler napkin math como napkin match.</p>
+            <p style="margin:0 0 14px;color:#276749;"><strong>napkin math</strong> — Math termina com th (/θ/); match termina com o som de tch (/tʃ/). Napkin math é um cálculo aproximado.</p>
+            <p style="margin:0 0 6px;"><strong>9. Padre e paróquia</strong></p>
+            <p style="margin:0 0 4px;color:#c53030;">Usar parish para se referir ao padre.</p>
+            <p style="margin:0 0 14px;color:#276749;"><strong>a priest works in a parish</strong> — Priest é a pessoa; parish é a paróquia.</p>
+          </div>
+        </section>
+
+        <section>
+          <h2 style="margin-bottom:8px;">Gravação da aula</h2>
+          <div class="media-row">
+            <a class="media-btn" href="https://youtu.be/48Fa1UZg7J0" target="_blank" rel="noopener noreferrer" role="button"
+               style="background:linear-gradient(180deg,var(--accent-dark),var(--accent));color:#fff;border:none;width:100%;flex:1 1 100%;min-width:0;box-sizing:border-box;padding:14px 16px;">
+              🎥 Assistir gravação
+            </a>
+          </div>
+        </section>
+
+        <!-- TALK TIME -->
+        <section class="speaking" aria-label="Distribuição de fala">
+          <h2>Tempo de Fala (Talk Time)</h2>
+          <table class="talk-table">
+            <thead>
+              <tr><th>Quem falou</th><th>Porcentagem</th><th>Duração aproximada</th></tr>
+            </thead>
+            <tbody>
+              <tr class="row-teacher">
+                <td><span class="talk-label">César (Professor)</span></td>
+                <td><span class="talk-percent">64%</span></td>
+                <td class="talk-time">33 min 15 s</td>
+              </tr>
+              <tr class="row-student">
+                <td><span class="talk-label">Flávio Ferreira</span></td>
+                <td><span class="talk-percent">36%</span></td>
+                <td class="talk-time">18 min 37 s</td>
+              </tr>
+            </tbody>
+          </table>
+          <p style="margin:10px 0 0;color:var(--muted);font-size:0.86rem;">Estimativa pelos intervalos de fala identificados na transcrição do Zoom. Os totais não representam a duração integral da aula.</p>
+        </section>
+
+        <!-- HOMEWORK -->
+        <section>
+          <h2 style="margin-bottom:8px;">Homework</h2>
+          <div class="homework">
+            <p style="margin:0 0 8px 0;">📌 <strong>Lição de casa:</strong></p>
+            <ul style="margin:0 0 6px 18px;padding:0;font-size:0.94rem;color:var(--muted);">
+              <li>Leia este pós-aula de <strong>2 a 3 vezes</strong> durante a semana.</li>
+            </ul>
+          </div>
+        </section>
+
+      </main>
+
+      <footer>
+        <p style="margin:18px 0 0 0;color:var(--muted);font-size:0.9rem;">
+          © 2025 Science English • Este conteúdo é exclusivo para fins educacionais. • Suporte: czkenglish@gmail.com
+        </p>
+      </footer>
+
+    </article>
+  </div>
+
+  <!-- ÁUDIO DAS PALAVRAS-CHAVE — uma única função para o pós-aula inteiro.
+       Aberto direto: fala aqui mesmo. Dentro do app: pede ao app e quem fala é ele
+       (o app remove este script e injeta o próprio, então nada daqui roda por lá). -->
+  <script>
+  (function(){
+    var host = window.parent === window ? null : window.parent;
+    var active = null, pendingId = 0, acked = false, fallbackTimer = null, audioEl = null;
+
+    function mark(btn, on){
+      if(!btn) return;
+      btn.setAttribute('data-czk-speaking', on ? 'true' : 'false');
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    }
+    function clearActive(){ mark(active, false); active = null; }
+
+    function warn(msg){
+      var box = document.getElementById('czk-audio-msg');
+      if(!box){
+        box = document.createElement('div');
+        box.id = 'czk-audio-msg';
+        box.setAttribute('role', 'status');
+        box.style.cssText = 'position:fixed;left:50%;bottom:16px;transform:translateX(-50%);max-width:92vw;'
+          + 'background:#FBF7F1;color:#5C4530;border:1px solid #E3D5C3;border-radius:10px;padding:10px 14px;'
+          + 'font:600 0.85rem Inter,"Segoe UI",Roboto,Arial,sans-serif;box-shadow:0 6px 18px rgba(0,0,0,.12);z-index:99;';
+        document.body.appendChild(box);
+      }
+      box.textContent = msg;
+      box.style.display = 'block';
+      clearTimeout(warn._t);
+      warn._t = setTimeout(function(){ box.style.display = 'none'; }, 4000);
+    }
+
+    function stopAll(){
+      if(fallbackTimer){ clearTimeout(fallbackTimer); fallbackTimer = null; }
+      if(audioEl){ try{ audioEl.pause(); }catch(e){} audioEl = null; }
+      try{ if(window.speechSynthesis) window.speechSynthesis.cancel(); }catch(e){}
+      if(host){ try{ host.postMessage({ source:'czk-posaula', type:'stop' }, '*'); }catch(e){} }
+      clearActive();
+    }
+
+    function localSpeak(text, btn){
+      var synth = window.speechSynthesis;
+      if(!synth || typeof window.SpeechSynthesisUtterance !== 'function'){
+        warn('Este aparelho ainda não tem voz em inglês.');
+        clearActive();
+        return;
+      }
+      synth.cancel();
+      var u = new SpeechSynthesisUtterance(text);
+      var isPhrase = text.trim().split(/\s+/).length > 1;
+      u.lang = 'en-US'; u.rate = isPhrase ? 0.95 : 0.88; u.pitch = 1;
+      function score(v){
+        var n = /^en[-_]US/i.test(v.lang) ? 100 : 0;
+        if(/natural|neural|premium|enhanced/i.test(v.name)) n += 80;
+        if(/samantha|ava/i.test(v.name)) n += 65;
+        if(/google.*(us|english)|aria/i.test(v.name)) n += 55;
+        if(/zira/i.test(v.name)) n += 35;
+        if(v.localService) n += 5;
+        return n;
+      }
+      var en = synth.getVoices().filter(function(v){ return /^en[-_]/i.test(v.lang); });
+      var pick = en.sort(function(a,b){ return score(b) - score(a); })[0];
+      if(pick) u.voice = pick;
+      u.onstart = function(){ mark(btn, true); };
+      u.onend = function(){ if(active === btn) clearActive(); };
+      u.onerror = function(ev){
+        if(ev.error !== 'canceled' && ev.error !== 'interrupted') warn('Não consegui reproduzir o áudio agora.');
+        if(active === btn) clearActive();
+      };
+      synth.speak(u);
+    }
+
+    function requestSpeech(text, btn){
+      if(!host){ localSpeak(text, btn); return; }
+      acked = false;
+      var id = ++pendingId;
+      try{ host.postMessage({ source:'czk-posaula', type:'speak', id:id, text:text }, '*'); }
+      catch(e){ localSpeak(text, btn); return; }
+      fallbackTimer = setTimeout(function(){
+        if(!acked && active === btn) localSpeak(text, btn);
+      }, 700);
+    }
+
+    function play(btn){
+      var text = (btn.getAttribute('data-czk-say') || '').trim();
+      if(!text) return;
+      var wasActive = (active === btn);
+      stopAll();
+      if(wasActive) return;
+      active = btn; mark(btn, true);
+      // data-czk-audio já aceita um MP3 pronto (voz clonada do professor).
+      var url = btn.getAttribute('data-czk-audio');
+      if(url && /^https:\/\//i.test(url)){
+        audioEl = new Audio(url);
+        audioEl.onended = function(){ if(active === btn) clearActive(); };
+        audioEl.onerror = function(){ if(active === btn) requestSpeech(text, btn); };
+        var p = audioEl.play();
+        if(p && p.catch) p.catch(function(){ if(active === btn) requestSpeech(text, btn); });
+        return;
+      }
+      requestSpeech(text, btn);
+    }
+
+    window.addEventListener('message', function(ev){
+      var d = ev.data;
+      if(!d || d.source !== 'czk-app' || d.id !== pendingId) return;
+      if(d.type === 'speak-ack'){ acked = true; if(fallbackTimer){ clearTimeout(fallbackTimer); fallbackTimer = null; } return; }
+      if(d.type === 'speak-start'){ mark(active, true); return; }
+      if(d.type === 'speak-end'){ clearActive(); return; }
+      if(d.type === 'speak-error'){ warn('Este aparelho ainda não tem voz em inglês.'); clearActive(); }
+    });
+
+    document.addEventListener('click', function(ev){
+      var t = ev.target;
+      if(!t || !t.closest) return;
+      var btn = t.closest('[data-czk-say]');
+      if(btn){ ev.preventDefault(); play(btn); return; }
+      var pr = t.closest('[data-czk-action="print"]');
+      if(pr){ ev.preventDefault(); try{ window.print(); }catch(e){} }
+    });
+  })();
+  </script>
+</body>
+</html>
