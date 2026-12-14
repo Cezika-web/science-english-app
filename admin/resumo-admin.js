@@ -23,7 +23,7 @@ const CAT = {
 };
 // o que o aluno pode compartilhar (ids iguais aos do app); "top1" liga a aba 🥇 Top 1 e o slide dourado
 const SLIDES = [['aulas', 'Aulas ao vivo'], ['minutos', 'Minutos de estudo'], ['palavras', 'Palavras novas'], ['chunks', 'Expressões'], ['gramatica', 'Gramática'],
-  ['erro', 'Erro que virou aprendizado'], ['constancia', 'Constância'], ['melhor', 'Melhor momento'], ['evolucao', 'Evolução'], ['clube', 'Clube'],
+  ['erro', 'Erro que virou aprendizado'], ['constancia', 'Constância'], ['melhor', 'Desafio'], ['evolucao', 'Evolução'], ['clube', 'Clube'],
   ['ranking', 'Entre todos os alunos'], ['top1', '🥇 Top 1'], ['fim', 'Resultado final']];
 const CARTOES = [['a', 'Resumão'], ['b', 'Clube'], ['c', 'Jornada'], ['d', 'Pôster de palavras'], ['e', 'Só o ranking']];
 const OCULTAVEIS = SLIDES.filter(s => s[0] !== 'fim');
@@ -236,8 +236,9 @@ export function initResumoAdmin(ctx) {
       const dados = {};
       await pool(alunos, 4, async s => {
         const g = sub => getDocs(collection(db, 'students', s.uid, sub)).catch(() => ({ docs: [] }));
-        const [pos, act, voc, uso] = await Promise.all([g('posaulas'), g('activities'), g('vocabulario'), g('usage')]);
-        dados[s.uid] = { s, registro: pos.docs.map(d => ({ id: d.id, ...d.data() })), pos: pos.docs.map(d => ({ id: d.id, ...d.data() })), act: act.docs.map(d => d.data()), voc: voc.docs.map(d => d.data()), uso: uso.docs.map(d => ({ date: d.id, secs: (d.data() || {}).secs || {} })) };
+        const [pos, act, voc, uso, subs] = await Promise.all([g('posaulas'), g('activities'), g('vocabulario'), g('usage'), getDocs(collection(db, 'students', s.uid, 'challengeSubmissions')).catch(() => null)]);
+        if (!subs) falhas.push('Respostas do Desafio de ' + nameOf(s));
+        dados[s.uid] = { s, registro: pos.docs.map(d => ({ id: d.id, ...d.data() })), pos: pos.docs.map(d => ({ id: d.id, ...d.data() })), act: act.docs.map(d => d.data()), voc: voc.docs.map(d => d.data()), uso: uso.docs.map(d => ({ date: d.id, secs: (d.data() || {}).secs || {} })), subs: subs && subs.docs.map(d => ({ id: d.id, ...d.data() })) };
         setProg(`Lendo alunos... ${++feitos}/${alunos.length}`);
       });
 
@@ -275,6 +276,10 @@ export function initResumoAdmin(ctx) {
         desafio: desafio[d.s.uid] || [],
       }));
       const out = R.computeAll(inputs, { ano, talkMin: Number(F.talkMin) || R.DEFAULTS.talkMin, ateKey: ateKey() });
+      Object.values(dados).forEach(d => {
+        const resumo = out.docs[d.s.uid];
+        if (resumo) resumo.desafioDetalhes = R.resumoDesafio(desafio[d.s.uid] || [], d.subs, desafio.posicoes[d.s.uid], desafio.completo);
+      });
       // tempo no app de TODOS os alunos calculados: total, sem importar quando cada um começou
       const tempos = Object.values(dados).map(d => {
         const u = d.uso.filter(x => String(x.date).startsWith(String(ano))), seg = x => Number((x.secs || {}).total || 0);
@@ -298,15 +303,24 @@ export function initResumoAdmin(ctx) {
   }
   async function lerDesafio(ano, falhas) {
     const por = {};
-    const semanas = await getDocs(collection(db, 'challengeWeeks')).catch(() => ({ docs: [] }));
-    const chaves = semanas.docs.map(d => d.id).filter(k => /^\d{4}-\d{2}-\d{2}$/.test(k) && +k.slice(0, 4) === ano);
+    let completo = true;
+    const semanas = await getDocs(collection(db, 'challengeWeeks'));
+    const chaves = semanas.docs.filter(d => {
+      const k = d.id, data = d.data(), reveal = R.util.toDate(data.revealAt);
+      return /^\d{4}-\d{2}-\d{2}$/.test(k) && +k.slice(0, 4) === ano && (!reveal || reveal.getTime() <= Date.now());
+    }).map(d => d.id);
     await pool(chaves, 6, async k => {
       try {
         const s = await getDoc(doc(db, 'challengeRankings', k));
         if (!s.exists()) return;
-        (s.data().ranking || []).forEach(r => { if (r && r.uid) (por[r.uid] = por[r.uid] || []).push({ weekKey: k, score: Number(r.score || 0) }); });
-      } catch (e) { falhas.push('Desafio ' + k); }          // semana ainda não revelada: o Firestore não deixa ler
+        (s.data().ranking || []).forEach(r => { if (r && r.uid) (por[r.uid] = por[r.uid] || []).push({ weekKey: k, score: Number(r.score || 0), partsCompleted: Number(r.partsCompleted || 0) }); });
+      } catch (e) { completo = false; falhas.push('Ranking do Desafio ' + k); }
     });
+    const totais = Object.keys(por).map(uid => ({ uid, score: por[uid].reduce((n, w) => n + w.score, 0) })).sort((a, b) => b.score - a.score);
+    let pos = 0, anterior = null;
+    por.posicoes = {};
+    totais.forEach(r => { if (anterior === null || r.score !== anterior) pos++; anterior = r.score; por.posicoes[r.uid] = pos; });
+    por.completo = completo;
     return por;
   }
 

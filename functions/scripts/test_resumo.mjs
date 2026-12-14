@@ -49,18 +49,19 @@ ok('correctionsFromHtml: pega o ❌ e o ✅ da pós-aula real', () => {
 // ───────── TODAS as pós-aulas reais ─────────
 const arquivos = fs.readdirSync(raiz).filter(f => /^pos-aula-.+\.html$/.test(f));
 ok(`pós-aulas reais (${arquivos.length}): todas têm tempo de fala legível`, () => {
-  let comFala = 0, comSeg = 0, comCorr = 0, semGravacao = 0, semCorrecaoNaSecao = 0;
+  let comFala = 0, comSeg = 0, comCorr = 0, semGravacao = 0, estimada = 0, semCorrecaoNaSecao = 0;
   for (const f of arquivos) {
     const html = fs.readFileSync(path.join(raiz, f), 'utf8');
     const t = R.talkFromPost({ html }, 'x');
     if (t && t.pct != null) comFala += 1;
-    else if (/n[ãa]o houve grava|n[ãa]o h[áa] medida|sem grava|n[ãa]o mensurado|n[ãa]o teve grava/i.test(html)) semGravacao += 1;   // aula presencial: não existe medida
+    else if (/n[ãa]o houve grava|n[ãa]o h[áa] medida|sem grava|n[ãa]o mensurado|n[ãa]o teve grava|sem medi[çc][ãa]o nesta aula presencial|n[ãa]o h[áa] registro de participa[çc][ãa]o ou avalia[çc][ãa]o oral/i.test(html)) semGravacao += 1;
+    else if (/estimativa aproximada da distribui[çc][ãa]o de fala na dupla/i.test(html)) estimada += 1;   // aula presencial: não existe medida
     if (t && t.sec != null && t.total) comSeg += 1;
     const c = R.correctionsFromHtml(html);
     if (c.length) comCorr += 1; else if (/Corre[çc][õo]es importantes/i.test(html)) semCorrecaoNaSecao += 1;
   }
-  console.log(`      ${comFala}/${arquivos.length} com %, ${semGravacao} aulas sem gravação, ${comSeg} com segundos, ${comCorr} com correções (${semCorrecaoNaSecao} têm a seção mas nenhum ❌/✅ legível)`);
-  assert.equal(comFala + semGravacao, arquivos.length, 'toda pós-aula tem a medida OU diz que não houve gravação');
+  console.log(`      ${comFala}/${arquivos.length} com %, ${semGravacao} aulas sem medição, ${estimada} com estimativa de dupla, ${comSeg} com segundos, ${comCorr} com correções (${semCorrecaoNaSecao} têm a seção mas nenhum ❌/✅ legível)`);
+  assert.equal(comFala + semGravacao + estimada, arquivos.length, 'toda pós-aula tem medição legível, informa ausência de medição ou identifica uma estimativa de dupla');
   assert.ok(comSeg / arquivos.length >= 0.85, 'pelo menos 85% com segundos exatos');
   assert.ok(comCorr / arquivos.length >= 0.7, 'correções legíveis na grande maioria (os dois formatos de HTML)');
 });

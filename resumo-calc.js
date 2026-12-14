@@ -674,9 +674,35 @@
     return { docs: docs, stats: stats };
   }
 
+  // Contagem e média usam somente rodadas individuais concluídas de semanas reveladas.
+  // Se faltar alguma resposta, não fabricamos uma média a partir de dados incompletos.
+  function resumoDesafio(semanas, subs, posicao, completo) {
+    if (!completo || !Array.isArray(subs)) return { disponivel: false };
+    var porParte = {};
+    subs.forEach(function (s) {
+      var m = /^(\d{4}-\d{2}-\d{2})-part-([12])(?:-retry-\d+)?$/.exec(String(s.id || s.roundId || ''));
+      if (!m || !s.completed || !Array.isArray(s.answers)) return;
+      var k = m[1] + '-' + m[2], antigo = porParte[k];
+      if (!antigo || String(s.id).indexOf('-retry-') >= 0 && String(s.id) > String(antigo.id)) porParte[k] = s;
+    });
+    var pontos = 0, perguntas = 0, esperadas = 0, encontradas = 0;
+    semanas.forEach(function (w) {
+      pontos += Number(w.score || 0); esperadas += Number(w.partsCompleted || 0);
+      [1, 2].forEach(function (parte) {
+        var sub = porParte[w.weekKey + '-' + parte];
+        if (sub) { perguntas += sub.answers.length; encontradas++; }
+      });
+    });
+    var completoRespostas = esperadas === encontradas && (esperadas > 0 || semanas.length === 0);
+    return { disponivel: true, participou: semanas.length > 0, semanas: semanas.length, pontos: pontos,
+      perguntas: completoRespostas ? perguntas : null,
+      media: completoRespostas && perguntas ? Math.round(pontos / perguntas * 10) / 10 : null,
+      posicao: posicao || null };
+  }
+
   return {
     METRICS: METRICS, BUCKETS: BUCKETS, DEFAULTS: DEFAULTS, THEMES: THEMES, CHUNKS: CHUNKS, MES3: MES3, MESES: MESES, DIAS: DIAS,
-    presencaDe: presencaDe, quemRecebe: quemRecebe, computeStudent: computeStudent, computeAll: computeAll, buildQuiz: buildQuiz, bucketOf: bucketOf,
+    resumoDesafio: resumoDesafio, presencaDe: presencaDe, quemRecebe: quemRecebe, computeStudent: computeStudent, computeAll: computeAll, buildQuiz: buildQuiz, bucketOf: bucketOf,
     talkFromPost: talkFromPost, correctionsFromHtml: correctionsFromHtml, parseSeconds: parseSeconds, topicOf: topicOf,
     util: { toDate: toDate, dayKey: dayKey, monthKey: monthKey, addDays: addDays, text: text, hasWord: hasWord, plain: plain, mondayOf: mondayOf },
   };

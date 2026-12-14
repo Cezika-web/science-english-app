@@ -361,7 +361,7 @@
 <script type="text/babel" data-presets="react" src="trilha.jsx?v=94"></script>
 <script type="text/babel" data-presets="react" src="novidades.jsx?v=94"></script>
 <script type="text/babel" data-presets="react" src="resumo-share.jsx?v=100"></script>
-<script type="text/babel" data-presets="react" src="resumo.jsx?v=100"></script>
+<script type="text/babel" data-presets="react" src="resumo.jsx?v=103"></script>
 <script type="text/babel" data-presets="react">
 const FB_CONFIG = {
   apiKey:            "AIzaSyDgDlLyU15p8wQ1YtCN8NebGes_oq3atU8",
@@ -3399,7 +3399,7 @@ function PalavraDoDia({ vocab }) {
   );
 }
 
-function HomeTab({ student, posaulas, activities, onOpenPost, onGoActivities, adesao, onOpenAdesao, vocab, resumo, onOpenResumo }) {
+function HomeTab({ student, posaulas, activities, onOpenPost, onGoActivities, adesao, onOpenAdesao, vocab, resumo, onOpenResumo, resumoJaAberto }) {
   const latest = posaulas[0] || null;
   const trLatest = latest ? TRILHAS[postTrilha(latest)] : null;   // a última aula é da trilha? Então o cartão ganha a cor dela.
   const [openGroups, setOpenGroups] = useState({});
@@ -3491,7 +3491,7 @@ function HomeTab({ student, posaulas, activities, onOpenPost, onGoActivities, ad
       <InstallBanner />
 
       {/* Resumo anual (resumo.jsx): só existe depois da data que o professor definiu e se o resumo do aluno estiver pronto */}
-      {typeof ResumoBanner === 'function' && resumo && <ResumoBanner resumo={resumo} onOpen={onOpenResumo} />}
+      {typeof ResumoBanner === 'function' && resumo && <ResumoBanner resumo={resumo} jaAberto={resumoJaAberto} onOpen={onOpenResumo} />}
 
       {/* Meta de estudo de hoje (aparece depois da liberação da Adesão): toque abre a página de adesão */}
       <div className="h-grid">
@@ -6596,10 +6596,11 @@ function App() {
   const adesao = useAdesaoData(student, posaulas, activities, tab, extras);   // meta de estudo e adesão (Início, Progresso e a página)
   // Resumo anual (resumo.jsx). O typeof protege todo mundo caso o arquivo não carregue; o hook é chamado sempre na mesma ordem.
   const resumo = typeof useResumoAnual === 'function' ? useResumoAnual(student, mirror) : null;
-  const [resumoAberto, setResumoAberto] = useState(null);   // null = fechado; { startId } = aberto
+  const [resumoAberto, setResumoAberto] = useState(null);
+  const [resumoJaAberto, setResumoJaAberto] = useState(false);   // null = fechado; { startId } = aberto
   const resumoLink = useRef(new URLSearchParams(window.location.search).get('resumo') === '1');   // vindo do push: abre sozinho uma vez
   useEffect(() => {
-    if (resumo?.pronto && resumoLink.current) { resumoLink.current = false; setResumoAberto({}); }
+    if (resumo?.pronto && resumoLink.current) { resumoLink.current = false; setResumoJaAberto(true); setResumoAberto({}); }
   }, [resumo?.pronto]);
   // Atividades das aulas da trilha ficam só na aba da trilha; as demais telas (Início, plano, confete) usam só a lista geral.
   // Progresso e adesão continuam contando tudo, porque medem o estudo da aluna, não a lista.
@@ -7362,7 +7363,7 @@ function App() {
     setNovidadesFechadas(f => ({ ...f, [chave]: true }));
   };
   const outrosAvisos = !!(avisos.length || reviewReady || challengeBadgeItems || achievementItems || showCourseReviewPrompt || challengeView || adesaoPage
-    || openActivity || openPart || openExtra || openCorrecao || readerPost || duvidaGeral || (!mirror && student?.avisoCobranca?.ativo && !avisoCobrancaFechado));
+    || resumoAberto || openActivity || openPart || openExtra || openCorrecao || readerPost || duvidaGeral || (!mirror && student?.avisoCobranca?.ativo && !avisoCobrancaFechado));
   const novidadeAtual = (() => {
     if (typeof NovidadePassos !== 'function' || !student?.uid || outrosAvisos) return null;
     const tipoTrilha = student?.trilha?.tipo || '', chaveTrilha = `trilha-${tipoTrilha}`;
@@ -7375,6 +7376,7 @@ function App() {
       return null;
     }
     if (mirror) return null;
+    if (resumo?.pronto && !resumo.doc?.vistoEm && !novidadesFechadas.highlights && !novidadeVista('highlights-' + resumo.ano)) return 'highlights';
     if (!novidadesFechadas.visual && !novidadeVista('visual')) return 'visual';   // visual novo: uma vez por aparelho
     // Trilha recém-ativada: só aparece enquanto a aluna ainda não preencheu o formulário (briefing null) e uma vez por aparelho.
     if (trilhaPronta && trilhaBriefing === null && !novidadesFechadas[chaveTrilha] && !novidadeVista(chaveTrilha)) return 'trilha';
@@ -7413,7 +7415,7 @@ function App() {
         ) : (<>
         {adesaoPage && <AdesaoPage adesao={adesao} student={student} startDay={adesaoPage.dia} onClose={() => setAdesaoPage(null)} onPerfil={() => { setAdesaoPage(null); setTab('perfil'); }}
           onGo={kind => { setAdesaoPage(null); if (kind === 'vocab') setTab('vocab'); else if (kind === 'aulas') setTab('aulas'); else if (posaulas[0]) handleOpenPost(posaulas[0]); else setTab('aulas'); }} />}
-        {!adesaoPage && tab === 'home'   && <HomeTab   vocab={vocab} student={student} posaulas={posaulas} activities={activitiesGerais} onOpenPost={handleOpenPost} onGoActivities={handleGoActivities} adesao={adesao} onOpenAdesao={dia => setAdesaoPage({ dia })} resumo={resumo} onOpenResumo={() => setResumoAberto({})} />}
+        {!adesaoPage && tab === 'home'   && <HomeTab   vocab={vocab} student={student} posaulas={posaulas} activities={activitiesGerais} onOpenPost={handleOpenPost} onGoActivities={handleGoActivities} adesao={adesao} onOpenAdesao={dia => setAdesaoPage({ dia })} resumo={resumo} resumoJaAberto={resumoJaAberto} onOpenResumo={() => { setResumoJaAberto(true); setResumoAberto({}); }} />}
         {!adesaoPage && tab === 'aulas'  && <AulasTab  activities={activitiesGerais} activitiesTrilha={activitiesTrilha} onOpenActivity={handleOpenActivity} onContinueActivity={handleContinueActivity} extras={extras} onOpenExtra={setOpenExtra} onOpenCorrecao={(wk, acts) => setOpenCorrecao({ wk, acts })} onOpenChallenge={(challenge) => { setSelectedChallenge(challenge || null); setChallengeView('hub'); }} challengeSimulation={combinedChallengeSimulation} challengeState={challengeState} challengeEnabled={challengePreviewAccess} trilhaProps={trilhaProps} />}
         {!adesaoPage && tab === 'progresso' && <ProgressTab adesao={adesao} onOpenAdesao={dia => setAdesaoPage({ dia })} student={student} posaulas={posaulas} activities={activities} reviewReports={reviewReports} onOpenReview={openReviewResult} challengeSimulation={combinedChallengeSimulation} challengeState={challengeState} challengeEnabled={challengePreviewAccess} onOpenChallenge={() => { setSelectedChallenge(null); setChallengeView('hub'); }} />}
         {!adesaoPage && tab === 'vocab'  && <VocabTab vocab={vocab} onViewChange={setVocabView} />}
@@ -7427,6 +7429,16 @@ function App() {
       {mostraBotaoIA &&
         <button className="czk-fab" onClick={abrirAssistente} aria-label="Perguntar ao Dr. EurekIA" style={{ position: 'fixed', bottom: 'calc(84px + env(safe-area-inset-bottom, 0px))', right: 'max(16px, calc(50vw - 224px))', zIndex: 300, width: 60, height: 60, borderRadius: '50%', border: 0, padding: 0, background: 'none', boxShadow: '0 0 0 3px #7C3AED, 0 10px 22px rgba(91,33,182,.42)', cursor: 'pointer' }}><EurekiaAvatar size={60} /></button>}
       {folhaEurekia}
+      {novidadeAtual === 'highlights' && <div role="dialog" aria-modal="true" aria-label="Seu Science Highlights está pronto" style={{ position: 'fixed', inset: 0, zIndex: 20000, background: 'rgba(6,14,10,.66)' }}>
+        <div className="czk-nv-caixa centro">
+          <div className="czk-nv-topo"><img src="eurekia/acenando.png" alt="Dr. EurekIA" /><span>Dr. EurekIA</span></div>
+          <div className="czk-nv-corpo"><h4>Seu Science Highlights está pronto! ✨</h4>
+            <p>Preparei uma retrospectiva com seus momentos, conquistas e seu desempenho no ano. Que tal ver agora?</p>
+            <button type="button" className="czk-nv-btn" onClick={() => { fecharNovidade('highlights-' + resumo.ano); setNovidadesFechadas(f => ({ ...f, highlights: true })); setResumoJaAberto(true); setResumoAberto({}); }}>Ver agora</button>
+            <button type="button" className="czk-nv-btn" style={{ marginTop: 8, background: 'transparent', color: 'var(--c-ink)', boxShadow: 'none' }} onClick={() => { fecharNovidade('highlights-' + resumo.ano); setNovidadesFechadas(f => ({ ...f, highlights: true })); }}>Ver depois</button>
+          </div>
+        </div>
+      </div>}
       {novidadeAtual === 'visual' && <NovidadeVisual onFim={() => fecharNovidade('visual')} />}
       {novidadeAtual === 'trilha' && <NovidadeTrilha tipo={student.trilha.tipo} onFim={() => fecharNovidade(`trilha-${student.trilha.tipo}`)}
         onComecar={() => { fecharNovidade(`trilha-${student.trilha.tipo}`); setTab('aulas'); setTrilhaAbrirForm(true); }} />}

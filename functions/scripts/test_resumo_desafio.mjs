@@ -1,0 +1,17 @@
+import assert from 'node:assert/strict';
+import { createRequire } from 'node:module';
+const require = createRequire(import.meta.url);
+const { resumoDesafio } = require('../../resumo-calc.js');
+const weeks = [{ weekKey: '2026-10-12', score: 475, partsCompleted: 1 }, { weekKey: '2026-10-19', score: 250, partsCompleted: 1 }];
+const subs = [{ id: '2026-10-12-part-1', completed: true, answers: [1,2,3,4,5] }, { id: '2026-10-19-part-2', completed: true, answers: [1,2,3,4,5] }];
+const result = resumoDesafio(weeks, subs, 2, true);
+assert.equal(result.perguntas, 10);
+assert.equal(result.media, 72.5);
+assert.equal(result.pontos, 725);
+assert.equal(result.posicao, 2);
+assert.equal(resumoDesafio([], [], null, true).participou, false);
+assert.equal(resumoDesafio(weeks, subs.slice(0, 1), 2, true).media, null);
+assert.equal(resumoDesafio(weeks, null, 2, true).disponivel, false);
+assert.equal(resumoDesafio([{ weekKey: '2026-10-12', score: 0, partsCompleted: 1 }], subs, 1, true).participou, true);
+assert.equal(resumoDesafio(weeks, [...subs, { id: '2026-10-12-part-1-retry-123', completed: true, answers: [1,2,3,4,5] }], 2, true).perguntas, 10);
+console.log('Cálculo do Desafio: OK');

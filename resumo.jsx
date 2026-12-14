@@ -45,7 +45,7 @@ const rsmDlay = i => ({ '--d': `${i * 130}ms` });
  * Cada slide ganha uma camada decorativa (grade, átomo bem suave, etiqueta de elemento no canto e uma fórmula curta no topo).
  * A abertura vira o elemento "En" e o Top 1 vira o "Elemento Nº 1". Aprovado pelo César em 14/11 (mockup cientifico-completo.html, ?tema=AC).
  * A camada vale para a história e para as imagens de compartilhar (RsmSlideItem usa a mesma). Classes novas: rsm-x-*. */
-const RSM_SYM = { intro: 'En', aulas: 'Au', minutos: 'Mi', palavras: 'Pa', chunks: 'Ex', gramatica: 'Gr', erro: 'Er', constancia: 'Co', melhor: 'Me', evolucao: 'Ev', clube: 'Cl', ranking: 'Rk', top1: 'T1', recado: 'Rc', quizintro: 'Qz', fim: 'Fi' };
+const RSM_SYM = { intro: 'En', aulas: 'Au', minutos: 'Mi', palavras: 'Pa', chunks: 'Ex', gramatica: 'Gr', erro: 'Er', constancia: 'Co', melhor: 'De', evolucao: 'Ev', clube: 'Cl', ranking: 'Rk', top1: 'T1', recado: 'Rc', quizintro: 'Qz', fim: 'Fi' };
 const RSM_SYM_CAT = { fala: 'Tk', acerto: 'Ac', atividades: 'At', aulas: 'Au', presenca: 'Pr', constancia: 'Co', minutos: 'Mi', desafio: 'De', evolucao: 'Ev' };
 // Fórmulas: brincadeira, mas só com ideias que a pesquisa sustenta. Nos slides que têm cartão de ciência a fórmula não aparece (colidia com o título).
 const RSM_FORM = { intro: 'Prática + Feedback + Hábito = Inglês', aulas: 'Fala + Feedback = Fluência', minutos: 'Tempo × Foco = Resultado', palavras: 'Palavra + Revisão espaçada = Memória', chunks: 'Blocos prontos → fala natural', gramatica: 'Regra + Uso = Naturalidade', erro: 'Erro + Feedback = Aprendizado', constancia: 'Dia após dia > Maratona', melhor: 'Foco × Desafio = Pontos', evolucao: 'Acerto ≈ 85% → aprendizado ↑', clube: 'Você = a melhor versão de ontem', ranking: 'Dedicação → Top X%', top1: 'Treino + Coragem = Nº 1', recado: 'Professor + Aluno = Progresso', quizintro: 'Teste > Releitura', q1: 'Teste > Releitura', q2: 'Teste > Releitura', q3: 'Teste > Releitura', fim: 'Hipótese confirmada ✔' };
@@ -417,12 +417,15 @@ const RSM_CSS = `
 .rsm-blob{position:absolute;border-radius:50%;animation:rsm-float 9s ease-in-out infinite}
 @keyframes rsm-bgIn{from{opacity:0}to{opacity:1}}
 .rsm-sound{width:34px;height:34px;border-radius:50%;background:#14352A;color:#BEF264;font-size:14px;flex:none;border:0;cursor:pointer}
-.rsm-banner{display:block;width:100%;text-align:left;border-radius:26px;padding:20px 20px 18px;color:#fff;position:relative;overflow:hidden;background:linear-gradient(140deg,#052E22 0%,#16A34A 62%,#BEF264 130%);box-shadow:0 14px 34px rgba(22,163,74,.35);border:0;cursor:pointer;font-family:inherit;margin-bottom:14px}
-.rsm-banner .rsm-tag{display:inline-block;background:rgba(255,255,255,.2);border-radius:99px;padding:4px 10px;font-size:10.5px;font-weight:800;letter-spacing:.8px;text-transform:uppercase}
-.rsm-banner .rsm-yr{font-size:60px;font-weight:800;line-height:1;margin:10px 0 4px;letter-spacing:-2px;-webkit-text-stroke:2px #fff;color:transparent}
-.rsm-banner p{font-size:15px;font-weight:700;max-width:230px;line-height:1.3;margin:0}
-.rsm-banner .rsm-go{margin-top:14px;display:inline-flex;align-items:center;gap:8px;background:#fff;color:#064E3B;border-radius:99px;padding:10px 18px;font-weight:800;font-size:14px}
-.rsm-banner .rsm-b1,.rsm-banner .rsm-b2{position:absolute;border-radius:50%}
+.rsm-banner{display:flex;width:100%;height:46px;margin:0 0 14px auto;align-items:center;justify-content:center;position:relative;overflow:hidden;border:1px solid rgba(253,224,71,.55);border-radius:14px;cursor:pointer;background:linear-gradient(125deg,#063e33,#0d805c 60%,#a2cb4c);box-shadow:0 6px 18px rgba(6,78,59,.22);font-family:inherit}
+.rsm-banner .rsm-yr{position:relative;z-index:2;font-size:20px;font-weight:600;line-height:1;letter-spacing:.4px;color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.28)}
+.rsm-banner .rsm-orbita{position:absolute;width:190px;height:27px;border:1.5px solid rgba(255,255,255,.48);border-radius:50%;transform:rotate(-17deg);animation:rsmOrbita 4s ease-in-out infinite alternate}
+.rsm-banner .rsm-orbita::after{content:"";position:absolute;width:8px;height:8px;border-radius:50%;background:#fff5a0;box-shadow:0 0 10px #fff68c;right:12px;top:0}
+.rsm-banner .rsm-brilho{position:absolute;inset:-50%;background:linear-gradient(105deg,transparent 38%,rgba(255,255,255,.4) 50%,transparent 62%);animation:rsmBrilho 3.8s ease-in-out infinite}
+@keyframes rsmBrilho{0%,25%{transform:translateX(-55%) rotate(12deg)}75%,100%{transform:translateX(55%) rotate(12deg)}}
+@keyframes rsmOrbita{from{transform:rotate(-17deg) scale(.96)}to{transform:rotate(14deg) scale(1.04)}}
+@media (prefers-reduced-motion:reduce){.rsm-banner .rsm-brilho,.rsm-banner .rsm-orbita{animation:none}}
+
 .rsm-banner .rsm-b1{width:150px;height:150px;right:-40px;top:-30px;background:rgba(190,242,100,.55)}
 .rsm-banner .rsm-b2{width:90px;height:90px;right:30px;bottom:-34px;background:rgba(253,224,71,.7)}
 .rsm-sci{margin-top:14px;background:rgba(0,0,0,.24);border:1px solid rgba(255,255,255,.3);border-radius:14px;padding:10px 13px 9px;color:#fff;text-align:left}
@@ -473,7 +476,7 @@ const RSM_CSS = `
 .rsm-ac .rsm-tile:nth-child(2)::before,.rsm-ac .rsm-g>div:nth-child(2)::before{content:"02"}
 .rsm-ac .rsm-tile:nth-child(3)::before,.rsm-ac .rsm-g>div:nth-child(3)::before{content:"03"}
 .rsm-ac .rsm-tile:nth-child(4)::before,.rsm-ac .rsm-g>div:nth-child(4)::before{content:"04"}
-.rsm-ac.s-melhor .rsm-tile:nth-child(1)::after{content:"At"}.rsm-ac.s-melhor .rsm-tile:nth-child(2)::after{content:"Ac"}.rsm-ac.s-melhor .rsm-tile:nth-child(3)::after{content:"De"}.rsm-ac.s-melhor .rsm-tile:nth-child(4)::after{content:"Pl"}
+.rsm-ac.s-melhor .rsm-tile:nth-child(1)::after{content:"Pe"}.rsm-ac.s-melhor .rsm-tile:nth-child(2)::after{content:"Me"}.rsm-ac.s-melhor .rsm-tile:nth-child(3)::after{content:"Pt"}.rsm-ac.s-melhor .rsm-tile:nth-child(4)::after{content:"Rk"}
 .rsm-ac.s-fim .rsm-g>div:nth-child(1)::after{content:"Au"}.rsm-ac.s-fim .rsm-g>div:nth-child(2)::after{content:"Pa"}.rsm-ac.s-fim .rsm-g>div:nth-child(3)::after{content:"Ac"}.rsm-ac.s-fim .rsm-g>div:nth-child(4)::after{content:"Di"}
 .rsm-ac.s-fim .rsm-g>div.rsm-g-pr::after{content:"Pr"}
 .rsm-sci-row{display:flex;gap:11px;align-items:flex-start}
@@ -546,7 +549,17 @@ function useResumoAnual(student, mirror) {
   const quandoMs = quando && !isNaN(quando) ? quando.getTime() : 0;
   const [, setRel] = React.useState(0);
   const liberado = !!(quandoMs && quandoMs <= Date.now());
-  const visivel = !!(student && student.uid && cfg && (liberado || mirror));
+  // Um mês civil após a liberação, mantendo o horário de Brasília.
+  const fim = quandoMs ? new Date(quandoMs - 3 * 3600000) : null;
+  if (fim) { const dia = fim.getUTCDate(); fim.setUTCDate(1); fim.setUTCMonth(fim.getUTCMonth() + 1); const ultimo = new Date(Date.UTC(fim.getUTCFullYear(), fim.getUTCMonth() + 1, 0)).getUTCDate(); fim.setUTCDate(Math.min(dia, ultimo)); }
+  const fimMs = fim ? fim.getTime() + 3 * 3600000 : 0;
+  const visivel = !!(student && student.uid && cfg && (mirror || (liberado && Date.now() < fimMs)));
+  React.useEffect(() => {
+    if (!fimMs || !liberado || mirror || Date.now() >= fimMs) return undefined;
+    const espera = fimMs - Date.now();
+    const t = setTimeout(() => setRel(n => n + 1), Math.min(espera + 100, 2147000000));
+    return () => clearTimeout(t);
+  });
   const [doc, setDoc2] = React.useState(undefined);   // undefined = ainda lendo, null = não existe
   // data de liberação chegando com o app aberto: abre sozinho, sem o aluno precisar fechar e abrir de novo
   React.useEffect(() => {
@@ -750,18 +763,27 @@ function resumoSlides(d, cfg) {
         <RsmCiencia id="constancia" d={d} delay={5} /></>;
     } });
 
-  if (d.desafio && d.desafio.melhor) add({ id: 'melhor', nome: 'Melhor semana', dur: 8000, bg: 'linear-gradient(160deg,#FDE047,#FACC15 70%,#F59E0B)', fg: '#3A2500',
+  add({ id: 'melhor', nome: 'Desafio', dur: 8000, bg: 'linear-gradient(160deg,#FDE047,#FACC15 70%,#F59E0B)', fg: '#3A2500',
     deco: () => <>{rsmBlob('#fff', 240, '-70px', '-40px', .5)}{rsmBlob('#FB923C', 150, '62%', '78%', .35, 1.3)}</>,
-    body: c => <>
-      <div className="rsm-k rsm-rise">Melhor momento</div>
-      <div className="rsm-rise" style={{ ...rsmDlay(1), fontSize: 80, lineHeight: 1 }}>🏆</div>
-      <h2 className="rsm-h rsm-rise" style={{ ...rsmDlay(2), fontSize: 34, marginTop: 8 }}>Semana de {RSM_DIA(d.desafio.melhor.semana)} a {RSM_DIA(d.desafio.melhor.fim)}</h2>
-      <p className="rsm-p rsm-rise" style={{ ...rsmDlay(3), marginTop: 6 }}>Sua melhor no Desafio: <b>{rsmFmt(d.desafio.melhor.pontos)} pontos</b>.</p>
-      <div className="rsm-tiles">
-        {d.atividades ? <div className="rsm-tile rsm-rise" style={rsmDlay(4)}><b><RsmCount n={d.atividades.finalizadas} still={c.still} /></b><span>atividades finalizadas</span></div> : null}
-        {d.atividades && d.atividades.acertoPct != null ? <div className="rsm-tile rsm-rise" style={rsmDlay(5)}><b><RsmCount n={d.atividades.acertoPct} suf="%" still={c.still} /></b><span>de acerto médio</span></div> : null}
-        <div className="rsm-tile rsm-rise" style={rsmDlay(6)}><b><RsmCount n={d.desafio.semanas} still={c.still} /></b><span>semanas de Desafio</span></div>
-        {d.aulas && d.aulas.lidas ? <div className="rsm-tile rsm-rise" style={rsmDlay(7)}><b><RsmCount n={d.aulas.lidas} still={c.still} /></b><span>pós-aulas lidas até o fim</span></div> : null}</div></> });
+    body: c => {
+      const x = d.desafioDetalhes;
+      return <>
+        <div className="rsm-k rsm-rise">Seu Desafio em 2026</div>
+        <div className="rsm-rise" style={{ ...rsmDlay(1), fontSize: 64, lineHeight: 1 }}>🏆</div>
+        {!x || !x.disponivel ? <><h2 className="rsm-h">Seus dados do Desafio</h2><p className="rsm-p">Ainda não conseguimos reunir seus resultados. O professor pode atualizar seus dados.</p></> : !x.participou ?
+          <><h2 className="rsm-h">Vamos jogar no próximo?</h2><p className="rsm-p">Poxa, você ainda não teve resultados no Desafio. Por isso, não tenho dados para mostrar. Que tal participar da próxima vez?</p></> : <>
+          <h2 className="rsm-h rsm-rise" style={{ ...rsmDlay(2), fontSize: 30 }}>Sua jornada no Desafio</h2>
+          <div className="rsm-tiles">
+            <div className="rsm-tile"><b>{x.perguntas == null ? '—' : rsmFmt(x.perguntas)}</b><span>perguntas respondidas</span></div>
+            <div className="rsm-tile"><b>{x.media == null ? '—' : String(x.media).replace('.', ',')}</b><span>pontos por pergunta, em média</span></div>
+            <div className="rsm-tile"><b>{rsmFmt(x.pontos)}</b><span>pontos no total</span></div>
+            <div className="rsm-tile"><b>{x.posicao ? x.posicao + 'º' : '—'}</b><span>lugar no ranking</span></div>
+          </div>
+          <p className="rsm-p" style={{ fontSize: 15, marginTop: 8 }}>{x.semanas < 4 ? 'Você participou pouco, mas mandou bem! Que tal dar mais atenção ao Desafio no próximo ano?' : 'Que dedicação! Continue encarando os desafios e aprendendo a cada pergunta.'}</p>
+          <p style={{ fontSize: 11, marginTop: 5 }}>Resultados das semanas reveladas até o cálculo.{x.perguntas == null ? ' Algumas respostas não estão disponíveis para calcular a média.' : ''}</p>
+        </>}
+      </>;
+    } });
 
   if (d.evolucao) add({ id: 'evolucao', nome: 'Evolução', dur: 8000, bg: 'linear-gradient(165deg,#0F172A,#1E293B)', fg: '#fff',
     deco: () => <>{rsmBlob('#BEF264', 220, '62%', '-70px', .14)}{rsmBlob('#38BDF8', 180, '-60px', '74%', .16, 1)}</>,
@@ -967,17 +989,13 @@ function ResumoApp({ resumo, student, mirror, startId, startShare, onClose }) {
 }
 
 /* ───────── o cartão do Início ───────── */
-function ResumoBanner({ resumo, nome, onOpen }) {
+function ResumoBanner({ resumo, nome, onOpen, jaAberto }) {
   rsmInjectCss();
   if (!resumo || !resumo.pronto) return null;
-  const visto = !!(resumo.doc && resumo.doc.vistoEm);
   return (
-    <button className="rsm-banner" onClick={onOpen} aria-label="Abrir o resumo de 2026">
-      <i className="rsm-b1" /><i className="rsm-b2" />
-      <span className="rsm-tag">{visto ? '🎁 Seu ano' : '🎁 Novo'}</span>
-      <div className="rsm-yr">2026</div>
-      <p>{visto ? 'Reveja o seu Science Highlights' : 'Seu Science Highlights está pronto'}</p>
-      <span className="rsm-go">{visto ? 'Rever meu resumo ▸' : 'Ver meu resumo ▸'}</span>
+    <button className="rsm-banner" onClick={onOpen} aria-label="Abrir Science Highlights 2026">
+      <i className="rsm-brilho" aria-hidden="true" /><i className="rsm-orbita" aria-hidden="true" />
+      <span className="rsm-yr">Highlights 2026</span>
     </button>
   );
 }
