@@ -327,7 +327,7 @@ function RsmCard({ id, d, metrica }) {
       <div className="rsm-lbl">Entre TODOS os alunos<br />da Science English</div>
       <div className="rsm-cat">{C.em} Nº 1 em {C.tit}</div>
       <div className="rsm-val">{(v.pre || '') + rsmFmt(v.n) + (v.suf || '')}</div>
-      {(() => { const F = rsmFeito(metrica, d) || {}; return <><div className="rsm-t1txt">Parabéns, {nome}! Entre todos os alunos da Science English, {v.empate ? 'você está em 1º lugar entre quem mais' : 'você foi quem mais'} <b>{F.fez}</b>.</div>
+      {(() => { const F = rsmFeito(metrica, d) || {}; return <><div className="rsm-t1txt">Parabéns, {nome}! Entre todos os alunos da Science English, {metrica === 'desafio' ? 'até o momento você está em 1º lugar entre quem mais' : v.empate ? 'você está em 1º lugar entre quem mais' : 'você foi quem mais'} <b>{F.fez}</b>.</div>
         <div className="rsm-t1hard">{F.dificil}</div><div className="rsm-t1how">📏 <b>Como contamos:</b> {F.como}</div></>; })()}
       {outros.length ? <div className="rsm-oth"><em>Também Nº 1 em</em>{outros.map(o => <span key={o}>{RSM_CAT[o].em} {RSM_CAT[o].tit}</span>)}</div> : null}{rsmFoot()}</div>;
   }

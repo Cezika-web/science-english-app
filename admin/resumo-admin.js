@@ -451,6 +451,7 @@ export function initResumoAdmin(ctx) {
     janelaPrevia();
     const s = S.rows.find(r => r.uid === alvo); document.getElementById('czrs-pv-nome').textContent = s ? nameOf(s) : '';
     if (uid && F.excluir.includes(uid)) return mostrarPrevia(uid);
+    if (S.calc && Object.values(S.calc.docs || {}).some(d => !d.desafioDetalhes)) S.calc = null; // descarta cálculo anterior à atualização
     if (!S.calc || S.mudou) {
       avisoPrevia('Calculando com os dados de agora (só na primeira vez, leva cerca de um minuto)...', true);
       await calcular();

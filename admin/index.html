@@ -2709,7 +2709,7 @@
   </div>
 
   <script src="../adesao.js"></script>
-  <script src="../resumo-calc.js?v=103"></script>
+  <script src="../resumo-calc.js?v=104"></script>
   <script type="module">
     import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js';
     import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged, createUserWithEmailAndPassword }
@@ -10443,7 +10443,7 @@
     // Aba Resumo anual (admin/resumo-admin.js): calcula o "Wrapped" de cada aluno (../resumo-calc.js) e grava em students/{uid}/resumo/{ano}.
     // Também por import(): se falhar, só esta aba some.
     let resumoAdmin = null;
-    import('./resumo-admin.js?v=103').then(modulo => {
+    import('./resumo-admin.js?v=104').then(modulo => {
       resumoAdmin = modulo.initResumoAdmin({
         db, collection, getDocs, getDoc, doc, setDoc, updateDoc, serverTimestamp, deleteField,
         getEscola: () => escolaAtual,

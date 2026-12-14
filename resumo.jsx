@@ -50,6 +50,8 @@ const RSM_SYM_CAT = { fala: 'Tk', acerto: 'Ac', atividades: 'At', aulas: 'Au', p
 // Fórmulas: brincadeira, mas só com ideias que a pesquisa sustenta. Nos slides que têm cartão de ciência a fórmula não aparece (colidia com o título).
 const RSM_FORM = { intro: 'Prática + Feedback + Hábito = Inglês', aulas: 'Fala + Feedback = Fluência', minutos: 'Tempo × Foco = Resultado', palavras: 'Palavra + Revisão espaçada = Memória', chunks: 'Blocos prontos → fala natural', gramatica: 'Regra + Uso = Naturalidade', erro: 'Erro + Feedback = Aprendizado', constancia: 'Dia após dia > Maratona', melhor: 'Foco × Desafio = Pontos', evolucao: 'Acerto ≈ 85% → aprendizado ↑', clube: 'Você = a melhor versão de ontem', ranking: 'Dedicação → Top X%', top1: 'Treino + Coragem = Nº 1', recado: 'Professor + Aluno = Progresso', quizintro: 'Teste > Releitura', q1: 'Teste > Releitura', q2: 'Teste > Releitura', q3: 'Teste > Releitura', fim: 'Hipótese confirmada ✔' };
 const rsmPad2 = n => String(n).padStart(2, '0');
+const rsmDataResumo = d => d && d.crit && d.crit.ate ? RSM_DIA(d.crit.ate) + '/' + String(d.crit.ate).slice(0, 4) : '';
+const rsmPrazoDesafio = d => `Dados${rsmDataResumo(d) ? ' até ' + rsmDataResumo(d) : ' até o cálculo'}. Temporada até 02/01/2027; a posição pode mudar.`;
 const rsmEscuro = s => /^#?f{3}(f{3})?$/i.test(String(s.fg || '').replace('#', ''));
 function RsmAtomo({ style, color, w }) {
   return <svg className="rsm-x-atom" style={{ width: w, height: w, ...style }} viewBox="-100 -100 200 200" aria-hidden="true">
@@ -101,7 +103,7 @@ function rsmFeito(m, d) {
     como: `${rsmHms(es.minutos * 60)} no app ${rsmPeriodo(d)}. Vale o tempo total: não importa quando cada um começou.` };
   if (m === 'desafio') return { fez: 'pontuou no Desafio semanal', voce: `${rsmFmt(ds.pontos)} pontos no Desafio`,
     dificil: 'O Desafio traz perguntas novas toda semana: ficar no topo pede foco do começo ao fim.',
-    como: `${rsmFmt(ds.pontos)} pontos somados em ${ds.semanas} semanas de Desafio em 2026.` };
+    como: `${rsmFmt(ds.pontos)} pontos somados em ${ds.semanas} semanas de Desafio. ${rsmPrazoDesafio(d)}` };
   if (m === 'evolucao') return { fez: 'evoluiu desde que começou', voce: `+${ev.ganho} pontos de acerto`,
     dificil: 'Evoluir de verdade é difícil: significa voltar nos erros e melhorar mês após mês.',
     como: `seu acerto nas atividades subiu ${ev.ganho} pontos: de ${ev.de}% em ${ev.deMes} para ${ev.para}% em ${ev.paraMes}.` };
@@ -766,7 +768,8 @@ function resumoSlides(d, cfg) {
   add({ id: 'melhor', nome: 'Desafio', dur: 8000, bg: 'linear-gradient(160deg,#FDE047,#FACC15 70%,#F59E0B)', fg: '#3A2500',
     deco: () => <>{rsmBlob('#fff', 240, '-70px', '-40px', .5)}{rsmBlob('#FB923C', 150, '62%', '78%', .35, 1.3)}</>,
     body: c => {
-      const x = d.desafioDetalhes;
+      // Resumos anteriores à atualização podem ter os pontos, mas não os detalhes novos.
+      const x = d.desafioDetalhes || (d.desafio ? { disponivel: true, participou: true, semanas: d.desafio.semanas, pontos: d.desafio.pontos, perguntas: null, media: null, posicao: null } : null);
       return <>
         <div className="rsm-k rsm-rise">Seu Desafio em 2026</div>
         <div className="rsm-rise" style={{ ...rsmDlay(1), fontSize: 64, lineHeight: 1 }}>🏆</div>
@@ -780,7 +783,7 @@ function resumoSlides(d, cfg) {
             <div className="rsm-tile"><b>{x.posicao ? x.posicao + 'º' : '—'}</b><span>lugar no ranking</span></div>
           </div>
           <p className="rsm-p" style={{ fontSize: 15, marginTop: 8 }}>{x.semanas < 4 ? 'Você participou pouco, mas mandou bem! Que tal dar mais atenção ao Desafio no próximo ano?' : 'Que dedicação! Continue encarando os desafios e aprendendo a cada pergunta.'}</p>
-          <p style={{ fontSize: 11, marginTop: 5 }}>Resultados das semanas reveladas até o cálculo.{x.perguntas == null ? ' Algumas respostas não estão disponíveis para calcular a média.' : ''}</p>
+          <p style={{ fontSize: 11, marginTop: 5 }}>{rsmPrazoDesafio(d)}{x.perguntas == null ? ' Algumas respostas não estão disponíveis para calcular a média.' : ''}</p>
         </>}
       </>;
     } });
@@ -836,7 +839,7 @@ function resumoSlides(d, cfg) {
         {campeao.length > 1 ? <div className="rsm-t1de rsm-rise">Conquista {n + 1} de {campeao.length}</div> : null}
         <div className="rsm-x-gel rsm-pop" style={{ '--d': '300ms' }}><div className="crown">👑</div><i className="n">{rsmPad2(n + 1)}</i><i className="m">Nº 1</i><b>{RSM_SYM_CAT[m]}</b><span>{C.tit}</span><small><RsmCount n={v.n} pre={v.pre || ''} suf={v.suf || ''} delay={900} dur={1500} still={c.still} /></small></div>
         <div className="rsm-t1par rsm-rise" style={rsmDlay(4)}>Parabéns, {nome}! 🎉</div>
-        <p className="rsm-t1msg rsm-rise" style={rsmDlay(5)}>Entre todos os alunos da Science English, {v.empate ? 'você está em 1º lugar entre quem mais' : 'você foi quem mais'} <b>{F.fez}</b>.</p>
+        <p className="rsm-t1msg rsm-rise" style={rsmDlay(5)}>Entre todos os alunos da Science English, {m === 'desafio' ? 'até o momento você está em 1º lugar entre quem mais' : v.empate ? 'você está em 1º lugar entre quem mais' : 'você foi quem mais'} <b>{F.fez}</b>.</p>
         <p className="rsm-t1dif rsm-rise" style={rsmDlay(7)}>{F.dificil}</p>
         <div className="rsm-t1como rsm-rise" style={rsmDlay(9)}>📏 <b>Como contamos:</b> {F.como}</div></div>; } });
   });
