@@ -7405,14 +7405,16 @@ function App() {
       <AppHeader student={student} onNotif={requestPush} showNotifBtn={showNotifBtn} onLogout={handleLogout} onPatchStudent={patchStudent} />
 
       <div className="czk-main" style={{ flex: 1, display: 'flex', flexDirection: 'column', minHeight: 0 }}>
-        {planoCfg ? (
+        {planoCfg ? (<>
+          {planoTab === 'caminho' && typeof ResumoBanner === 'function' && resumo?.pronto &&
+            <div style={{ padding: '12px 16px 0', flexShrink: 0 }}><ResumoBanner resumo={resumo} jaAberto={resumoJaAberto} onOpen={() => { setResumoJaAberto(true); setResumoAberto({}); }} /></div>}
           <PlanoConteudo tab={planoTab} onTab={setPlanoTab} cfg={planoCfg} student={student} posaulas={posaulas} activities={activitiesGerais}
             onOpenPost={handleOpenPost} onAsk={perguntarAssistente} mirror={mirror}
             slots={{
               atividades: <AulasTab activities={activitiesGerais} activitiesTrilha={activitiesTrilha} onOpenActivity={handleOpenActivity} onContinueActivity={handleContinueActivity} extras={extras} onOpenExtra={setOpenExtra} onOpenCorrecao={(wk, acts) => setOpenCorrecao({ wk, acts })} onOpenChallenge={(challenge) => { setSelectedChallenge(challenge || null); setChallengeView('hub'); }} challengeSimulation={combinedChallengeSimulation} challengeState={challengeState} challengeEnabled={challengePreviewAccess} trilhaProps={trilhaProps} />,
               perfil: <PerfilTab posaulas={posaulas} activities={activities} student={student} mirror={mirror} onLogout={handleLogout} onPatchStudent={patchStudent} reviews={courseReviews} ownReview={ownCourseReview} onSaveReview={saveCourseReview} openReviewForm={reviewFormRequest} />,
             }} />
-        ) : (<>
+        </>) : (<>
         {adesaoPage && <AdesaoPage adesao={adesao} student={student} startDay={adesaoPage.dia} onClose={() => setAdesaoPage(null)} onPerfil={() => { setAdesaoPage(null); setTab('perfil'); }}
           onGo={kind => { setAdesaoPage(null); if (kind === 'vocab') setTab('vocab'); else if (kind === 'aulas') setTab('aulas'); else if (posaulas[0]) handleOpenPost(posaulas[0]); else setTab('aulas'); }} />}
         {!adesaoPage && tab === 'home'   && <HomeTab   vocab={vocab} student={student} posaulas={posaulas} activities={activitiesGerais} onOpenPost={handleOpenPost} onGoActivities={handleGoActivities} adesao={adesao} onOpenAdesao={dia => setAdesaoPage({ dia })} resumo={resumo} resumoJaAberto={resumoJaAberto} onOpenResumo={() => { setResumoJaAberto(true); setResumoAberto({}); }} />}
