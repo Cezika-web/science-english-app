@@ -6536,6 +6536,7 @@ function App() {
   const [avisos, setAvisos]             = useState([]);
   const [bootError, setBootError]       = useState(null);
   const [tab, setTab]                   = useState('home');
+  const [appCompletoAberto, setAppCompletoAberto] = useState(false); // troca de visualização somente nesta sessão
   const [planoTab, setPlanoTab]         = useState('caminho');   // aba do Caminho (só para quem está no plano — ver plano.jsx)
   const [duvidaGeral, setDuvidaGeral]   = useState(false);   // EurekIA (assistente de dúvidas) aberta
   const [exercicioDuvida, setExercicioDuvida] = useState(null);  // {enunciado, item} do exercício cuja bolinha foi tocada
@@ -7277,7 +7278,9 @@ function App() {
 
   // Plano de R$100: o Caminho (plano.jsx) troca o miolo do app. Sem plano, planoCfg é null e nada muda.
   // O typeof protege todo mundo caso o plano.jsx não carregue.
-  const planoCfg = typeof planoModo === 'function' ? planoModo(student, user, mirror) : null;
+  const planoOriginal = typeof planoModo === 'function' ? planoModo(student, user, mirror) : null;
+  const podeAbrirAppCompleto = !!(planoOriginal && student?.plano?.appCompleto === true);
+  const planoCfg = podeAbrirAppCompleto && appCompletoAberto ? null : planoOriginal;
 
   // Trilha (Entrevista, Business, Viagem): as respostas do formulário ficam em students/{uid}/trilha/briefing,
   // num mapa `respostas`, que o professor lê no painel. No espelho (modo leitura) nada é gravado.
@@ -7403,6 +7406,14 @@ function App() {
         </div>
       )}
       <AppHeader student={student} onNotif={requestPush} showNotifBtn={showNotifBtn} onLogout={handleLogout} onPatchStudent={patchStudent} />
+      {podeAbrirAppCompleto && <div style={{ padding: '8px 16px', flexShrink: 0, background: 'var(--c-bg)' }}>
+        <button type="button" onClick={() => {
+          if (appCompletoAberto) { setAppCompletoAberto(false); setPlanoTab('caminho'); }
+          else { setTab('progresso'); setAppCompletoAberto(true); }
+        }} style={{ width: '100%', border: '1px solid rgba(109,40,217,.25)', borderRadius: 12, padding: '10px 14px', background: 'var(--c-card)', color: 'var(--t-5B21B6)', fontFamily: 'inherit', fontSize: 13, fontWeight: 800, cursor: 'pointer', textAlign: 'center' }}>
+          {appCompletoAberto ? '← Voltar ao Science Lab' : '📊 Ver meu progresso e aplicativo completo'}
+        </button>
+      </div>}
 
       <div className="czk-main" style={{ flex: 1, display: 'flex', flexDirection: 'column', minHeight: 0 }}>
         {planoCfg ? (<>
