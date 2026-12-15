@@ -211,6 +211,14 @@ ok('presença nas aulas: mesma conta de calculateAttendance do app do aluno', ()
     const a = ctx.f(aluno, posts), b = R.presencaDe(aluno, posts, quando);
     assert.deepStrictEqual([b.maxStreak, b.currentStreak, b.misses, b.held], [a.maxStreak, a.currentStreak, a.misses, a.held], JSON.stringify(aluno));
   });
+  const suspenso = { aulaDias: [1, 3], inicioCurso: '2026-09-01', attendanceSuspensaDesde: '2026-10-01' };
+  const posts = ['2026-09-07', '2026-09-09', '2026-09-14', '2026-10-05'].map(post);
+  const a = ctx.f(suspenso, posts), b = R.presencaDe(suspenso, posts, quando);
+  assert.equal(a.held, 3, 'pós-aulas após a mudança de plano não entram na presença');
+  assert.ok(a.points.every(p => p.key < '2026-10-01'), 'nenhuma presença ou falta após a suspensão');
+  assert.deepStrictEqual([b.maxStreak, b.currentStreak, b.misses, b.held], [a.maxStreak, a.currentStreak, a.misses, a.held]);
+  ctx.Date = class extends real { constructor(...args) { super(...(args.length ? args : [new real('2026-12-20T12:00:00-03:00').getTime()])); } };
+  assert.equal(ctx.f(suspenso, posts).misses, a.misses, 'faltas não aumentam após a suspensão');
 });
 
 ok('quem recebe: atual sempre, ex só com 90 dias desde o app; a escolha do professor vale mais', () => {

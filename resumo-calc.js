@@ -203,6 +203,8 @@
   }
   function presencaDe(st, posaulas, agora) {
     st = st || {}; posaulas = posaulas || [];
+    var suspensaDesde = /^\d{4}-\d{2}-\d{2}$/.test(String(st.attendanceSuspensaDesde || '')) ? st.attendanceSuspensaDesde : '';
+    if (suspensaDesde) posaulas = posaulas.filter(function (p) { var k = paChave(paRef(p)); return k && k < suspensaDesde; });
     var dataTxt = function (v) { return typeof v === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(v) ? new Date(v + 'T00:00:00') : paData(v); };
     var dias = paDiasDeAula(st, posaulas);
     var inicioCurso = st.inicioCurso ? dataTxt(st.inicioCurso) : null;
@@ -211,6 +213,8 @@
     var inicio = inicioCurso && legado ? new Date(Math.min(inicioCurso.getTime(), legado.getTime())) : inicioCurso || legado;
     var gradeDesde = st.aulaDiasDesde ? dataTxt(st.aulaDiasDesde) : null;
     var corte = paSoma(agora ? new Date(agora) : new Date(), -1);
+    var fimDaGrade = suspensaDesde ? paSoma(dataTxt(suspensaDesde), -1) : null;
+    if (fimDaGrade && fimDaGrade < corte) corte = fimDaGrade;
     var excecoes = new Set((st.aulaExcecoes || []).map(String)), previstas = new Set();
     var grades = (Array.isArray(st.aulaDiasHistorico) ? st.aulaDiasHistorico : []).map(function (it) { return { dias: new Set((Array.isArray(it && it.dias) ? it.dias : []).map(Number).filter(function (x) { return x >= 0 && x <= 6; })), de: dataTxt(it && it.desde), ate: dataTxt(it && it.ate) }; })
       .filter(function (it) { return it.dias.size && it.de && it.ate; }).concat([{ dias: dias, de: gradeDesde || inicio, ate: corte }]).filter(function (it) { return it.dias.size && it.de && it.ate; });

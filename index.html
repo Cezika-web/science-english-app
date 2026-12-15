@@ -2326,6 +2326,9 @@ function ProgressSection({ title, subtitle, children }) {
 }
 
 function calculateAttendance(student, posaulas) {
+  // Alguns alunos deixam de ter uma grade fixa: o histórico termina no dia anterior.
+  const suspensaDesde = /^\d{4}-\d{2}-\d{2}$/.test(String(student?.attendanceSuspensaDesde || '')) ? student.attendanceSuspensaDesde : '';
+  if (suspensaDesde) posaulas = (posaulas || []).filter(post => { const key = dateKey(postReferenceDate(post)); return key && key < suspensaDesde; });
   const lessonDays = lessonDaysFromStudent(student, posaulas);
   const startRaw = student?.inicioCurso;
   const courseStart = startRaw
@@ -2342,7 +2345,9 @@ function calculateAttendance(student, posaulas) {
       ? new Date(`${scheduleStartRaw}T00:00:00`) : dateFrom(scheduleStartRaw))
     : null;
   const start = historicalStart;
-  const cutoff = addDays(new Date(), -1); // o pós-aula normalmente chega no dia seguinte
+  const ontem = addDays(new Date(), -1); // o pós-aula normalmente chega no dia seguinte
+  const fimDaGrade = suspensaDesde ? addDays(new Date(`${suspensaDesde}T00:00:00`), -1) : null;
+  const cutoff = fimDaGrade && fimDaGrade < ontem ? fimDaGrade : ontem;
   const exceptions = new Set((student?.aulaExcecoes || []).map(String));
   const candidateKeys = new Set();
   const attendanceDate = value => typeof value === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(value)
@@ -3180,6 +3185,7 @@ function ProgressTab({ student, posaulas, activities, reviewReports = [], onOpen
       <AdesaoProgressCard adesao={adesao} onOpen={onOpenAdesao} />
       {challengeEnabled && <ChallengeProgressPanel challengeState={challengeState} onOpenChallenge={onOpenChallenge} />}
       <ProgressSection title="Presença">
+        {student?.attendanceSuspensaDesde && <p style={{ margin: '0 0 12px', fontSize: 12, color: 'var(--c-mute)', lineHeight: 1.4 }}>Acompanhamento de presença encerrado em {new Date(`${student.attendanceSuspensaDesde}T12:00:00`).toLocaleDateString('pt-BR')}, com o início do Science Lab.</p>}
         <div style={{ display:'grid', gridTemplateColumns:'repeat(2,minmax(0,1fr))', gap:8, width:'100%' }}>
           <ProgressStat label="Realizadas" value={attendance.held} detail="com pós-aula" tone={PROGRESS_COLORS.good} />
           <ProgressStat label="Sequência atual" value={attendance.currentStreak} detail="aulas sem falta" tone={attendance.currentStreak >= 10 ? PROGRESS_COLORS.good : PROGRESS_COLORS.blue} />
