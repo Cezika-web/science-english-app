@@ -27,7 +27,7 @@ const SLIDES = [['aulas', 'Aulas ao vivo'], ['minutos', 'Minutos de estudo'], ['
   ['ranking', 'Entre todos os alunos'], ['top1', '🥇 Top 1'], ['fim', 'Resultado final']];
 const CARTOES = [['a', 'Resumão'], ['b', 'Clube'], ['c', 'Jornada'], ['d', 'Pôster de palavras'], ['e', 'Só o ranking']];
 const OCULTAVEIS = SLIDES.filter(s => s[0] !== 'fim');
-const GUARDAR = ['recado', 'recadoAudio', 'ocultar', 'vistoEm', 'quizAcertos', 'compartilhou'];   // campos que um novo cálculo NÃO apaga
+const GUARDAR = ['recado', 'recadoAudio', 'ocultar', 'vistoEm', 'quizAcertos', 'compartilhou', 'estimativaCompartilhar'];   // campos que um novo cálculo NÃO apaga
 const PREVISTO = '2026-12-15';   // dia previsto da liberação: aluno ativo conta os dias de curso até aqui
 // texto da notificação: manter igual ao de .github/scripts/notify_resumo.py (TITULO / CORPO)
 const AVISO_TITULO = ano => `✨ Seu Science Highlights ${ano} está pronto!`;
@@ -398,7 +398,7 @@ export function initResumoAdmin(ctx) {
   function prepararPrevia(uid) {
     const calc = S.calc && S.calc.docs[uid]; if (!calc) return null;
     const novo = JSON.parse(JSON.stringify(calc)), salvo = S.exist[uid] || {};
-    ['recado', 'recadoAudio', 'ocultar'].forEach(k => { if (salvo[k] !== undefined) novo[k] = salvo[k]; });
+    ['recado', 'recadoAudio', 'ocultar', 'estimativaCompartilhar'].forEach(k => { if (salvo[k] !== undefined) novo[k] = salvo[k]; });
     const cfg = { ano: S.ano, liberarEm: fromInput(F.liberarEm), slides: SLIDES.map(s => s[0]).filter(id => F.slides.includes(id)), cartoes: CARTOES.map(c => c[0]).filter(id => F.cartoes.includes(id)) };
     localStorage.setItem(CHAVE_PREVIA + uid, JSON.stringify({ doc: novo, cfg }));
     return '../?mirror=' + encodeURIComponent(uid) + '&resumo=1&previa=1&t=' + Date.now();

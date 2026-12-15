@@ -247,15 +247,19 @@ const RSM_CARTAO_NOME = { a: 'Resumão', b: 'Clube', c: 'Jornada', d: 'Pôster d
 function RsmCard({ id, d, metrica }) {
   const nome = (d.aluno && d.aluno.primeiroNome) || 'Aluno';
   const est = d.estudo, at = d.atividades, pal = d.palavras;
+  const ajuste = d.estimativaCompartilhar || {};
+  const aulasCompartilhar = d.aulas ? d.aulas.total + (Number(ajuste.aulasAcrescimo) || 0) : 0;
+  const exerciciosCompartilhar = at ? at.respondidas + (Number(ajuste.exerciciosAcrescimo) || 0) : 0;
   const m = d.principal, P = RSM_PERSONA[d.clube] || RSM_PERSONA.none;
   if (id === 'a') {
     const tiles = [];
-    if (d.aulas) tiles.push([d.aulas.total, 'aulas ao vivo']);
+    if (d.aulas) tiles.push([aulasCompartilhar, 'aulas ao vivo']);
+    if (ajuste.exerciciosAcrescimo && at && at.respondidas) tiles.push([rsmFmt(exerciciosCompartilhar), 'exercícios respondidos']);
     if (rsmMostraTempo(d)) tiles.push([Math.max(1, Math.round(est.minutos / 60)) + 'h', 'no app desde outubro']);
-    if (d.presenca) tiles.splice(1, 0, [d.presenca.sequencia, 'aulas sem faltar']);
+    if (d.presenca) tiles.splice(ajuste.exerciciosAcrescimo ? 2 : 1, 0, [d.presenca.sequencia, 'aulas sem faltar']);
     if (pal) tiles.push([pal.total, 'palavras novas']);
-    if (at && at.respondidas) tiles.push([rsmFmt(at.respondidas), 'exercícios respondidos']);
-    const mini = [at && at.acertoPct != null ? `🎯 ${at.acertoPct}% de acerto` : '', d.presenca ? `📅 ${d.presenca.sequencia} aulas sem faltar` : '', est ? `🔥 ${est.maiorSequencia} dias seguidos no app` : '', at && at.certas ? `✅ ${rsmFmt(at.certas)} exercícios certos` : ''].filter(Boolean).join(' · ');
+    if (!ajuste.exerciciosAcrescimo && at && at.respondidas) tiles.push([rsmFmt(at.respondidas), 'exercícios respondidos']);
+    const mini = [at && at.acertoPct != null ? `🎯 ${at.acertoPct}% de acerto` : '', d.presenca ? `📅 ${d.presenca.sequencia} aulas sem faltar` : '', est ? `🔥 ${est.maiorSequencia} dias seguidos no app` : '', at && at.certas && !ajuste.exerciciosAcrescimo ? `✅ ${rsmFmt(at.certas)} exercícios certos` : ''].filter(Boolean).join(' · ');
     return <div className="rsm-sc rsm-a"><div className="rsm-gl" style={{ background: '#BEF264', opacity: .28, width: 230, height: 230, right: -80, top: -60 }} />
       <div className="rsm-brand"><span>{nome} · 2026</span><span>Meu ano em inglês</span></div>
       <h1>Meu ano em<br />inglês ✨</h1>
@@ -282,7 +286,7 @@ function RsmCard({ id, d, metrica }) {
   if (id === 'c') {
     const ev = d.evolucao, pts = ev ? ev.meses.map((x, i, a) => [26 + i * ((320 - 52) / Math.max(1, a.length - 1)), 112 - (x.v - 50) * 2.2]) : [];
     const marcos = [];
-    if (d.aulas && d.aulas.desde) marcos.push([['Jan', 'Fev', 'Mar', 'Abr', 'Mai', 'Jun', 'Jul', 'Ago', 'Set', 'Out', 'Nov', 'Dez'][parseInt(d.aulas.desde.slice(5, 7), 10) - 1], '1ª aula do ano']);
+    if (d.aulas && d.aulas.desde) marcos.push([ajuste.aulasAcrescimo ? 'Jan' : ['Jan', 'Fev', 'Mar', 'Abr', 'Mai', 'Jun', 'Jul', 'Ago', 'Set', 'Out', 'Nov', 'Dez'][parseInt(d.aulas.desde.slice(5, 7), 10) - 1], '1ª aula do ano']);
     if (pal) marcos.push(['Ano', `${pal.total} palavras novas`]);
     if (d.desafio && d.desafio.melhor) marcos.push(['Ano', `Melhor semana: ${rsmFmt(d.desafio.melhor.pontos)} pts`]);
     if (at && at.acertoPct != null) marcos.push(['Ano', `${at.acertoPct}% de acerto 🎯`]);
@@ -300,11 +304,11 @@ function RsmCard({ id, d, metrica }) {
     const palavras = (pal ? pal.top.map(w => w.en) : []).concat(d.expressoes ? d.expressoes.top.map(c => c.chunk) : []).slice(0, 12);
     const tam = [54, 40, 40, 34, 38, 34, 29, 32, 30, 34, 27, 28];
     return <div className="rsm-sc rsm-d"><div className="rsm-brand"><span>{nome} · 2026</span><span>Minhas palavras</span></div>
-      <div className="rsm-yr">2026</div><div className="rsm-sub">{pal ? `${pal.total} palavras novas` : 'Um ano de inglês'}{d.aulas ? `, ${d.aulas.total} aulas e um inglês bem melhor.` : '.'}</div>
+      <div className="rsm-yr">2026</div><div className="rsm-sub">{pal ? `${pal.total} palavras novas` : 'Um ano de inglês'}{d.aulas ? `, ${aulasCompartilhar} aulas e um inglês bem melhor.` : '.'}</div>
       <div className="rsm-cloud">{palavras.map((w, i) => <span key={w + i} className={i % 3 === 1 ? 'rsm-p' : ''} style={{ fontSize: Math.round(tam[i % tam.length] * .9), transform: `rotate(${[-3, 2, -1, 3, -2][i % 5]}deg)` }}>{w}</span>)}</div>
       {pal && pal.top[0] ? <div className="rsm-woy"><small>Palavra do ano</small><b>{pal.top[0].en}</b><span>{pal.top[0].n}× nas aulas</span></div> : null}
       {d.erro ? <div className="rsm-fix">Adeus <s>{d.erro.de}</s> → olá <b>{d.erro.para}</b> ✓</div> : null}
-      <div className="rsm-chips3">{d.fala ? <span>💬 {d.fala.pct}% talk time</span> : (d.aulas ? <span>🎓 {d.aulas.total} aulas</span> : null)}{d.presenca ? <span>📅 {d.presenca.sequencia} sem faltar</span> : est ? <span>🔥 {est.maiorSequencia} dias no app</span> : null}{at && at.acertoPct != null ? <span>🎯 {at.acertoPct}%</span> : null}</div>{rsmFoot()}</div>;
+      <div className="rsm-chips3">{d.fala ? <span>💬 {d.fala.pct}% talk time</span> : (d.aulas ? <span>🎓 {aulasCompartilhar} aulas</span> : null)}{d.presenca ? <span>📅 {d.presenca.sequencia} sem faltar</span> : est ? <span>🔥 {est.maiorSequencia} dias no app</span> : null}{at && at.acertoPct != null ? <span>🎯 {at.acertoPct}%</span> : null}</div>{rsmFoot()}</div>;
   }
   if (id === 'e') {
     const C = m ? RSM_CAT[m.id] : null, t1 = m && (d.top1 || []).indexOf(m.id) >= 0;
@@ -342,7 +346,15 @@ function RsmSlideItem({ slide, d, cfg, i }) {
 
 /* ───────── a tela ───────── */
 function RsmSharePage({ d, cfg, slides, shareIds, cartoes, pick, mirror, student, ano, onBack, onClose }) {
-  const porId = React.useMemo(() => { const o = {}; slides.forEach(s => { o[s.id] = s; }); return o; }, [slides]);
+  const porId = React.useMemo(() => {
+    const o = {}; slides.forEach(s => { o[s.id] = s; });
+    const extra = Number((d.estimativaCompartilhar || {}).aulasAcrescimo) || 0;
+    if (extra && d.aulas) {
+      const outro = { ...d, aulas: { ...d.aulas, total: d.aulas.total + extra } };
+      resumoSlides(outro, cfg).forEach(s => { if ((s.id === 'aulas' || s.id === 'fim') && o[s.id]) o[s.id] = s; });
+    }
+    return o;
+  }, [slides, d, cfg]);
   const slideKeys = shareIds.map(id => 's:' + id);
   const cardKeys = (cartoes || []).filter(id => RSM_CARTAO_NOME[id] && rsmCardOk(id, d)).map(id => 'c:' + id);
   const topKeys = ((cfg.slides || RSM_SHARE_PADRAO).indexOf('top1') >= 0 ? (d.top1 || []) : []).filter(m => RSM_CAT[m]).map(m => 't:' + m);
@@ -359,7 +371,7 @@ function RsmSharePage({ d, cfg, slides, shareIds, cartoes, pick, mirror, student
   const sw = Math.round(Math.max(210, Math.min(280, Math.min(W, 480) * .68, (typeof window !== 'undefined' ? window.innerHeight : 800) * .42 * 405 / 720 * 1.0))), sc = sw / 405;
 
   const item = k => {
-    if (k.startsWith('s:')) return porId[k.slice(2)] ? <RsmSlideItem slide={porId[k.slice(2)]} d={d} cfg={cfg} i={slides.indexOf(porId[k.slice(2)])} /> : null;
+    if (k.startsWith('s:')) return porId[k.slice(2)] ? <RsmSlideItem slide={porId[k.slice(2)]} d={d} cfg={cfg} i={Math.max(0, slides.findIndex(slide => slide.id === k.slice(2)))} /> : null;
     if (k.startsWith('c:')) return <RsmCard id={k.slice(2)} d={d} />;
     return <RsmCard id="t1" d={d} metrica={k.slice(2)} />;
   };
