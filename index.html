@@ -432,7 +432,7 @@ async function getFB() {
 // Falha de gravação (regra ainda não publicada, sem rede) nunca aparece para o aluno.
 const CzkUsage = (() => {
   // Versão do app que vai junto com o uso (para saber quem ainda roda versão velha). Mantenha igual ao CACHE do sw.js.
-  const APP_BUILD = 'v97';
+  const APP_BUILD = 'v111';
   const TICK = 1000, MIN_STEP = 200, FLUSH = 60000, NEW_VISIT = 30 * 60000;
   const BLIND_CAP = 10 * 60000, HOLD_CAP = 15 * 60000, MAX_FAILS = 5;
   const READ_MS = 180000;                 // maior pausa aceita na leitura do pós-aula (igual a LEITURA_SEG do adesao.js)
@@ -6492,7 +6492,82 @@ function CourseReviewPrompt({ open, onReview, onLater }) {
   );
 }
 
+// Vídeos interativos são configurados no documento privado do pós-aula.
+// As respostas ficam nesta sessão de visualização e não são enviadas ao professor.
+let youtubeApiPromise;
+function carregarYoutubeApi() {
+  if (window.YT?.Player) return Promise.resolve(window.YT);
+  if (youtubeApiPromise) return youtubeApiPromise;
+  youtubeApiPromise = new Promise((resolve, reject) => {
+    const previous = window.onYouTubeIframeAPIReady;
+    const timer = setTimeout(() => reject(new Error('Tempo esgotado ao carregar o vídeo.')), 15000);
+    window.onYouTubeIframeAPIReady = () => {
+      clearTimeout(timer);
+      if (typeof previous === 'function') previous();
+      resolve(window.YT);
+    };
+    const script = document.createElement('script');
+    script.src = 'https://www.youtube.com/iframe_api';
+    script.onerror = () => { clearTimeout(timer); reject(new Error('Não foi possível carregar o vídeo.')); };
+    document.head.appendChild(script);
+  }).catch(error => { youtubeApiPromise = null; throw error; });
+  return youtubeApiPromise;
+}
+
+function AulaGravada({ aula, onClose }) {
+  const node = React.useRef(null), player = React.useRef(null), done = React.useRef(new Set());
+  const active = React.useRef(null);
+  const [questao, setQuestao] = useState(null), [escolha, setEscolha] = useState(null);
+  const [erro, setErro] = useState('');
+  const perguntas = React.useMemo(() => (Array.isArray(aula.perguntas) ? aula.perguntas : [])
+    .filter(q => Number.isFinite(q.segundos) && q.segundos >= 0 && typeof q.enunciado === 'string' && Array.isArray(q.opcoes) && q.opcoes.length >= 2 && q.opcoes.every(opcao => typeof opcao === 'string' && opcao.trim()))
+    .sort((a,b) => a.segundos - b.segundos), [aula]);
+  React.useEffect(() => {
+    let cancelled = false, interval;
+    if (!/^[a-zA-Z0-9_-]{11}$/.test(aula.videoId || '')) { setErro('O link desta aula ainda não está disponível.'); return; }
+    carregarYoutubeApi().then(YT => {
+      if (cancelled || !node.current) return;
+      player.current = new YT.Player(node.current, {
+        videoId: aula.videoId, width:'100%', height:'100%', playerVars: { playsinline:1, rel:0, fs:0 },
+        events: { onError: () => setErro('Não foi possível reproduzir este vídeo. Avise o professor.') }
+      });
+      interval = setInterval(() => {
+        const p = player.current;
+        if (!p || !p.getCurrentTime || !p.getPlayerState || p.getPlayerState() !== 1) return;
+        if (active.current !== null) { p.pauseVideo(); return; }
+        const time = p.getCurrentTime();
+        const index = perguntas.findIndex((q,i) => !done.current.has(i) && time >= q.segundos);
+        if (index < 0) return;
+        active.current = index;
+        p.pauseVideo();
+        setEscolha(null); setQuestao(index);
+      }, 250);
+    }).catch(() => { if (!cancelled) setErro('Não consegui carregar a aula. Verifique sua conexão e tente novamente.'); });
+    return () => { cancelled = true; clearInterval(interval); try { player.current?.destroy(); } catch (_) {} player.current = null; };
+  }, [aula.videoId, perguntas]);
+  const q = questao === null ? null : perguntas[questao];
+  const continuar = () => {
+    done.current.add(questao); active.current = null; setQuestao(null); setEscolha(null);
+    try { player.current?.playVideo(); } catch (_) {}
+  };
+  return <div role="dialog" aria-modal="true" aria-label="Aula gravada" style={{position:'fixed',inset:0,zIndex:900,background:'rgba(8,20,17,.86)',display:'flex',alignItems:'center',justifyContent:'center',padding:16}}>
+    <div style={{width:'100%',maxWidth:700,maxHeight:'95vh',overflowY:'auto',background:'var(--c-card)',borderRadius:18,padding:16,boxSizing:'border-box'}}>
+      <div style={{display:'flex',alignItems:'center',justifyContent:'space-between',gap:12,marginBottom:12}}><strong style={{color:'var(--c-ink)'}}>{aula.titulo || 'Aula gravada'}</strong><button type="button" onClick={onClose} aria-label="Fechar aula" style={{fontSize:24,border:0,background:'transparent',color:'var(--c-ink)',cursor:'pointer'}}>×</button></div>
+      {erro && <p role="alert" style={{color:'var(--c-ink)'}}>{erro}</p>}
+      <div style={{aspectRatio:'16 / 9',background:'#000'}}><div ref={node} style={{width:'100%',height:'100%'}} /></div>
+      {q && <div role="group" aria-label="Pergunta da aula" style={{padding:'16px 0',color:'var(--c-ink)'}}>
+        <strong>Hora de praticar</strong><p>{q.enunciado}</p>
+        <div style={{display:'grid',gap:8}}>{q.opcoes.map((opcao,i) => <button type="button" key={i} onClick={() => setEscolha(i)} aria-pressed={escolha === i} style={{padding:12,textAlign:'left',border:'1px solid var(--brand)',borderRadius:10,background:escolha === i ? 'var(--brand)' : 'var(--c-card)',color:escolha === i ? '#fff' : 'var(--c-ink)',cursor:'pointer'}}>{opcao}</button>)}</div>
+        {escolha !== null && <button type="button" onClick={continuar} style={{border:0,borderRadius:10,padding:12,background:'var(--brand)',color:'#fff',fontWeight:800,cursor:'pointer'}}>Continuar aula ▶</button>}
+      </div>}
+      <p style={{fontSize:12,color:'var(--c-mute)',marginBottom:0}}>As respostas desta aula ficam apenas nesta visualização.</p>
+    </div>
+  </div>;
+}
+
 function ReaderView({ post, onBack, onAsk }) {
+  const [assistindo, setAssistindo] = useState(false);
+  const gravada = post?.aulaGravada;
   return (
     <div style={{ display: 'flex', flexDirection: 'column', height: '100%' }}>
       <div style={{ background: 'linear-gradient(180deg,var(--brand),var(--brand-dark))', padding: '14px 16px', display: 'flex', alignItems: 'center', gap: 12, flexShrink: 0 }}>
@@ -6500,6 +6575,8 @@ function ReaderView({ post, onBack, onAsk }) {
         <div style={{ fontSize: 14, fontWeight: 700, color: '#fff', flex: 1, minWidth: 0, lineHeight: 1.25, display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', overflow: 'hidden', overflowWrap: 'anywhere' }}>{postTitle(post)}</div>
         {onAsk && <EurekiaMini onClick={onAsk} />}
       </div>
+      {gravada?.videoId && <button type="button" onClick={() => setAssistindo(true)} style={{ flexShrink:0, padding:'13px 16px', border:0, background:'var(--c-card)', color:'var(--brand)', fontWeight:800, fontSize:15, cursor:'pointer' }}>▶ Aula gravada · Assistir</button>}
+      {assistindo && <AulaGravada aula={gravada} onClose={() => setAssistindo(false)} />}
       {/* Pos-aulas antigas vem por URL; as geradas no admin vem no proprio doc. */}
       {post?.html
         ? <iframe className="reader-frame" srcDoc={sanitizeReaderHtml(post.html)} sandbox="allow-scripts allow-modals allow-popups allow-popups-to-escape-sandbox allow-presentation" referrerPolicy="no-referrer" allowFullScreen />
