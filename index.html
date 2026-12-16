@@ -6820,7 +6820,7 @@ function App() {
               syncPushIfGranted(u.uid, fb);
               if (fb.messaging) {
                 fb.onMessage(fb.messaging, payload => {
-                  showToast('&#128196; ' + (payload.notification?.body || 'Novo pos-aula disponivel!'));
+                  showToast('🔔 ' + (payload.notification?.body || payload.data?.body || 'Nova notificação!'));
                   loadData(u.uid, fb);
                 });
               }
@@ -7120,30 +7120,35 @@ function App() {
   };
 
   function updateNotifBtn() {
-    if (typeof Notification === 'undefined') { setShowNotifBtn(false); return; }
-    setShowNotifBtn(Notification.permission === 'default' && isStandalone());
+    // A permissão do sistema não garante que o aparelho foi registrado no Firebase.
+    // Só escondemos o sino depois de confirmar o registro neste aparelho.
+    setShowNotifBtn(isStandalone());
   }
 
   const handleRequestNotif = () => requestPush();
 
   async function requestPush() {
-    const fb = await getFB();
-    if (!fb.messaging) { showToast('Notificacoes nao suportadas neste dispositivo.'); return; }
     try {
-      const perm = await Notification.requestPermission();
-      if (perm !== 'granted') return;
+      if (typeof Notification === 'undefined') { showToast('Este aparelho não oferece notificações neste aplicativo.'); return; }
+      // No iPhone, o pedido nativo deve começar diretamente no toque.
+      const perm = Notification.permission === 'default' ? await Notification.requestPermission() : Notification.permission;
+      if (perm !== 'granted') { showToast('Ative as notificações deste aplicativo nos Ajustes do iPhone.'); return; }
+      const fb = await getFB();
+      if (!fb.messaging) { showToast('Não foi possível ativar notificações neste aparelho.'); return; }
       const sw = await getSW();
       const opts = { vapidKey: VAPID_KEY };
       if (sw) opts.serviceWorkerRegistration = sw;
       const token = await fb.getToken(fb.messaging, opts);
-      if (token && user) {
-        await fb.setDoc(fb.doc(fb.db, 'students', user.uid), { fcmToken: token, fcmTokens: fb.arrayUnion(token) }, { merge: true });
+      const uid = fb.auth.currentUser?.uid;
+      if (token && uid) {
+        await fb.setDoc(fb.doc(fb.db, 'students', uid), { fcmToken: token, fcmTokens: fb.arrayUnion(token) }, { merge: true });
         localStorage.setItem('notifEnabled','1');
         setShowNotifBtn(false);
         showToast('✅ Notificacoes ativadas!');
-      }
+      } else showToast('Entre na sua conta e tente ativar as notificações novamente.');
     } catch(e) {
-      showToast('❌ ' + e.message);
+      console.error('Registro de notificações:', e);
+      showToast('Não foi possível registrar este aparelho: ' + (e.message || 'tente novamente.'));
     }
   }
 
@@ -7154,8 +7159,11 @@ function App() {
       const opts = { vapidKey: VAPID_KEY };
       if (sw) opts.serviceWorkerRegistration = sw;
       const token = await fb.getToken(fb.messaging, opts);
-      if (token) await fb.setDoc(fb.doc(fb.db, 'students', uid), { fcmToken: token, fcmTokens: fb.arrayUnion(token) }, { merge: true });
-    } catch(e) {}
+      if (token) {
+        await fb.setDoc(fb.doc(fb.db, 'students', uid), { fcmToken: token, fcmTokens: fb.arrayUnion(token) }, { merge: true });
+        setShowNotifBtn(false);
+      }
+    } catch(e) { console.error('Registro de notificações:', e); }
   }
 
   async function handleLogout() {
