@@ -3,7 +3,7 @@
 import datetime
 from zoneinfo import ZoneInfo
 import requests
-from notify_reminders import get_auth, collect_tokens, send_push, patch_field
+from notify_reminders import APP_URL, get_auth, collect_tokens, patch_field
 
 UID = 'SuhH3V0m5yXJFyf7JBzA28yuay32'
 
@@ -25,8 +25,16 @@ def main():
     tokens = collect_tokens(fields)
     if not tokens:
         print('Nenhum aparelho com notificações ativadas.'); return
-    results = [send_push(token, pid, device, 'Aula de espanhol 📚',
-                         'Cesar, hoje temos aula às seis horas.') for device in tokens]
+    results = [requests.post(
+        f'https://fcm.googleapis.com/v1/projects/{pid}/messages:send',
+        headers={'Authorization': f'Bearer {token}', 'Content-Type': 'application/json'},
+        json={'message': {'token': device,
+              'notification': {'title': 'Aula de espanhol 📚',
+                               'body': 'Cesar, hoje temos aula às seis horas.'},
+              'data': {'url': APP_URL},
+              'webpush': {'headers': {'Urgency': 'high'},
+                          'fcm_options': {'link': APP_URL}}}}, timeout=30)
+        for device in tokens]
     if not any(r.ok for r in results):
         raise RuntimeError('Não foi possível entregar o lembrete a nenhum aparelho.')
     saved = patch_field(token, base, path, {'lembreteEspanholData': {'stringValue': today}})

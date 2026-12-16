@@ -15,7 +15,7 @@ const messaging = firebase.messaging();
 // Subir esta versão a cada mudança em challenge.jsx ou no shell: os assets são
 // servidos cache-first, então sem trocar o nome do cache o aluno continua com o
 // arquivo antigo mesmo depois do deploy. Os arquivos de apoio (adesao.js, plano.jsx…) levam ?v=NN no index.html E aqui no SHELL: troque o NN junto com o CACHE. Os arquivos de apoio (adesao.js, plano.jsx…) levam ?v=NN no index.html E aqui no SHELL: troque o NN junto com o CACHE. Os arquivos de apoio (adesao.js, plano.jsx…) levam ?v=NN no index.html E aqui no SHELL: troque o NN junto com o CACHE. Os arquivos de apoio (adesao.js, plano.jsx…) levam ?v=NN no index.html E aqui no SHELL: troque o NN junto com o CACHE. Os arquivos de apoio (adesao.js, plano.jsx…) levam ?v=NN no index.html E aqui no SHELL: troque o NN junto com o CACHE. Os arquivos de apoio (adesao.js, plano.jsx…) levam ?v=NN no index.html E aqui no SHELL: troque o NN junto com o CACHE. Os arquivos de apoio (adesao.js, plano.jsx…) levam ?v=NN no index.html E aqui no SHELL: troque o NN junto com o CACHE. Os arquivos de apoio (adesao.js, plano.jsx…) levam ?v=NN no index.html E aqui no SHELL: troque o NN junto com o CACHE. Os arquivos de apoio (adesao.js, plano.jsx…) levam ?v=NN no index.html E aqui no SHELL: troque o NN junto com o CACHE.
-const CACHE = 'czk-v112';
+const CACHE = 'czk-v113';
 const SHELL = [
   '/science-english-app/',
   '/science-english-app/index.html',
@@ -86,6 +86,8 @@ self.addEventListener('fetch', e => {
 });
 
 messaging.onBackgroundMessage(payload => {
+  // O Firebase já exibe mensagens com notification; exibimos apenas as de dados.
+  if (payload.notification) return;
   const title = payload.notification?.title || payload.data?.title || 'Science English';
   const body  = payload.notification?.body  || payload.data?.body  || 'Novo pós-aula disponível!';
   const url   = payload.fcmOptions?.link || payload.data?.url || DEFAULT_URL;
