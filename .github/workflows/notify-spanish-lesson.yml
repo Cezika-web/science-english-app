@@ -1,0 +1,19 @@
+name: Lembrete aula de espanhol
+on:
+  schedule:
+    # 09:00 em São Paulo.
+    - cron: '0 12 * * 1,3'
+  workflow_dispatch:
+jobs:
+  remind:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install google-auth requests
+      - name: Enviar lembrete
+        env:
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+        run: python .github/scripts/notify_spanish_lesson.py

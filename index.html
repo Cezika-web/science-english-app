@@ -4694,8 +4694,9 @@ function nextActivityStep(activities) {
   return { ...escolhido, hasProgress:temProgresso(escolhido.activity) };
 }
 
-function AulasTab({ activities, activitiesTrilha = [], onOpenActivity, onContinueActivity, extras, onOpenExtra, onOpenCorrecao, onOpenChallenge, challengeSimulation, challengeState, challengeEnabled = false, trilhaProps = null }) {
-  const [sub, setSub] = useState('atividades');
+function AulasTab({ student, activities, activitiesTrilha = [], onOpenActivity, onContinueActivity, extras, onOpenExtra, onOpenCorrecao, onOpenChallenge, challengeSimulation, challengeState, challengeEnabled = false, trilhaProps = null }) {
+  const espanhol = student?.idiomaEstudo === 'espanhol';
+  const [sub, setSub] = useState(espanhol ? 'espanhol' : 'atividades');
   // Trilha (Entrevista, Business, Viagem): o professor ativa no painel e o aluno ganha um 3º botão aqui. Quem não tem trilha não vê nada novo.
   const trTipo = trilhaProps && trilhaProps.student && trilhaProps.student.trilha ? trilhaProps.student.trilha.tipo : '';
   const trInfo = TRILHAS[trTipo] && typeof TrilhaTab === 'function' ? TRILHAS[trTipo] : null;
@@ -4807,7 +4808,7 @@ function AulasTab({ activities, activitiesTrilha = [], onOpenActivity, onContinu
   return (
     <div className="scroll-area" style={{ padding: '16px 16px 8px', width: '100%', maxWidth: '100%', minWidth: 0, boxSizing: 'border-box', overflowX: 'hidden' }}>
       <div style={{ display: 'flex', background: 'color-mix(in srgb,var(--c-card) 60%,transparent)', borderRadius: 14, padding: 4, marginBottom: 16, border: '1px solid rgba(var(--brand-rgb),0.12)' }}>
-        {['atividades', 'extras', ...(trInfo ? ['trilha'] : [])].map(s => {
+        {[...(espanhol ? ['espanhol'] : []), 'atividades', 'extras', ...(trInfo ? ['trilha'] : [])].map(s => {
           const ehTrilha = s === 'trilha', ligado = sub === s;
           // Bolinha âmbar enquanto a aluna ainda não contou sobre a vaga (briefing nulo = já carregou e não existe).
           const novo = ehTrilha && !ligado && trilhaProps.briefing === null;
@@ -4817,13 +4818,27 @@ function AulasTab({ activities, activitiesTrilha = [], onOpenActivity, onContinu
             background: ligado ? (ehTrilha ? trInfo.grad : 'linear-gradient(180deg,var(--brand-light),var(--brand))') : 'transparent',
             color: ligado ? '#fff' : (ehTrilha ? trInfo.dark : 'var(--c-mute)'), fontWeight: ligado || ehTrilha ? 800 : 600, fontSize: 13,
             transition: 'background 0.2s, color 0.2s', fontFamily: 'inherit',
-          }}>{s === 'atividades' ? 'Atividades' : s === 'extras' ? 'Extras' : `${trInfo.ic} ${trInfo.nome}`}
+          }}>{s === 'espanhol' ? 'Aulas' : s === 'atividades' ? 'Atividades' : s === 'extras' ? 'Extras' : `${trInfo.ic} ${trInfo.nome}`}
             {novo && <span style={{ position: 'absolute', top: 5, right: 6, width: 9, height: 9, borderRadius: '50%', background: '#F59E0B', border: '2px solid #fff' }} />}
           </button>
           );
         })}
       </div>
 
+      {sub === 'espanhol' && <section style={{color:'var(--c-ink)'}}>
+        <h2>Seu espanhol começa aqui 🇪🇸</h2>
+        <p>Segundas e quartas, às 18h. Grave suas dúvidas enquanto assiste para preparar seu pós-aula.</p>
+        <h3>Ordem de aprendizado</h3>
+        <ol><li>Saudações e despedidas</li><li>Apresentações e informações pessoais</li><li>Rotina e situações do dia a dia</li></ol>
+        <GlassCard style={{padding:18, marginTop:16}}>
+          <h3>1. Saudações e despedidas</h3>
+          <p>Assista à aula, faça suas perguntas na gravação e depois pratique com os exercícios.</p>
+          <a href="https://www.youtube.com/watch?v=sNYCarjRqY0" target="_blank" rel="noopener noreferrer">▶ Assistir à aula no YouTube</a>
+          <h4>Exercícios</h4>
+          {activities.filter(a => a.lessonKey === 'espanhol-01').map(a => <button key={a.id} onClick={() => onOpenActivity(a)} style={{padding:'10px 14px',borderRadius:10,cursor:'pointer'}}>✍️ Abrir exercícios da aula</button>)}
+          {!activities.some(a => a.lessonKey === 'espanhol-01') && <p>Os exercícios desta aula ainda não estão disponíveis.</p>}
+        </GlassCard>
+      </section>}
       {sub === 'atividades' && challengeEnabled && <ChallengeCarousel simulation={challengeSimulation} challengeState={challengeState} onOpen={onOpenChallenge} />}
 
       {modoTrilha && (
@@ -7428,14 +7443,14 @@ function App() {
           <PlanoConteudo tab={planoTab} onTab={setPlanoTab} cfg={planoCfg} student={student} posaulas={posaulas} activities={activitiesGerais}
             onOpenPost={handleOpenPost} onAsk={perguntarAssistente} mirror={mirror}
             slots={{
-              atividades: <AulasTab activities={activitiesGerais} activitiesTrilha={activitiesTrilha} onOpenActivity={handleOpenActivity} onContinueActivity={handleContinueActivity} extras={extras} onOpenExtra={setOpenExtra} onOpenCorrecao={(wk, acts) => setOpenCorrecao({ wk, acts })} onOpenChallenge={(challenge) => { setSelectedChallenge(challenge || null); setChallengeView('hub'); }} challengeSimulation={combinedChallengeSimulation} challengeState={challengeState} challengeEnabled={challengePreviewAccess} trilhaProps={trilhaProps} />,
+              atividades: <AulasTab student={student} activities={activitiesGerais} activitiesTrilha={activitiesTrilha} onOpenActivity={handleOpenActivity} onContinueActivity={handleContinueActivity} extras={extras} onOpenExtra={setOpenExtra} onOpenCorrecao={(wk, acts) => setOpenCorrecao({ wk, acts })} onOpenChallenge={(challenge) => { setSelectedChallenge(challenge || null); setChallengeView('hub'); }} challengeSimulation={combinedChallengeSimulation} challengeState={challengeState} challengeEnabled={challengePreviewAccess} trilhaProps={trilhaProps} />,
               perfil: <PerfilTab posaulas={posaulas} activities={activities} student={student} mirror={mirror} onLogout={handleLogout} onPatchStudent={patchStudent} reviews={courseReviews} ownReview={ownCourseReview} onSaveReview={saveCourseReview} openReviewForm={reviewFormRequest} />,
             }} />
         </>) : (<>
         {adesaoPage && <AdesaoPage adesao={adesao} student={student} startDay={adesaoPage.dia} onClose={() => setAdesaoPage(null)} onPerfil={() => { setAdesaoPage(null); setTab('perfil'); }}
           onGo={kind => { setAdesaoPage(null); if (kind === 'vocab') setTab('vocab'); else if (kind === 'aulas') setTab('aulas'); else if (posaulas[0]) handleOpenPost(posaulas[0]); else setTab('aulas'); }} />}
         {!adesaoPage && tab === 'home'   && <HomeTab   vocab={vocab} student={student} posaulas={posaulas} activities={activitiesGerais} onOpenPost={handleOpenPost} onGoActivities={handleGoActivities} adesao={adesao} onOpenAdesao={dia => setAdesaoPage({ dia })} resumo={resumo} resumoJaAberto={resumoJaAberto} onOpenResumo={() => { setResumoJaAberto(true); setResumoAberto({}); }} />}
-        {!adesaoPage && tab === 'aulas'  && <AulasTab  activities={activitiesGerais} activitiesTrilha={activitiesTrilha} onOpenActivity={handleOpenActivity} onContinueActivity={handleContinueActivity} extras={extras} onOpenExtra={setOpenExtra} onOpenCorrecao={(wk, acts) => setOpenCorrecao({ wk, acts })} onOpenChallenge={(challenge) => { setSelectedChallenge(challenge || null); setChallengeView('hub'); }} challengeSimulation={combinedChallengeSimulation} challengeState={challengeState} challengeEnabled={challengePreviewAccess} trilhaProps={trilhaProps} />}
+        {!adesaoPage && tab === 'aulas'  && <AulasTab student={student} activities={activitiesGerais} activitiesTrilha={activitiesTrilha} onOpenActivity={handleOpenActivity} onContinueActivity={handleContinueActivity} extras={extras} onOpenExtra={setOpenExtra} onOpenCorrecao={(wk, acts) => setOpenCorrecao({ wk, acts })} onOpenChallenge={(challenge) => { setSelectedChallenge(challenge || null); setChallengeView('hub'); }} challengeSimulation={combinedChallengeSimulation} challengeState={challengeState} challengeEnabled={challengePreviewAccess} trilhaProps={trilhaProps} />}
         {!adesaoPage && tab === 'progresso' && <ProgressTab adesao={adesao} onOpenAdesao={dia => setAdesaoPage({ dia })} student={student} posaulas={posaulas} activities={activities} reviewReports={reviewReports} onOpenReview={openReviewResult} challengeSimulation={combinedChallengeSimulation} challengeState={challengeState} challengeEnabled={challengePreviewAccess} onOpenChallenge={() => { setSelectedChallenge(null); setChallengeView('hub'); }} />}
         {!adesaoPage && tab === 'vocab'  && <VocabTab vocab={vocab} onViewChange={setVocabView} />}
         {!adesaoPage && tab === 'perfil' && <PerfilTab posaulas={posaulas} activities={activities} student={student} mirror={mirror} onLogout={handleLogout} onPatchStudent={patchStudent} reviews={courseReviews} ownReview={ownCourseReview} onSaveReview={saveCourseReview} openReviewForm={reviewFormRequest} />}
