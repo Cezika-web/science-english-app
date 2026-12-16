@@ -3749,7 +3749,7 @@
     // A sobra que não comporta uma aula inteira fica de fora.
     function livFaixasDoDia(data, duracao) {
       const chave = calendarDateKey(data);
-      const doDia = calendarMergeGroups(calendarEvents.filter(event => calendarOccursOn(event, data)), data);
+      const doDia = calendarMergeGroups(calendarEvents.filter(event => !event.naoBloqueiaDisponibilidade && calendarOccursOn(event, data)), data);
       const faixas = calendarVagasAutomaticas(data, doDia, chave).map(vaga => [calendarMinutes(vaga.startTime), calendarMinutes(vaga.endTime)]);
       const blocos = [];
       faixas.forEach(([inicio, fim]) => { for (let ini = inicio; ini + duracao <= fim; ini += duracao) blocos.push([ini, ini + duracao]); });
@@ -4973,7 +4973,7 @@
     // `first` é o que está sendo marcado agora; devolve a data (AAAA-MM-DD) do
     // primeiro choque, ou '' quando não há.
     function calendarDiaDoConflito(first, second) {
-      if (first.type === 'available' || second.type === 'available') return '';
+      if (first.type === 'available' || second.type === 'available' || first.naoBloqueiaDisponibilidade || second.naoBloqueiaDisponibilidade) return '';
       if (calendarMinutes(first.startTime) >= calendarMinutes(second.endTime) || calendarMinutes(first.endTime) <= calendarMinutes(second.startTime)) return '';
       if (!first.date || !second.date) return '';
       const repeats = event => event.repeat && event.repeat !== 'none';

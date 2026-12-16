@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Lembrete da aula autônoma, sem criar evento na agenda do professor."""
+"""Lembrete da aula autônoma a partir do início combinado."""
 import datetime
 from zoneinfo import ZoneInfo
 import requests
@@ -9,6 +9,8 @@ UID = 'SuhH3V0m5yXJFyf7JBzA28yuay32'
 
 def main():
     now = datetime.datetime.now(ZoneInfo('America/Sao_Paulo'))
+    if now.date() < datetime.date(2027, 1, 6):
+        print('As aulas ainda não começaram.'); return
     if now.weekday() not in (0, 2):
         print('Não é dia de aula.'); return
     token, pid = get_auth()

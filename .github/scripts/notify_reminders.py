@@ -13,6 +13,7 @@ import datetime
 import requests
 from google.oauth2 import service_account
 import google.auth.transport.requests
+from zoneinfo import ZoneInfo
 
 APP_URL = "https://cezika-web.github.io/science-english-app/"
 
@@ -115,6 +116,9 @@ def main():
     for doc in students:
         fields = doc.get("fields", {})
         if fields.get("archived", {}).get("booleanValue", False):
+            continue
+        inicio = fields.get("estudoAutonomo", {}).get("mapValue", {}).get("fields", {}).get("inicio", {}).get("stringValue", "")
+        if inicio and datetime.datetime.now(ZoneInfo("America/Sao_Paulo")).date().isoformat() < inicio:
             continue
         uid = doc["name"].split("/")[-1]
         first = fields.get("firstName", {}).get("stringValue", "Aluno")
