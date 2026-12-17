@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Resumo Pós-Aula — Flávio Ferreira — Science English</title>
+  <style>
+:root{
+  --page-bg: #f4f7fa;
+  --card-bg: #fff;
+  --accent: #16A34A;
+  --accent-dark: #15803D;
+  --green: #36b37e;
+  --muted: #6b7280;
+  --border: #DCF0E3;
+  --card-width: 720px;
+}
+html,body{ height:100%; margin:0; padding:0; background:var(--page-bg); font-family:Inter,"Segoe UI",Roboto,Arial,sans-serif; }
+.wrap{ min-height:100%; display:flex; align-items:flex-start; justify-content:center; padding:48px 20px; }
+.card{ width:100%; max-width:var(--card-width); background:var(--card-bg); border-radius:18px; padding:28px; box-shadow:0 6px 22px rgba(33,47,60,0.06); border:1px solid rgba(15,33,64,0.03); }
+header{ display:flex; justify-content:space-between; align-items:flex-start; gap:12px; margin-bottom:8px; }
+.badge{ background:linear-gradient(180deg,#fff,#F0FDF4); border:1px solid var(--border); padding:8px 12px; border-radius:999px; color:var(--accent); font-weight:700; font-size:0.85rem; }
+h1{ margin:0; font-size:1.3rem; color:#0f1724; }
+.meta{ color:var(--muted); font-size:0.92rem; margin-top:6px; }
+.actions{ display:flex; gap:10px; }
+.btn{ display:inline-flex; align-items:center; gap:8px; padding:10px 14px; border-radius:10px; border:none; background:var(--accent); color:#fff; text-decoration:none; font-weight:600; cursor:pointer; box-shadow:0 6px 14px rgba(22,163,74,0.12); }
+main{ margin-top:18px; }
+section{ margin-top:18px; }
+.panel{ background:#F7FDF9; border-radius:12px; padding:16px; border:1px solid var(--border); }
+.outline-card{ border-radius:10px; border:1px solid var(--border); padding:16px; background:#fff; }
+.vocab-grid{ display:flex; gap:14px; flex-wrap:wrap; margin-top:10px; }
+.vocab{ flex:1; min-width:220px; border-radius:10px; padding:14px; border:2px solid #C9E9D5; background:#fff; }
+.vocab.green{ border-color:#c9f3dc; background:#f5fff6; }
+.vocab.yellow{ border-color:#fde68a; background:#fffdf0; }
+.vocab h3{ margin:0; font-size:1rem; color:#14532D; min-width:0; overflow-wrap:anywhere; }
+.vocab p{ margin:8px 0 0 0; color:var(--muted); font-size:0.95rem; }
+.vocab-head{ display:flex; align-items:center; justify-content:space-between; gap:10px; }
+.vocab-say{ flex:0 0 auto; width:40px; height:40px; padding:0; border-radius:50%; cursor:pointer;
+  border:1px solid #C9E9D5; background:#F0FDF4; color:#15803D; font-size:1rem; line-height:1;
+  display:inline-flex; align-items:center; justify-content:center; font-family:inherit; }
+.vocab-say:hover{ background:#DCFCE7; }
+.vocab-say[data-czk-speaking="true"]{ background:var(--accent); border-color:var(--accent-dark); color:#fff;
+  animation:czk-pulse 0.9s ease-in-out infinite; }
+@keyframes czk-pulse{ 0%,100%{ transform:scale(1); } 50%{ transform:scale(1.08); } }
+@media (prefers-reduced-motion:reduce){ .vocab-say[data-czk-speaking="true"]{ animation:none; } }
+.media-row{ display:flex; gap:14px; margin-top:12px; flex-wrap:wrap; }
+.media-btn{ background:#fff; border:1px solid var(--border); padding:12px 16px; border-radius:10px; font-weight:700; color:var(--accent); text-decoration:none; display:inline-flex; align-items:center; gap:10px; min-width:200px; justify-content:center; }
+.homework{ background:#f3fff6; border:1px solid #d7f5df; border-radius:10px; padding:14px; margin-top:10px; }
+.speaking{ margin-top:18px; padding:16px; border-radius:12px; background:linear-gradient(180deg,#fff,#F7FDF9); border:1px solid var(--border); max-width:640px; }
+.speaking h2{ margin:0 0 10px 0; font-size:1.05rem; color:#0f1724; }
+.talk-table{ width:100%; border-collapse:collapse; overflow:hidden; background:#fff; border:1px solid #DCF0E3; font-size:0.9rem; }
+.talk-table th,.talk-table td{ padding:8px 10px; text-align:left; }
+.talk-table th{ background:#E7F6EC; color:#14532D; font-weight:700; border-bottom:1px solid #C9E9D5; }
+.row-teacher{ background:#E7F6EC; }
+.row-student{ background:#F3F4F6; }
+.talk-label{ font-weight:700; }
+.talk-percent{ font-weight:700; color:#0f1724; }
+.talk-time{ color:var(--muted); }
+footer{ margin-top:20px; color:var(--muted); font-size:0.9rem; text-align:center; }
+.ie-badge{ display:flex; align-items:center; gap:10px; margin-bottom:8px; }
+.ie-flag{ width:34px; height:22px; border-radius:4px; overflow:hidden; display:flex; box-shadow:0 0 0 1px rgba(0,0,0,0.08); flex-shrink:0; }
+.ie-flag span{ flex:1; height:100%; }
+.ie-shamrock{ font-size:1.4rem; line-height:1; }
+.ie-title{ font-weight:800; color:#0f1724; font-size:1.1rem; }
+.expr-tag{ display:inline-block; background:#14532D; color:#fff; font-weight:800; font-size:0.85rem; padding:3px 10px; border-radius:6px; margin-bottom:8px; }
+@media (max-width:720px){ .card{padding:18px;border-radius:14px;} .vocab-grid,.media-row{flex-direction:column;} }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <article class="card" role="main">
+
+      <header>
+        <div>
+          <div style="display:flex;gap:10px;align-items:center;">
+            <span class="badge">PÓS-AULA</span>
+            <h1>Pós-Aula: Como falar da sua rotina e da sua adaptação no trabalho</h1>
+          </div>
+          <div class="meta" style="margin-top:8px;">
+            <strong>Professor:</strong> César &nbsp;•&nbsp;
+            <strong>Aluno:</strong> Flávio Ferreira &nbsp;•&nbsp;
+            <strong>Data:</strong> 12/16/2026
+          </div>
+        </div>
+        <div class="actions">
+          <a class="btn" href="#" data-czk-action="print" role="button">Imprimir / Salvar PDF</a>
+        </div>
+      </header>
+
+      <main>
+
+        <section class="panel">
+          <p style="margin:0;font-weight:600;color:#14532D;"><em>Flávio, você já está usando get used to em respostas suas. Na prática oral, você escolheu testar o vocabulário novo em vez de responder só com as palavras que já conhece. Isso ajuda a levar o inglês da aula para o trabalho.</em></p>
+        </section>
+
+        <section>
+          <h2 style="margin-bottom:8px;">Resumo da Aula</h2>
+          <div class="outline-card">
+            <p style="margin:0 0 8px;">Na revisão do app, retomamos a diferença entre o verbo depois de I e depois de he, she ou it. “My shift” funciona como it: my shift starts. Também revisamos o sentido dos possessivos: “our customers” fala dos nossos clientes; “your customers” fala dos clientes de quem está ouvindo.</p>
+            <p style="margin:0 0 8px;">No jogo de revisão, passamos por turnos, instruções à equipe e habilidades profissionais. Depois você usou a experiência de se adaptar em outro país para mostrar o que adaptability significa na prática. Comparamos um hábito antigo (used to work), uma rotina que já é familiar (be used to working) e o processo de se acostumar (get used to working).</p>
+            <p style="margin:0;">Revisão rápida antes da próxima aula (novos exemplos): “What does your team leader do at the start of the shift?” → “He briefs the team.” “What doesn’t he do on Saturdays?” → “He doesn’t check deliveries.” Em “Yesterday, I sent the instructions”, yesterday é o aviso para pôr o verbo no passado. Se uma dúvida do app persistir, mesmo depois de um acerto, você pode anotá-la na área geral de perguntas em inglês.</p>
+          </div>
+        </section>
+
+        <section>
+          <h2 style="margin-bottom:8px;">Frases usadas em aula</h2>
+          <div class="outline-card">
+            <ul>
+              <li><strong lang="en">We start to work on Saturday.</strong> — Nós começamos a trabalhar no sábado.</li>
+              <li><strong lang="en">I used to work on Saturdays.</strong> — Eu costumava trabalhar aos sábados.</li>
+              <li><strong lang="en">How many people are there in our team?</strong> — Quantas pessoas há na nossa equipe?</li>
+              <li><strong lang="en">I have learned how to communicate.</strong> — Aprendi a me comunicar.</li>
+              <li><strong lang="en">It was easy for you to adapt.</strong> — Foi fácil para você se adaptar.</li>
+            </ul>
+          </div>
+        </section>
+
+        <section>
+          <h2 style="margin-bottom:8px;">Vocabulário-chave</h2>
+          <div class="vocab-grid">
+            <div class="vocab">
+              <div class="vocab-head">
+                <h3 lang="en">brief the team</h3>
+                <button type="button" class="vocab-say" data-czk-say="brief the team"
+                        aria-label="Ouvir a pronúncia de brief the team" aria-pressed="false"
+                        title="Ouvir brief the team">&#128266;</button>
+              </div>
+              <p><em>passar instruções à equipe</em><br><small><span lang="en">I brief the team at the start of the shift.</span></small></p>
+            </div>
+            <div class="vocab green">
+              <div class="vocab-head">
+                <h3 lang="en">get used to</h3>
+                <button type="button" class="vocab-say" data-czk-say="get used to"
+                        aria-label="Ouvir a pronúncia de get used to" aria-pressed="false"
+                        title="Ouvir get used to">&#128266;</button>
+              </div>
+              <p><em>acostumar-se; processo de adaptação</em><br><small><span lang="en">I’m getting used to working early.</span></small></p>
+            </div>
+            <div class="vocab yellow">
+              <div class="vocab-head">
+                <h3 lang="en">allow</h3>
+                <button type="button" class="vocab-say" data-czk-say="allow"
+                        aria-label="Ouvir a pronúncia de allow" aria-pressed="false"
+                        title="Ouvir allow">&#128266;</button>
+              </div>
+              <p><em>permitir</em><br><small><span lang="en">My job allows me to train new employees.</span></small></p>
+            </div>
+          </div>
+        </section>
+
+        <section>
+          <h2 style="margin-bottom:8px;">Vocabulário completo da aula</h2>
+          <div class="outline-card">
+            <h3 style="margin-top:0;">Rotina de trabalho e equipe</h3>
+            <ul>
+              <li><strong lang="en">shift</strong> — Turno de trabalho. Ex.: My shift starts early.</li>
+              <li><strong lang="en">at the start of the shift</strong> — No começo do turno. Ex.: We check the schedule at the start of the shift.</li>
+              <li><strong lang="en">team</strong> — Equipe. Ex.: How many people are there in our team?</li>
+              <li><strong lang="en">brief the team</strong> — Passar instruções antes de começar, não apenas conversar. Ex.: She briefs the team every morning.</li>
+              <li><strong lang="en">give someone a task</strong> — Dar uma tarefa a alguém. Ex.: I give everyone a task.</li>
+              <li><strong lang="en">check if</strong> — Verificar se. Ex.: I check if everyone is doing the task properly.</li>
+              <li><strong lang="en">properly</strong> — Da maneira correta. Ex.: Is the equipment working properly?</li>
+              <li><strong lang="en">train new employees</strong> — Treinar funcionários novos. Ex.: I train new employees on their first day.</li>
+              <li><strong lang="en">allow someone to do something</strong> — Permitir que alguém faça algo. Ex.: My job allows me to train new employees.</li>
+              <li><strong lang="en">make our customers happy</strong> — Deixar nossos clientes satisfeitos. Ex.: We try to make our customers happy.</li>
+              <li><strong lang="en">start work</strong> — Começar o trabalho ou começar o expediente. Ex.: We start work at eight.</li>
+            </ul>
+            <h3>Habilidades profissionais e adaptação</h3>
+            <ul>
+              <li><strong lang="en">hard skills</strong> — Habilidades técnicas. Ex.: Driving a forklift is a hard skill.</li>
+              <li><strong lang="en">soft skills</strong> — Habilidades comportamentais e interpessoais. Ex.: Teamwork is a soft skill.</li>
+              <li><strong lang="en">teamwork</strong> — Trabalho em equipe. Ex.: Teamwork helps us solve problems.</li>
+              <li><strong lang="en">adaptability</strong> — Capacidade de se adaptar. Ex.: Adaptability matters when the procedure changes.</li>
+              <li><strong lang="en">adapt to</strong> — Adaptar-se a. Ex.: I had to adapt to a new schedule.</li>
+              <li><strong lang="en">adaptation</strong> — Adaptação; é substantivo. Ex.: Adaptation takes time.</li>
+              <li><strong lang="en">communication</strong> — Comunicação; é substantivo. Ex.: Clear communication helps the team.</li>
+              <li><strong lang="en">communicate clearly</strong> — Comunicar-se com clareza. Ex.: I have learned how to communicate clearly.</li>
+              <li><strong lang="en">empathy</strong> — Empatia. Ex.: Empathy helps you understand a colleague’s point of view.</li>
+              <li><strong lang="en">motivation</strong> — Motivação. Ex.: That was my motivation for learning English.</li>
+            </ul>
+            <h3>Expressões para falar de tempo e mudança</h3>
+            <ul>
+              <li><strong lang="en">yesterday / last week / last month</strong> — Ontem / semana passada / mês passado. Ex.: I sent an email yesterday.</li>
+              <li><strong lang="en">send → sent</strong> — Enviar → enviou. Ex.: She sent the instructions last week.</li>
+              <li><strong lang="en">used to + verbo</strong> — Costumava; hábito do passado. Ex.: I used to work on Saturdays.</li>
+              <li><strong lang="en">be used to + -ing</strong> — Estar acostumado a algo. Ex.: I’m used to working early.</li>
+              <li><strong lang="en">get used to + -ing</strong> — Acostumar-se a algo. Ex.: I got used to working early.</li>
+              <li><strong lang="en">a lot of</strong> — Muito, muita, muitos ou muitas. Ex.: We have a lot of work today.</li>
+              <li><strong lang="en">napkin math</strong> — Conta rápida e aproximada. Ex.: I did some napkin math to estimate the cost.</li>
+              <li><strong lang="en">match</strong> — Combinar, corresponder. Ex.: The numbers don’t match.</li>
+            </ul>
+          </div>
+        </section>
+
+        <section>
+          <h2 style="margin-bottom:8px;">Correções importantes</h2>
+          <div class="outline-card">
+            <p style="margin:0 0 6px;"><strong>1. O turno recebe -s no presente</strong></p>
+            <p style="margin:0 0 4px;color:#c53030;">My shift start …</p>
+            <p style="margin:0 0 14px;color:#276749;"><strong>My shift starts …</strong> — My shift é um sujeito singular, como it. Na afirmativa do presente simples, use starts. Com does ou doesn’t, o verbo principal perde o -s: “Does your shift start early?”</p>
+            <p style="margin:0 0 6px;"><strong>2. I não leva o -s de he, she ou it</strong></p>
+            <p style="margin:0 0 4px;color:#c53030;">Na revisão, o exercício pedia retirar o -s, não só mudar a ordem das palavras.</p>
+            <p style="margin:0 0 14px;color:#276749;"><strong>I train. / He trains.</strong> — Mover as palavras não corrige a concordância. Com I, you, we e they, use a forma base; no presente afirmativo com he, she e it, acrescente -s quando for o caso.</p>
+            <p style="margin:0 0 6px;"><strong>3. Quem permite e quem treina?</strong></p>
+            <p style="margin:0 0 4px;color:#c53030;">Para falar que seu trabalho permite que você treine funcionários novos…</p>
+            <p style="margin:0 0 14px;color:#276749;"><strong>My job allows me to train new employees.</strong> — My job é o sujeito singular, por isso allows. Use allow + pessoa + to + verbo: me to train. Train não recebe -s nesse trecho.</p>
+            <p style="margin:0 0 6px;"><strong>4. Your e our mudam de acordo com quem está falando</strong></p>
+            <p style="margin:0 0 4px;color:#c53030;">Make your customers happy, se você está falando dos clientes da sua equipe…</p>
+            <p style="margin:0 0 14px;color:#276749;"><strong>Make our customers happy.</strong> — Our significa nossos; your significa seus, da pessoa com quem se fala. Em “our customers” não há apóstrofo: customers é apenas plural.</p>
+            <p style="margin:0 0 6px;"><strong>5. Hábito antigo não é o mesmo que estar acostumado</strong></p>
+            <p style="margin:0 0 4px;color:#c53030;">Para dizer “estou acostumado a trabalhar cedo”, não use I used to work early.</p>
+            <p style="margin:0 0 14px;color:#276749;"><strong>I’m used to working early.</strong> — Used to work = eu costumava trabalhar; am used to working = já estou acostumado; am getting used to working = estou me acostumando. Nos dois últimos, depois de to vem um substantivo ou um verbo em -ing.</p>
+            <p style="margin:0 0 6px;"><strong>6. Yesterday: coloque o passado em get</strong></p>
+            <p style="margin:0 0 4px;color:#c53030;">Yesterday I get used to …</p>
+            <p style="margin:0 0 14px;color:#276749;"><strong>Yesterday I got used to working early.</strong> — Yesterday indica passado. Get vira got; working continua em -ing. O verbo que muda é get.</p>
+            <p style="margin:0 0 6px;"><strong>7. Depois de start, escolha a estrutura completa</strong></p>
+            <p style="margin:0 0 4px;color:#c53030;">Se work for verbo, não monte a frase como se fosse um substantivo.</p>
+            <p style="margin:0 0 14px;color:#276749;"><strong>We start work. / We start to work. / We start working.</strong> — Na primeira, work é o substantivo trabalho. Nas outras, é o verbo trabalhar: start aceita tanto to work quanto working.</p>
+            <p style="margin:0 0 6px;"><strong>8. No present perfect, have pede o particípio</strong></p>
+            <p style="margin:0 0 4px;color:#c53030;">I have learning …</p>
+            <p style="margin:0 0 14px;color:#276749;"><strong>I have learned how to communicate clearly.</strong> — Na estrutura have + particípio, use learned (ou learnt). Em how to communicate, to pertence ao segundo bloco, não ao particípio. Clearly descreve como você se comunica.</p>
+            <p style="margin:0 0 6px;"><strong>9. Adapt é verbo; adaptation é substantivo</strong></p>
+            <p style="margin:0 0 4px;color:#c53030;">Na resposta sobre a sua experiência, apareceu adaptation onde faltava um verbo.</p>
+            <p style="margin:0 0 14px;color:#276749;"><strong>I had to adapt to the new weather, language and culture.</strong> — Had to pede o verbo na forma base, adapt. O outro to liga o verbo àquilo a que você precisou se adaptar.</p>
+          </div>
+        </section>
+
+        <!-- TALK TIME -->
+        <section aria-label="Gravação da aula">
+          <h2 style="margin-bottom:8px;">Gravação da aula</h2>
+          <div class="outline-card">
+            <p style="margin:0;">Aula sem gravação de vídeo.</p>
+          </div>
+        </section>
+
+        <section class="speaking" aria-label="Distribuição de fala">
+          <h2>Tempo de Fala (Talk Time)</h2>
+          <table class="talk-table">
+            <thead>
+              <tr><th>Quem falou</th><th>Porcentagem</th><th>Duração aproximada</th></tr>
+            </thead>
+            <tbody>
+              <tr class="row-teacher">
+                <td><span class="talk-label">César (Professor)</span></td>
+                <td><span class="talk-percent">67%</span></td>
+                <td class="talk-time">34 min 25 s</td>
+              </tr>
+              <tr class="row-student">
+                <td><span class="talk-label">Flávio Ferreira</span></td>
+                <td><span class="talk-percent">33%</span></td>
+                <td class="talk-time">16 min 50 s</td>
+              </tr>
+            </tbody>
+          </table>
+          <p style="margin:10px 0 0;color:var(--muted);font-size:0.86rem;">Estimativa pelos intervalos de fala identificados na transcrição do Zoom. Estimativa pelos trechos atribuídos a cada pessoa na transcrição. Os totais não incluem silêncios.</p>
+        </section>
+
+        <!-- HOMEWORK -->
+        <section>
+          <h2 style="margin-bottom:8px;">Homework</h2>
+          <div class="homework">
+            <p style="margin:0 0 8px 0;">📌 <strong>Lição de casa:</strong></p>
+            <ul style="margin:0 0 6px 18px;padding:0;font-size:0.94rem;color:var(--muted);">
+              <li>Leia este pós-aula de <strong>2 a 3 vezes</strong> durante a semana.</li>
+            </ul>
+          </div>
+        </section>
+
+      </main>
+
+      <footer>
+        <p style="margin:18px 0 0 0;color:var(--muted);font-size:0.9rem;">
+          © 2025 Science English • Este conteúdo é exclusivo para fins educacionais. • Suporte: czkenglish@gmail.com
+        </p>
+      </footer>
+
+    </article>
+  </div>
+
+  <!-- ÁUDIO DAS PALAVRAS-CHAVE — uma única função para o pós-aula inteiro.
+       Aberto direto: fala aqui mesmo. Dentro do app: pede ao app e quem fala é ele
+       (o app remove este script e injeta o próprio, então nada daqui roda por lá). -->
+  <script>
+  (function(){
+    var host = window.parent === window ? null : window.parent;
+    var active = null, pendingId = 0, acked = false, fallbackTimer = null, audioEl = null;
+
+    function mark(btn, on){
+      if(!btn) return;
+      btn.setAttribute('data-czk-speaking', on ? 'true' : 'false');
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    }
+    function clearActive(){ mark(active, false); active = null; }
+
+    function warn(msg){
+      var box = document.getElementById('czk-audio-msg');
+      if(!box){
+        box = document.createElement('div');
+        box.id = 'czk-audio-msg';
+        box.setAttribute('role', 'status');
+        box.style.cssText = 'position:fixed;left:50%;bottom:16px;transform:translateX(-50%);max-width:92vw;'
+          + 'background:#FBF7F1;color:#5C4530;border:1px solid #E3D5C3;border-radius:10px;padding:10px 14px;'
+          + 'font:600 0.85rem Inter,"Segoe UI",Roboto,Arial,sans-serif;box-shadow:0 6px 18px rgba(0,0,0,.12);z-index:99;';
+        document.body.appendChild(box);
+      }
+      box.textContent = msg;
+      box.style.display = 'block';
+      clearTimeout(warn._t);
+      warn._t = setTimeout(function(){ box.style.display = 'none'; }, 4000);
+    }
+
+    function stopAll(){
+      if(fallbackTimer){ clearTimeout(fallbackTimer); fallbackTimer = null; }
+      if(audioEl){ try{ audioEl.pause(); }catch(e){} audioEl = null; }
+      try{ if(window.speechSynthesis) window.speechSynthesis.cancel(); }catch(e){}
+      if(host){ try{ host.postMessage({ source:'czk-posaula', type:'stop' }, '*'); }catch(e){} }
+      clearActive();
+    }
+
+    function localSpeak(text, btn){
+      var synth = window.speechSynthesis;
+      if(!synth || typeof window.SpeechSynthesisUtterance !== 'function'){
+        warn('Este aparelho ainda não tem voz em inglês.');
+        clearActive();
+        return;
+      }
+      synth.cancel();
+      var u = new SpeechSynthesisUtterance(text);
+      var isPhrase = text.trim().split(/\s+/).length > 1;
+      u.lang = 'en-US'; u.rate = isPhrase ? 0.95 : 0.88; u.pitch = 1;
+      function score(v){
+        var n = /^en[-_]US/i.test(v.lang) ? 100 : 0;
+        if(/natural|neural|premium|enhanced/i.test(v.name)) n += 80;
+        if(/samantha|ava/i.test(v.name)) n += 65;
+        if(/google.*(us|english)|aria/i.test(v.name)) n += 55;
+        if(/zira/i.test(v.name)) n += 35;
+        if(v.localService) n += 5;
+        return n;
+      }
+      var en = synth.getVoices().filter(function(v){ return /^en[-_]/i.test(v.lang); });
+      var pick = en.sort(function(a,b){ return score(b) - score(a); })[0];
+      if(pick) u.voice = pick;
+      u.onstart = function(){ mark(btn, true); };
+      u.onend = function(){ if(active === btn) clearActive(); };
+      u.onerror = function(ev){
+        if(ev.error !== 'canceled' && ev.error !== 'interrupted') warn('Não consegui reproduzir o áudio agora.');
+        if(active === btn) clearActive();
+      };
+      synth.speak(u);
+    }
+
+    function requestSpeech(text, btn){
+      if(!host){ localSpeak(text, btn); return; }
+      acked = false;
+      var id = ++pendingId;
+      try{ host.postMessage({ source:'czk-posaula', type:'speak', id:id, text:text }, '*'); }
+      catch(e){ localSpeak(text, btn); return; }
+      fallbackTimer = setTimeout(function(){
+        if(!acked && active === btn) localSpeak(text, btn);
+      }, 700);
+    }
+
+    function play(btn){
+      var text = (btn.getAttribute('data-czk-say') || '').trim();
+      if(!text) return;
+      var wasActive = (active === btn);
+      stopAll();
+      if(wasActive) return;
+      active = btn; mark(btn, true);
+      // data-czk-audio já aceita um MP3 pronto (voz clonada do professor).
+      var url = btn.getAttribute('data-czk-audio');
+      if(url && /^https:\/\//i.test(url)){
+        audioEl = new Audio(url);
+        audioEl.onended = function(){ if(active === btn) clearActive(); };
+        audioEl.onerror = function(){ if(active === btn) requestSpeech(text, btn); };
+        var p = audioEl.play();
+        if(p && p.catch) p.catch(function(){ if(active === btn) requestSpeech(text, btn); });
+        return;
+      }
+      requestSpeech(text, btn);
+    }
+
+    window.addEventListener('message', function(ev){
+      var d = ev.data;
+      if(!d || d.source !== 'czk-app' || d.id !== pendingId) return;
+      if(d.type === 'speak-ack'){ acked = true; if(fallbackTimer){ clearTimeout(fallbackTimer); fallbackTimer = null; } return; }
+      if(d.type === 'speak-start'){ mark(active, true); return; }
+      if(d.type === 'speak-end'){ clearActive(); return; }
+      if(d.type === 'speak-error'){ warn('Este aparelho ainda não tem voz em inglês.'); clearActive(); }
+    });
+
+    document.addEventListener('click', function(ev){
+      var t = ev.target;
+      if(!t || !t.closest) return;
+      var btn = t.closest('[data-czk-say]');
+      if(btn){ ev.preventDefault(); play(btn); return; }
+      var pr = t.closest('[data-czk-action="print"]');
+      if(pr){ ev.preventDefault(); try{ window.print(); }catch(e){} }
+    });
+  })();
+  </script>
+</body>
+</html>
