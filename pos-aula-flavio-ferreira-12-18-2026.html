@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Resumo Pós-Aula — Flávio Ferreira — Science English</title>
+  <style>
+:root{
+  --page-bg: #f4f7fa;
+  --card-bg: #fff;
+  --accent: #16A34A;
+  --accent-dark: #15803D;
+  --green: #36b37e;
+  --muted: #6b7280;
+  --border: #DCF0E3;
+  --card-width: 720px;
+}
+html,body{ height:100%; margin:0; padding:0; background:var(--page-bg); font-family:Inter,"Segoe UI",Roboto,Arial,sans-serif; }
+.wrap{ min-height:100%; display:flex; align-items:flex-start; justify-content:center; padding:48px 20px; }
+.card{ width:100%; max-width:var(--card-width); background:var(--card-bg); border-radius:18px; padding:28px; box-shadow:0 6px 22px rgba(33,47,60,0.06); border:1px solid rgba(15,33,64,0.03); }
+header{ display:flex; justify-content:space-between; align-items:flex-start; gap:12px; margin-bottom:8px; }
+.badge{ background:linear-gradient(180deg,#fff,#F0FDF4); border:1px solid var(--border); padding:8px 12px; border-radius:999px; color:var(--accent); font-weight:700; font-size:0.85rem; }
+h1{ margin:0; font-size:1.3rem; color:#0f1724; }
+.meta{ color:var(--muted); font-size:0.92rem; margin-top:6px; }
+.actions{ display:flex; gap:10px; }
+.btn{ display:inline-flex; align-items:center; gap:8px; padding:10px 14px; border-radius:10px; border:none; background:var(--accent); color:#fff; text-decoration:none; font-weight:600; cursor:pointer; box-shadow:0 6px 14px rgba(22,163,74,0.12); }
+main{ margin-top:18px; }
+section{ margin-top:18px; }
+.panel{ background:#F7FDF9; border-radius:12px; padding:16px; border:1px solid var(--border); }
+.outline-card{ border-radius:10px; border:1px solid var(--border); padding:16px; background:#fff; }
+.vocab-grid{ display:flex; gap:14px; flex-wrap:wrap; margin-top:10px; }
+.vocab{ flex:1; min-width:220px; border-radius:10px; padding:14px; border:2px solid #C9E9D5; background:#fff; }
+.vocab.green{ border-color:#c9f3dc; background:#f5fff6; }
+.vocab.yellow{ border-color:#fde68a; background:#fffdf0; }
+.vocab h3{ margin:0; font-size:1rem; color:#14532D; min-width:0; overflow-wrap:anywhere; }
+.vocab p{ margin:8px 0 0 0; color:var(--muted); font-size:0.95rem; }
+.vocab-head{ display:flex; align-items:center; justify-content:space-between; gap:10px; }
+.vocab-say{ flex:0 0 auto; width:40px; height:40px; padding:0; border-radius:50%; cursor:pointer;
+  border:1px solid #C9E9D5; background:#F0FDF4; color:#15803D; font-size:1rem; line-height:1;
+  display:inline-flex; align-items:center; justify-content:center; font-family:inherit; }
+.vocab-say:hover{ background:#DCFCE7; }
+.vocab-say[data-czk-speaking="true"]{ background:var(--accent); border-color:var(--accent-dark); color:#fff;
+  animation:czk-pulse 0.9s ease-in-out infinite; }
+@keyframes czk-pulse{ 0%,100%{ transform:scale(1); } 50%{ transform:scale(1.08); } }
+@media (prefers-reduced-motion:reduce){ .vocab-say[data-czk-speaking="true"]{ animation:none; } }
+.media-row{ display:flex; gap:14px; margin-top:12px; flex-wrap:wrap; }
+.media-btn{ background:#fff; border:1px solid var(--border); padding:12px 16px; border-radius:10px; font-weight:700; color:var(--accent); text-decoration:none; display:inline-flex; align-items:center; gap:10px; min-width:200px; justify-content:center; }
+.homework{ background:#f3fff6; border:1px solid #d7f5df; border-radius:10px; padding:14px; margin-top:10px; }
+.speaking{ margin-top:18px; padding:16px; border-radius:12px; background:linear-gradient(180deg,#fff,#F7FDF9); border:1px solid var(--border); max-width:640px; }
+.speaking h2{ margin:0 0 10px 0; font-size:1.05rem; color:#0f1724; }
+.talk-table{ width:100%; border-collapse:collapse; overflow:hidden; background:#fff; border:1px solid #DCF0E3; font-size:0.9rem; }
+.talk-table th,.talk-table td{ padding:8px 10px; text-align:left; }
+.talk-table th{ background:#E7F6EC; color:#14532D; font-weight:700; border-bottom:1px solid #C9E9D5; }
+.row-teacher{ background:#E7F6EC; }
+.row-student{ background:#F3F4F6; }
+.talk-label{ font-weight:700; }
+.talk-percent{ font-weight:700; color:#0f1724; }
+.talk-time{ color:var(--muted); }
+footer{ margin-top:20px; color:var(--muted); font-size:0.9rem; text-align:center; }
+.ie-badge{ display:flex; align-items:center; gap:10px; margin-bottom:8px; }
+.ie-flag{ width:34px; height:22px; border-radius:4px; overflow:hidden; display:flex; box-shadow:0 0 0 1px rgba(0,0,0,0.08); flex-shrink:0; }
+.ie-flag span{ flex:1; height:100%; }
+.ie-shamrock{ font-size:1.4rem; line-height:1; }
+.ie-title{ font-weight:800; color:#0f1724; font-size:1.1rem; }
+.expr-tag{ display:inline-block; background:#14532D; color:#fff; font-weight:800; font-size:0.85rem; padding:3px 10px; border-radius:6px; margin-bottom:8px; }
+@media (max-width:720px){ .card{padding:18px;border-radius:14px;} .vocab-grid,.media-row{flex-direction:column;} }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <article class="card" role="main">
+
+      <header>
+        <div>
+          <div style="display:flex;gap:10px;align-items:center;">
+            <span class="badge">PÓS-AULA</span>
+            <h1>Pós-Aula: Como falar de hábitos e de adaptação à rotina</h1>
+          </div>
+          <div class="meta" style="margin-top:8px;">
+            <strong>Professor:</strong> César &nbsp;•&nbsp;
+            <strong>Aluno:</strong> Flávio Ferreira &nbsp;•&nbsp;
+            <strong>Data:</strong> 12/18/2026
+          </div>
+        </div>
+        <div class="actions">
+          <a class="btn" href="#" data-czk-action="print" role="button">Imprimir / Salvar PDF</a>
+        </div>
+      </header>
+
+      <main>
+
+        <section class="panel">
+          <p style="margin:0;font-weight:600;color:#14532D;"><em>Flávio, você usou get used to para explicar como uma rotina vai ficando familiar. Vale guardar esse contraste: “I’m getting used to it” é o processo; “I’m used to it” é quando já virou normal.</em></p>
+        </section>
+
+        <section>
+          <h2 style="margin-bottom:8px;">Resumo da Aula</h2>
+          <div class="outline-card">
+            <p style="margin:0 0 8px;">Começamos revisando frases sobre hábitos antigos, situações que já são familiares e mudanças em andamento. Uma rotina antiga pede used to + verbo na forma base; quando o sentido é adaptação, o to de be/get used to vem antes de uma coisa ou de um verbo em -ing. Também retomamos o passado de fight e flee.</p>
+            <p style="margin:0 0 8px;">Na conversa, mostramos como hábitos podem facilitar a rotina ou deixá-la mais repetitiva. No vídeo, o exemplo de sempre estacionar no mesmo lugar ou percorrer os mesmos corredores do mercado ilustrou o que fazemos no automático. Você explicou com suas palavras a ideia do vídeo de substituir um hábito por outro. Em inglês, o hábito antigo vem antes de with: replace an old habit with a new one.</p>
+            <p style="margin:0;">Compare estas três frases: “I used to work late.” “I’m getting used to starting early.” “My body gets used to the new routine.” Repare que my body funciona como it e recebe gets na afirmativa. Na pergunta, does já marca a terceira pessoa: “Does my body get used to this?”</p>
+          </div>
+        </section>
+
+        <section>
+          <h2 style="margin-bottom:8px;">Frases usadas em aula</h2>
+          <div class="outline-card">
+            <ul>
+              <li><strong lang="en">I am used to playing.</strong> — Já estou acostumado a jogar.</li>
+              <li><strong lang="en">I’m getting used to playing.</strong> — Estou me acostumando a jogar.</li>
+              <li><strong lang="en">I have a work permit to work in Ireland.</strong> — Tenho uma autorização para trabalhar na Irlanda.</li>
+              <li><strong lang="en">Do you have good habits?</strong> — Você tem bons hábitos?</li>
+              <li><strong lang="en">Why are bad habits so hard to break?</strong> — Por que é tão difícil abandonar maus hábitos?</li>
+              <li><strong lang="en">Do you park in the same place all the time?</strong> — Você sempre estaciona no mesmo lugar?</li>
+              <li><strong lang="en">It doesn’t satisfy me.</strong> — Isso não me satisfaz.</li>
+            </ul>
+          </div>
+        </section>
+
+        <section>
+          <h2 style="margin-bottom:8px;">Vocabulário-chave</h2>
+          <div class="vocab-grid">
+            <div class="vocab">
+              <div class="vocab-head">
+                <h3 lang="en">get used to</h3>
+                <button type="button" class="vocab-say" data-czk-say="get used to"
+                        aria-label="Ouvir a pronúncia de get used to" aria-pressed="false"
+                        title="Ouvir get used to">&#128266;</button>
+              </div>
+              <p><em>acostumar-se; descreve o processo</em><br><small><span lang="en">I’m getting used to the new routine.</span></small></p>
+            </div>
+            <div class="vocab green">
+              <div class="vocab-head">
+                <h3 lang="en">trigger</h3>
+                <button type="button" class="vocab-say" data-czk-say="trigger"
+                        aria-label="Ouvir a pronúncia de trigger" aria-pressed="false"
+                        title="Ouvir trigger">&#128266;</button>
+              </div>
+              <p><em>gatilho; algo que desencadeia uma resposta</em><br><small><span lang="en">A reminder can be a trigger for a new habit.</span></small></p>
+            </div>
+            <div class="vocab yellow">
+              <div class="vocab-head">
+                <h3 lang="en">replace A with B</h3>
+                <button type="button" class="vocab-say" data-czk-say="replace A with B"
+                        aria-label="Ouvir a pronúncia de replace A with B" aria-pressed="false"
+                        title="Ouvir replace A with B">&#128266;</button>
+              </div>
+              <p><em>substituir A por B</em><br><small><span lang="en">I replaced my old routine with a new one.</span></small></p>
+            </div>
+          </div>
+        </section>
+
+        <section>
+          <h2 style="margin-bottom:8px;">Vocabulário completo da aula</h2>
+          <div class="outline-card">
+            <h3 style="margin-top:0;">Hábitos e mudança de rotina</h3>
+            <ul>
+              <li><strong lang="en">habit</strong> — Hábito. Ex.: Drinking water after I wake up is a habit.</li>
+              <li><strong lang="en">everyday task</strong> — Tarefa do dia a dia. Ex.: Checking the schedule is an everyday task.</li>
+              <li><strong lang="en">break a habit</strong> — Abandonar um hábito. Ex.: It takes time to break a habit.</li>
+              <li><strong lang="en">develop a habit</strong> — Criar um hábito. Ex.: I’m developing a habit of walking after work.</li>
+              <li><strong lang="en">used to + verbo</strong> — Costumava fazer. Ex.: I used to work late.</li>
+              <li><strong lang="en">be used to + substantivo ou -ing</strong> — Estar acostumado. Ex.: I’m used to working early.</li>
+              <li><strong lang="en">get used to + substantivo ou -ing</strong> — Acostumar-se. Ex.: I’m getting used to working early.</li>
+              <li><strong lang="en">wake up</strong> — Acordar. Ex.: She used to wake up late.</li>
+              <li><strong lang="en">go to the gym</strong> — Ir à academia. Ex.: I go to the gym before work.</li>
+              <li><strong lang="en">eat healthy / eat healthily</strong> — Alimentar-se de forma saudável; eat healthy é comum na conversa. Ex.: I try to eat healthily on busy days.</li>
+              <li><strong lang="en">get in shape / be in good shape</strong> — Entrar em forma / estar em boa forma. Ex.: I walk every day to get in shape.</li>
+              <li><strong lang="en">trigger</strong> — Gatilho ou estímulo que desencadeia uma ação. Ex.: An alarm can be a trigger to get up.</li>
+              <li><strong lang="en">replace A with B</strong> — Trocar A por B. Ex.: I replaced a late workout with a morning walk.</li>
+              <li><strong lang="en">make small changes</strong> — Fazer pequenas mudanças. Ex.: It’s easier to start by making small changes.</li>
+              <li><strong lang="en">repetitive</strong> — Repetitivo. Ex.: The routine feels repetitive.</li>
+              <li><strong lang="en">efficient</strong> — Eficiente. Ex.: This routine makes my mornings more efficient.</li>
+              <li><strong lang="en">addictive</strong> — Viciante. Ex.: Some games can be addictive.</li>
+            </ul>
+            <h3>Vocabulário do vídeo e da revisão oral</h3>
+            <ul>
+              <li><strong lang="en">pantry</strong> — Despensa. Ex.: We keep rice in the pantry.</li>
+              <li><strong lang="en">overflowing</strong> — Transbordando ou cheio demais. Ex.: The pantry is overflowing.</li>
+              <li><strong lang="en">convenience store</strong> — Loja de conveniência. Ex.: There’s a convenience store near work.</li>
+              <li><strong lang="en">aisle</strong> — Corredor entre prateleiras ou assentos; o s não se pronuncia. Ex.: We walk down the same aisles.</li>
+              <li><strong lang="en">reach into</strong> — Enfiar a mão para pegar algo. Ex.: He reached into his pocket for his keys.</li>
+              <li><strong lang="en">work permit</strong> — Autorização de trabalho. Ex.: She has a work permit.</li>
+              <li><strong lang="en">satisfy</strong> — Satisfazer. Ex.: That answer doesn’t satisfy the customer.</li>
+              <li><strong lang="en">fight → fought</strong> — Lutar → lutou. Ex.: They fought for better working conditions.</li>
+              <li><strong lang="en">flee → fled</strong> — Fugir → fugiu. Ex.: The animals fled when they heard the noise.</li>
+              <li><strong lang="en">couldn’t</strong> — Não conseguia ou não conseguiu. Ex.: I saw that I couldn’t finish it in time.</li>
+              <li><strong lang="en">person → people</strong> — Pessoa → pessoas, no uso comum. Ex.: One person called; four people replied.</li>
+              <li><strong lang="en">have been there</strong> — Já estive lá; dependendo do contexto, também “já passei por isso”. Ex.: I’ve been there before.</li>
+            </ul>
+          </div>
+        </section>
+
+        <section>
+          <h2 style="margin-bottom:8px;">Correções importantes</h2>
+          <div class="outline-card">
+            <p style="margin:0 0 6px;"><strong>1. Três jeitos de falar de hábito</strong></p>
+            <p style="margin:0 0 4px;color:#c53030;">“Eu costumava” e “estou acostumado” não têm a mesma estrutura.</p>
+            <p style="margin:0 0 14px;color:#276749;"><strong>I used to work late. / I’m used to working late. / I’m getting used to working late.</strong> — Used to work fala de hábito antigo. Be used to working descreve uma rotina já familiar. Get used to working descreve a adaptação. Nessas duas últimas construções, use working depois de to.</p>
+            <p style="margin:0 0 6px;"><strong>2. My body funciona como it</strong></p>
+            <p style="margin:0 0 4px;color:#c53030;">My body get used to this, no?</p>
+            <p style="margin:0 0 14px;color:#276749;"><strong>My body gets used to this. / Does my body get used to this?</strong> — Se for uma afirmação no presente, acrescente -s a get. Se for uma pergunta, use does e volte a get.</p>
+            <p style="margin:0 0 6px;"><strong>3. Fight e flee têm passados e sentidos diferentes</strong></p>
+            <p style="margin:0 0 4px;color:#c53030;">Escolha o verbo pelo que a pessoa fez: enfrentar ou fugir.</p>
+            <p style="margin:0 0 14px;color:#276749;"><strong>fight → fought; flee → fled.</strong> — “They fought” descreve quem lutou. “They fled” descreve quem foi embora para escapar. Não trate fought e fled como formas do mesmo verbo.</p>
+            <p style="margin:0 0 6px;"><strong>4. O h de habit não soa como o r de rabbit</strong></p>
+            <p style="margin:0 0 4px;color:#c53030;">Na revisão oral, comparamos habit e rabbit.</p>
+            <p style="margin:0 0 14px;color:#276749;"><strong>habit /ˈhæbɪt/; rabbit /ˈræbɪt/.</strong> — Em habit, comece com uma saída leve de ar, como em home e house. Em rabbit, a primeira consoante é /r/.</p>
+            <p style="margin:0 0 6px;"><strong>5. Com stop, o -ing indica a ação interrompida</strong></p>
+            <p style="margin:0 0 4px;color:#c53030;">Stop to do something não significa deixar de fazer essa coisa.</p>
+            <p style="margin:0 0 14px;color:#276749;"><strong>She stopped working. / She stopped to rest.</strong> — Na primeira, ela parou de trabalhar. Na segunda, parou outra coisa para descansar. É a forma depois de stop que muda o sentido.</p>
+            <p style="margin:0 0 6px;"><strong>6. Em replace, o novo vem depois de with</strong></p>
+            <p style="margin:0 0 4px;color:#c53030;">Para falar da troca, indique primeiro o que sai e depois o que entra.</p>
+            <p style="margin:0 0 14px;color:#276749;"><strong>I replaced my old routine with a new one.</strong> — Replace A with B = pôr B no lugar de A. Place sozinho é pôr; replace é substituir.</p>
+            <p style="margin:0 0 6px;"><strong>7. It doesn’t, não it don’t</strong></p>
+            <p style="margin:0 0 4px;color:#c53030;">Para dizer que algo não te satisfaz, mantenha o sujeito.</p>
+            <p style="margin:0 0 14px;color:#276749;"><strong>It doesn’t satisfy me.</strong> — Com it, he ou she, use doesn’t na negativa do presente. Depois dele, o verbo fica na forma base: satisfy.</p>
+            <p style="margin:0 0 6px;"><strong>8. O plural comum de person é people</strong></p>
+            <p style="margin:0 0 4px;color:#c53030;">Some peoples, se você quer dizer “algumas pessoas”.</p>
+            <p style="margin:0 0 14px;color:#276749;"><strong>Some people have a different routine.</strong> — People é o plural comum de person. Peoples pode significar povos distintos; persons aparece sobretudo em textos formais ou legais.</p>
+            <p style="margin:0 0 6px;"><strong>9. No passado, use couldn’t para incapacidade</strong></p>
+            <p style="margin:0 0 4px;color:#c53030;">Para falar de algo que não conseguiu fazer, não mantenha can’t.</p>
+            <p style="margin:0 0 14px;color:#276749;"><strong>I saw that I couldn’t finish in time.</strong> — Couldn’t já indica o passado de can’t nesse contexto; o verbo seguinte continua na forma base, finish.</p>
+          </div>
+        </section>
+
+        <!-- TALK TIME -->
+        <section aria-label="Gravação da aula">
+          <h2 style="margin-bottom:8px;">Gravação da aula</h2>
+          <div class="outline-card">
+            <p style="margin:0;">Aula sem gravação de vídeo.</p>
+          </div>
+        </section>
+
+        <section class="speaking" aria-label="Distribuição de fala">
+          <h2>Tempo de Fala (Talk Time)</h2>
+          <table class="talk-table">
+            <thead>
+              <tr><th>Quem falou</th><th>Porcentagem</th><th>Duração aproximada</th></tr>
+            </thead>
+            <tbody>
+              <tr class="row-teacher">
+                <td><span class="talk-label">César (Professor)</span></td>
+                <td><span class="talk-percent">60%</span></td>
+                <td class="talk-time">28 min 53 s</td>
+              </tr>
+              <tr class="row-student">
+                <td><span class="talk-label">Flávio Ferreira</span></td>
+                <td><span class="talk-percent">40%</span></td>
+                <td class="talk-time">19 min 18 s</td>
+              </tr>
+            </tbody>
+          </table>
+          <p style="margin:10px 0 0;color:var(--muted);font-size:0.86rem;">Estimativa pelos intervalos de fala identificados na transcrição do Zoom. Estimativa pelos trechos atribuídos a cada pessoa na transcrição. Os totais não incluem silêncios.</p>
+        </section>
+
+        <!-- HOMEWORK -->
+        <section>
+          <h2 style="margin-bottom:8px;">Homework</h2>
+          <div class="homework">
+            <p style="margin:0 0 8px 0;">📌 <strong>Lição de casa:</strong></p>
+            <ul style="margin:0 0 6px 18px;padding:0;font-size:0.94rem;color:var(--muted);">
+              <li>Leia este pós-aula de <strong>2 a 3 vezes</strong> durante a semana.</li>
+            </ul>
+          </div>
+        </section>
+
+      </main>
+
+      <footer>
+        <p style="margin:18px 0 0 0;color:var(--muted);font-size:0.9rem;">
+          © 2025 Science English • Este conteúdo é exclusivo para fins educacionais. • Suporte: czkenglish@gmail.com
+        </p>
+      </footer>
+
+    </article>
+  </div>
+
+  <!-- ÁUDIO DAS PALAVRAS-CHAVE — uma única função para o pós-aula inteiro.
+       Aberto direto: fala aqui mesmo. Dentro do app: pede ao app e quem fala é ele
+       (o app remove este script e injeta o próprio, então nada daqui roda por lá). -->
+  <script>
+  (function(){
+    var host = window.parent === window ? null : window.parent;
+    var active = null, pendingId = 0, acked = false, fallbackTimer = null, audioEl = null;
+
+    function mark(btn, on){
+      if(!btn) return;
+      btn.setAttribute('data-czk-speaking', on ? 'true' : 'false');
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    }
+    function clearActive(){ mark(active, false); active = null; }
+
+    function warn(msg){
+      var box = document.getElementById('czk-audio-msg');
+      if(!box){
+        box = document.createElement('div');
+        box.id = 'czk-audio-msg';
+        box.setAttribute('role', 'status');
+        box.style.cssText = 'position:fixed;left:50%;bottom:16px;transform:translateX(-50%);max-width:92vw;'
+          + 'background:#FBF7F1;color:#5C4530;border:1px solid #E3D5C3;border-radius:10px;padding:10px 14px;'
+          + 'font:600 0.85rem Inter,"Segoe UI",Roboto,Arial,sans-serif;box-shadow:0 6px 18px rgba(0,0,0,.12);z-index:99;';
+        document.body.appendChild(box);
+      }
+      box.textContent = msg;
+      box.style.display = 'block';
+      clearTimeout(warn._t);
+      warn._t = setTimeout(function(){ box.style.display = 'none'; }, 4000);
+    }
+
+    function stopAll(){
+      if(fallbackTimer){ clearTimeout(fallbackTimer); fallbackTimer = null; }
+      if(audioEl){ try{ audioEl.pause(); }catch(e){} audioEl = null; }
+      try{ if(window.speechSynthesis) window.speechSynthesis.cancel(); }catch(e){}
+      if(host){ try{ host.postMessage({ source:'czk-posaula', type:'stop' }, '*'); }catch(e){} }
+      clearActive();
+    }
+
+    function localSpeak(text, btn){
+      var synth = window.speechSynthesis;
+      if(!synth || typeof window.SpeechSynthesisUtterance !== 'function'){
+        warn('Este aparelho ainda não tem voz em inglês.');
+        clearActive();
+        return;
+      }
+      synth.cancel();
+      var u = new SpeechSynthesisUtterance(text);
+      var isPhrase = text.trim().split(/\s+/).length > 1;
+      u.lang = 'en-US'; u.rate = isPhrase ? 0.95 : 0.88; u.pitch = 1;
+      function score(v){
+        var n = /^en[-_]US/i.test(v.lang) ? 100 : 0;
+        if(/natural|neural|premium|enhanced/i.test(v.name)) n += 80;
+        if(/samantha|ava/i.test(v.name)) n += 65;
+        if(/google.*(us|english)|aria/i.test(v.name)) n += 55;
+        if(/zira/i.test(v.name)) n += 35;
+        if(v.localService) n += 5;
+        return n;
+      }
+      var en = synth.getVoices().filter(function(v){ return /^en[-_]/i.test(v.lang); });
+      var pick = en.sort(function(a,b){ return score(b) - score(a); })[0];
+      if(pick) u.voice = pick;
+      u.onstart = function(){ mark(btn, true); };
+      u.onend = function(){ if(active === btn) clearActive(); };
+      u.onerror = function(ev){
+        if(ev.error !== 'canceled' && ev.error !== 'interrupted') warn('Não consegui reproduzir o áudio agora.');
+        if(active === btn) clearActive();
+      };
+      synth.speak(u);
+    }
+
+    function requestSpeech(text, btn){
+      if(!host){ localSpeak(text, btn); return; }
+      acked = false;
+      var id = ++pendingId;
+      try{ host.postMessage({ source:'czk-posaula', type:'speak', id:id, text:text }, '*'); }
+      catch(e){ localSpeak(text, btn); return; }
+      fallbackTimer = setTimeout(function(){
+        if(!acked && active === btn) localSpeak(text, btn);
+      }, 700);
+    }
+
+    function play(btn){
+      var text = (btn.getAttribute('data-czk-say') || '').trim();
+      if(!text) return;
+      var wasActive = (active === btn);
+      stopAll();
+      if(wasActive) return;
+      active = btn; mark(btn, true);
+      // data-czk-audio já aceita um MP3 pronto (voz clonada do professor).
+      var url = btn.getAttribute('data-czk-audio');
+      if(url && /^https:\/\//i.test(url)){
+        audioEl = new Audio(url);
+        audioEl.onended = function(){ if(active === btn) clearActive(); };
+        audioEl.onerror = function(){ if(active === btn) requestSpeech(text, btn); };
+        var p = audioEl.play();
+        if(p && p.catch) p.catch(function(){ if(active === btn) requestSpeech(text, btn); });
+        return;
+      }
+      requestSpeech(text, btn);
+    }
+
+    window.addEventListener('message', function(ev){
+      var d = ev.data;
+      if(!d || d.source !== 'czk-app' || d.id !== pendingId) return;
+      if(d.type === 'speak-ack'){ acked = true; if(fallbackTimer){ clearTimeout(fallbackTimer); fallbackTimer = null; } return; }
+      if(d.type === 'speak-start'){ mark(active, true); return; }
+      if(d.type === 'speak-end'){ clearActive(); return; }
+      if(d.type === 'speak-error'){ warn('Este aparelho ainda não tem voz em inglês.'); clearActive(); }
+    });
+
+    document.addEventListener('click', function(ev){
+      var t = ev.target;
+      if(!t || !t.closest) return;
+      var btn = t.closest('[data-czk-say]');
+      if(btn){ ev.preventDefault(); play(btn); return; }
+      var pr = t.closest('[data-czk-action="print"]');
+      if(pr){ ev.preventDefault(); try{ window.print(); }catch(e){} }
+    });
+  })();
+  </script>
+</body>
+</html>
